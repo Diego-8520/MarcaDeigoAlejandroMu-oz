@@ -148,8 +148,8 @@ export default async function HomePage() {
             </h1>
             <Reveal immediate delay={0.65} className="mt-6 lg:col-span-6 lg:col-start-7 lg:row-start-2 lg:mt-10 lg:border-t lg:border-transparent lg:pt-8">
               <p className="lede max-w-[52ch]">
-                Una página que te traiga clientes, respuestas automáticas para tu WhatsApp o un sistema para organizar pedidos y citas.
-                Sistemas completos, fáciles de usar y a la medida de tus necesidades.
+                Construyo la herramienta que tu negocio necesita, como una página que te traiga clientes, respuestas automáticas en
+                WhatsApp o un sistema para organizar pedidos y citas. A tu medida y fácil de usar.
               </p>
               <div className="mt-8">
                 <HeroCtas />
