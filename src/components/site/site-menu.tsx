@@ -202,7 +202,7 @@ export function SiteMenu({ open, onClose }: { open: boolean; onClose: () => void
                 <br />
                 Diego Alejandro Muñoz
                 <br />
-                Software Developer · Cali
+                Desarrollador de software · Cali
               </p>
               {/* Carga completa (no <Link>): el documento del login no hereda GTM del sitio público. */}
               <a href="/login" aria-label="Acceso administrativo privado" className="tap-area text-ink-subtle hover:text-ink">

@@ -81,7 +81,7 @@ export function SiteHeader() {
             <span aria-hidden="true" className="hidden h-7 w-px bg-line-focus sm:block" />
             <span className="hidden flex-col font-mono text-[10px] uppercase leading-[1.4] tracking-[0.08em] sm:flex">
               <span className="text-ink">Diego Alejandro Muñoz</span>
-              <span className="text-ink-subtle">Software Developer</span>
+              <span className="text-ink-subtle">Desarrollador de software</span>
             </span>
           </Link>
 

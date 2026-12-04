@@ -213,8 +213,8 @@ export default async function ServiciosPage() {
         ))}
       </section>
 
-      {/* Preguntas frecuentes */}
-      <section className="container-x py-24 sm:py-32">
+      {/* Preguntas frecuentes (ancla usada desde la home) */}
+      <section id="preguntas" className="container-x scroll-mt-24 py-24 sm:py-32">
         <SectionHeading
           index="FAQ"
           eyebrow="Claridad antes de empezar"

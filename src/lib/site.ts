@@ -8,7 +8,7 @@ export interface NavItem {
 }
 
 export const NAV_ITEMS: NavItem[] = [
-  { href: "/", label: "Inicio", index: "01", blurb: "Posicionamiento, trabajo destacado y trayectoria." },
+  { href: "/", label: "Inicio", index: "01", blurb: "Qué hago por tu negocio, proyectos y cómo trabajo." },
   { href: "/proyectos", label: "Proyectos", index: "02", blurb: "Casos de estudio con código y demos verificables." },
   { href: "/servicios", label: "Servicios", index: "03", blurb: "Qué construyo para negocios: alcance y entregables." },
   { href: "/experiencia", label: "Trayectoria", index: "04", blurb: "Experiencia laboral, formación y credenciales." },
@@ -44,9 +44,9 @@ export function isActivePath(pathname: string, href: string) {
 /* ------------------------------------------------------------------ */
 
 export const SERVICE_NAMES = {
-  "aplicaciones-web": "Desarrollo Web y Paneles Administrativos",
-  "landing-pages-conversion": "Landing Pages y Sitios Comerciales",
-  "automatizacion-integraciones": "Integración de APIs y Automatización de Procesos",
+  "aplicaciones-web": "Sistemas a la medida para ordenar tu operación",
+  "landing-pages-conversion": "Tu página web, y la editas tú",
+  "automatizacion-integraciones": "WhatsApp y automatización de tareas",
 } as const;
 
 export type ServiceSlug = keyof typeof SERVICE_NAMES;
@@ -64,7 +64,7 @@ export function isServiceSlug(value: string | null | undefined): value is Servic
 export const SERVICE_PROJECTS: Record<ServiceSlug, string[]> = {
   "aplicaciones-web": ["safe-maps", "pura-pasion-v2"],
   "landing-pages-conversion": ["upsales", "nexflow-connect", "fundacion-eden-de-los-sabios", "pura-pasion-v1"],
-  "automatizacion-integraciones": ["nexflow-connect"],
+  "automatizacion-integraciones": ["chatbotpromover", "nexflow-connect"],
 };
 
 export function servicesForProject(slug: string): ServiceSlug[] {
