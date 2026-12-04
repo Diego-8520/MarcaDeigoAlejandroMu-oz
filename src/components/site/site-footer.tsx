@@ -97,7 +97,7 @@ export function SiteFooter() {
           <br />
           Diego Alejandro Muñoz
           <br />
-          Software Developer · Cali
+          Desarrollador de software · Cali
         </p>
       </div>
 

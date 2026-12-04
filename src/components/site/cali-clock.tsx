@@ -25,7 +25,7 @@ export function CaliClock({ className }: { className?: string }) {
 
   return (
     <span className={className}>
-      <span className="text-ink-subtle">CLO</span> <time suppressHydrationWarning>{time}</time>{" "}
+      <span className="text-ink-subtle">COT</span> <time suppressHydrationWarning>{time}</time>{" "}
       <span className="text-ink-subtle">GMT-5</span>
     </span>
   );

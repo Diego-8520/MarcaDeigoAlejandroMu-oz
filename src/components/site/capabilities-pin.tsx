@@ -19,7 +19,8 @@ export interface Capability {
 
 /**
  * Capacidades como paneles en scroll horizontal anclado (desde lg).
- * En pantallas pequeñas o con movimiento reducido se apilan en vertical.
+ * En pantallas pequeñas o con movimiento reducido se apilan en vertical
+ * (las clases de escritorio van con `motion-safe:` para que no se corten).
  */
 export function CapabilitiesPin({ items }: { items: Capability[] }) {
   const sectionRef = useRef<HTMLDivElement>(null);
@@ -59,22 +60,22 @@ export function CapabilitiesPin({ items }: { items: Capability[] }) {
   );
 
   return (
-    <div ref={sectionRef} className="relative overflow-hidden lg:flex lg:h-[100dvh] lg:flex-col lg:justify-center">
+    <div ref={sectionRef} className="relative overflow-hidden lg:motion-safe:flex lg:motion-safe:h-[100dvh] lg:motion-safe:flex-col lg:motion-safe:justify-center">
       <div className="container-x mb-10 flex items-end justify-between gap-6 lg:mb-12">
         <div className="flex items-center gap-4 font-mono text-[11px] uppercase tracking-[0.08em]">
-          <span className="text-signal">03</span>
-          <span className="text-ink-muted">Qué puedo construir para ti</span>
+          <span className="text-signal">01</span>
+          <span className="text-ink-muted">Qué puedo hacer por tu negocio</span>
         </div>
         <Link href="/servicios" className="link-draw hidden font-mono text-[11px] uppercase tracking-[0.08em] text-ink sm:inline">
-          Servicios y entregables
+          Ver servicios en detalle
         </Link>
       </div>
 
-      <div ref={trackRef} className="flex flex-col gap-px bg-line lg:w-max lg:flex-row lg:bg-transparent lg:pl-[var(--gutter)]">
+      <div ref={trackRef} className="flex flex-col gap-px bg-line lg:motion-safe:w-max lg:motion-safe:flex-row lg:motion-safe:bg-transparent lg:motion-safe:pl-[var(--gutter)]">
         {items.map((cap, i) => (
           <article
             key={cap.id}
-            className="flex flex-col justify-between gap-10 bg-paper px-[var(--gutter)] py-12 lg:h-[68vh] lg:w-[min(78vw,72rem)] lg:border-l lg:border-line lg:px-12 lg:py-10"
+            className="flex flex-col justify-between gap-10 bg-paper px-[var(--gutter)] py-12 lg:px-12 lg:py-10 lg:motion-safe:h-[68vh] lg:motion-safe:w-[min(78vw,72rem)] lg:motion-safe:border-l lg:motion-safe:border-line"
           >
             <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
               <span className="display text-[clamp(5rem,14vw,13rem)] leading-[0.8] text-signal lg:col-span-4">
@@ -109,10 +110,10 @@ export function CapabilitiesPin({ items }: { items: Capability[] }) {
             </div>
           </article>
         ))}
-        <div aria-hidden="true" className="hidden lg:block lg:w-[var(--gutter)]" />
+        <div aria-hidden="true" className="hidden lg:motion-safe:block lg:w-[var(--gutter)]" />
       </div>
 
-      <div className="container-x mt-10 hidden lg:block">
+      <div className="container-x mt-10 hidden lg:motion-safe:block">
         <div className="h-px w-full bg-line">
           <div data-cap-progress className="h-px w-full origin-left scale-x-0 bg-signal" />
         </div>
