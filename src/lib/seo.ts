@@ -26,9 +26,9 @@ export const SITE_URL = resolveSiteUrl();
 export const SITE_NAME = "Diego Alejandro Muñoz";
 export const SITE_LOCALE = "es_CO";
 
-export const HOME_TITLE = "Diego Alejandro Muñoz | Páginas web y automatización en Cali";
+export const HOME_TITLE = "Diego Alejandro Muñoz | Webs y automatización desde Cali";
 export const HOME_DESCRIPTION =
-  "Páginas web, automatizaciones y sistemas a la medida para pymes y fundaciones en Cali. Mira los proyectos reales y cómo trabajo.";
+  "Páginas web, automatizaciones y sistemas a la medida para pymes y fundaciones. Desde Cali para toda Colombia, en remoto. Mira proyectos reales.";
 
 /** URL absoluta a partir de una ruta interna ("/proyectos"). */
 export function absoluteUrl(path = "/"): string {

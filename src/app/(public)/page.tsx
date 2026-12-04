@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { HOME_DESCRIPTION, HOME_TITLE, pageMetadata } from "@/lib/seo";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, MapPin } from "lucide-react";
 import { getPublishedProjects } from "@/lib/data/projects-queries";
 import { getExperiences } from "@/lib/data/experiences-queries";
 import { getPublishedTestimonials } from "@/lib/data/testimonials-queries";
@@ -118,9 +118,9 @@ export default async function HomePage() {
         <DotField className="absolute inset-0 h-full w-full [mask-image:radial-gradient(ellipse_at_70%_40%,black_20%,transparent_75%)]" />
 
         <div className="container-x relative flex flex-1 flex-col justify-center pb-12 pt-[calc(var(--header-h)+2rem)] sm:pb-16 sm:pt-[calc(var(--header-h)+4rem)]">
-          <Reveal immediate className="hidden items-center gap-2 text-sm text-ink-muted sm:flex">
-            <span aria-hidden="true" className="pulse-dot h-1.5 w-1.5 rounded-full bg-emerald" />
-            Agenda abierta para proyectos en Cali y en remoto
+          <Reveal immediate className="flex items-center gap-2 text-sm text-ink-muted">
+            <MapPin aria-hidden="true" size={14} className="text-signal" />
+            Desde Cali, Colombia, para cualquier ciudad
           </Reveal>
 
           {/*
@@ -141,7 +141,7 @@ export default async function HomePage() {
               <span className="mt-8 block border-t border-line pt-6 sm:mt-10 sm:pt-8 lg:col-span-12 lg:grid lg:grid-cols-subgrid">
                 <Reveal as="span" immediate delay={0.55} className="block lg:col-span-5">
                   <span className="block font-serif text-[clamp(1.5rem,2.8vw,2.6rem)] italic leading-[1.12] text-ink">
-                    Páginas web, automatizaciones y sistemas a la medida para negocios en Cali
+                    Páginas web, automatizaciones y sistemas a la medida para tu negocio
                   </span>
                 </Reveal>
               </span>
@@ -248,7 +248,7 @@ export default async function HomePage() {
       <section className="container-x border-t border-line py-16 sm:py-20">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end lg:gap-6">
           <p className="max-w-[62ch] text-lg leading-relaxed text-ink lg:col-span-8">
-            Soy desarrollador de software en Cali y estudio Ingeniería de Sistemas en la UNIAJC.
+            Soy desarrollador de software, vivo en Cali y estudio Ingeniería de Sistemas en la UNIAJC. Trabajo en remoto con clientes de cualquier ciudad.
             {currentJob && (
               <>
                 {" "}
