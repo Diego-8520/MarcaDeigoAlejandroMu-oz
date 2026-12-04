@@ -141,15 +141,15 @@ export default async function HomePage() {
               <span className="mt-8 block border-t border-line pt-6 sm:mt-10 sm:pt-8 lg:col-span-12 lg:grid lg:grid-cols-subgrid">
                 <Reveal as="span" immediate delay={0.55} className="block lg:col-span-5">
                   <span className="block font-serif text-[clamp(1.5rem,2.8vw,2.6rem)] italic leading-[1.12] text-ink">
-                    Páginas web, WhatsApp y sistemas a la medida para negocios en Cali
+                    Páginas web, automatizaciones y sistemas a la medida para negocios en Cali
                   </span>
                 </Reveal>
               </span>
             </h1>
             <Reveal immediate delay={0.65} className="mt-6 lg:col-span-6 lg:col-start-7 lg:row-start-2 lg:mt-10 lg:border-t lg:border-transparent lg:pt-8">
               <p className="lede max-w-[52ch]">
-                Convierto lo que tu negocio hoy resuelve con WhatsApp, Excel y papel en un sistema propio. Hablas directamente con quien lo
-                construye.
+                Una página que te traiga clientes, respuestas automáticas para tu WhatsApp o un sistema para organizar pedidos y citas.
+                Sistemas completos, fáciles de usar y a la medida de tus necesidades.
               </p>
               <div className="mt-8">
                 <HeroCtas />
