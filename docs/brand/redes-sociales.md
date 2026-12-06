@@ -40,7 +40,7 @@ fuera de las tres familias, cifras o credenciales inventadas.
 ```
 [ETIQUETA MONO · MUTED O LIMA]           ← índice, serie o contexto
 TITULAR ENORME EN MAYÚSCULAS
-con una palabra en *serif itálica*.▪     ← cursor lima opcional tras el punto
+con una palabra en *serif itálica*▪      ← cursor lima opcional: hace de punto final (sin ".")
 Entradilla corta en Archivo, color muted (≤ 46 caracteres por línea).
 ───────────────────────────────── 1px
 DATOS MONO · STACK · FECHA      DIEGOALEJANDROMUNOZ.COM
