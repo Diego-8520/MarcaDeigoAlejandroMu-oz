@@ -299,7 +299,7 @@ body {
   }
 }
 .marquee-track {
-  animation: marquee 38s linear infinite;
+  animation: marquee var(--marquee-duration, 38s) linear infinite;
 }
 
 /* Líneas de flujo del diagrama de arquitectura */
