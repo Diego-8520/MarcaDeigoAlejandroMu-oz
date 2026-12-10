@@ -42,7 +42,7 @@ const jetbrainsMono = JetBrains_Mono({
 
 // Activa el modo de movimiento antes del primer pintado. Sin JS o con
 // prefers-reduced-motion el contenido queda visible y estático.
-const motionBootScript = `(function(){var d=document.documentElement;d.classList.add('js');try{if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('js-motion')}}catch(e){}})();`;
+const motionBootScript = `(function(){var d=document.documentElement;d.classList.add('js');try{if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('js-motion');try{if(!sessionStorage.getItem('dam-logo')){d.classList.add('logo-intro');sessionStorage.setItem('dam-logo','1')}}catch(e){}}}catch(e){}})();`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

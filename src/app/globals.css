@@ -299,7 +299,7 @@ body {
   }
 }
 .marquee-track {
-  animation: marquee 38s linear infinite;
+  animation: marquee var(--marquee-duration, 38s) linear infinite;
 }
 
 /* Líneas de flujo del diagrama de arquitectura */
@@ -486,4 +486,113 @@ body {
   .brand-cursor {
     animation: brand-cursor-blink 1s steps(1, end) 1.6s 4;
   }
+}
+
+/* ------------------------------------------------------------------ */
+/* Líneas divisorias que se dibujan (elemento «Rule» del kit de video)  */
+/* useRuleDraw marca `data-drawn` al entrar en vista; sin JS o con      */
+/* movimiento reducido la línea se ve completa desde el inicio.         */
+/* ------------------------------------------------------------------ */
+.rule-draw {
+  position: relative;
+}
+.rule-draw::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  background: var(--line);
+  transform-origin: left center;
+  pointer-events: none;
+  transition: transform 900ms var(--ease-out-expo);
+}
+.js-motion .rule-draw:not([data-drawn])::before {
+  transform: scaleX(0);
+}
+/* Respaldo: si el script no llega, la línea aparece igual. */
+.js-motion .rule-draw:not([data-rule-ready]):not([data-drawn])::before {
+  animation: reveal-fallback 0s 2.5s forwards;
+}
+
+/* ------------------------------------------------------------------ */
+/* Logo que se dibuja (LogoDraw): primera visita de la sesión.          */
+/* El script de arranque añade `logo-intro`; CSS puro, sin esperar JS.  */
+/* ------------------------------------------------------------------ */
+@keyframes logo-stroke {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes logo-fill {
+  from { fill-opacity: 0; }
+  to { fill-opacity: 1; }
+}
+@keyframes logo-stroke-out {
+  to { stroke-opacity: 0; }
+}
+@keyframes logo-drop {
+  0% { opacity: 0; transform: translateY(-400%); }
+  1% { opacity: 1; }
+  100% { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .logo-intro .brand-mark--intro .brand-mark-d {
+    stroke: currentColor;
+    stroke-width: 8;
+    stroke-dasharray: 1;
+    animation:
+      logo-stroke 870ms var(--ease-in-out-quart) 200ms both,
+      logo-fill 460ms var(--ease-out-expo) 870ms both,
+      logo-stroke-out 300ms ease 1100ms both;
+  }
+  .logo-intro .brand-mark--intro .brand-mark-cursor {
+    animation: logo-drop 540ms var(--ease-out-expo) 1130ms both;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Rótulos que se escriben (MonoType del kit de video): <TypeLabel>.    */
+/* El ancho crece por pasos de un carácter (fuente mono: 1ch + tracking) */
+/* y el cursor lima parpadea dos veces y se va. Sin JS: texto completo.  */
+/* ------------------------------------------------------------------ */
+.type-on {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+}
+.type-on__text {
+  display: inline-block;
+  overflow: hidden;
+}
+.type-on__cursor {
+  display: none;
+  width: 0.75em;
+  height: 0.75em;
+  margin-left: 0.35em;
+  background: var(--signal);
+}
+@keyframes type-blink-out {
+  0%, 24% { opacity: 1; }
+  25%, 49% { opacity: 0; }
+  50%, 74% { opacity: 1; }
+  75%, 100% { opacity: 0; }
+}
+@keyframes type-fallback {
+  to { max-width: none; }
+}
+.js-motion .type-on .type-on__text {
+  max-width: calc(var(--n) * (1ch + 0.08em) + 2px);
+  transition: max-width calc(var(--n) * 35ms) steps(var(--n), end);
+}
+.js-motion .type-on:not([data-drawn]) .type-on__text {
+  max-width: 0;
+}
+.js-motion .type-on:not([data-rule-ready]):not([data-drawn]) .type-on__text {
+  animation: type-fallback 0s 2.5s forwards;
+}
+.js-motion .type-on[data-rule-ready] .type-on__cursor {
+  display: inline-block;
+}
+.js-motion .type-on[data-drawn] .type-on__cursor {
+  animation: type-blink-out 800ms steps(1, end) calc(var(--n) * 35ms + 300ms) forwards;
 }

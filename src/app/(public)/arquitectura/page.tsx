@@ -214,7 +214,7 @@ export default function ArquitecturaPage() {
         </Reveal>
       </section>
 
-      <section className="container-x border-t border-line py-24 sm:py-32">
+      <section className="container-x rule-draw py-24 sm:py-32">
         <SectionHeading
           index="02"
           eyebrow="Panel privado"
@@ -302,7 +302,7 @@ export default function ArquitecturaPage() {
           ],
         },
       ].map((block) => (
-        <section key={block.index} className="container-x border-t border-line py-24 sm:py-32">
+        <section key={block.index} className="container-x rule-draw py-24 sm:py-32">
           <SectionHeading index={block.index} eyebrow={block.eyebrow} title={block.title} />
           <Reveal className="prose-editorial mt-12 space-y-5 text-lg leading-relaxed text-ink-muted lg:ml-[25%]">
             {block.body.map((p) => (

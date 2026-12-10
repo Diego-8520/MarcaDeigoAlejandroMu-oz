@@ -115,7 +115,7 @@ export default async function SobreMiPage() {
       </header>
 
       {/* Historia */}
-      <section className="container-x border-t border-line py-24 sm:py-32">
+      <section className="container-x rule-draw py-24 sm:py-32">
         <SectionHeading
           index="01"
           eyebrow="La historia"
@@ -147,7 +147,7 @@ export default async function SobreMiPage() {
       </section>
 
       {/* Principios: lista numerada, no tarjetas */}
-      <section className="container-x border-t border-line py-24 sm:py-32">
+      <section className="container-x rule-draw py-24 sm:py-32">
         <SectionHeading
           index="02"
           eyebrow="Pilares de trabajo"
@@ -172,7 +172,7 @@ export default async function SobreMiPage() {
 
       {/* Stack comprobado: nube tipográfica por categoría */}
       {Object.keys(skillGroups).length > 0 && (
-        <section className="container-x border-t border-line py-24 sm:py-32">
+        <section className="container-x rule-draw py-24 sm:py-32">
           <SectionHeading
             index="03"
             eyebrow="Tecnologías aplicadas en proyectos propios, repositorios y plataformas en vivo"

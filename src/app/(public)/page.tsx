@@ -6,6 +6,7 @@ import { getPublishedProjects } from "@/lib/data/projects-queries";
 import { getExperiences } from "@/lib/data/experiences-queries";
 import { getPublishedTestimonials } from "@/lib/data/testimonials-queries";
 import { Reveal, SplitReveal } from "@/components/motion/reveal";
+import { Marquee } from "@/components/motion/marquee";
 import { DotField } from "@/components/site/dot-field";
 import { HeroCtas } from "@/components/site/hero-ctas";
 import { WorkIndex } from "@/components/site/work-index";
@@ -76,6 +77,17 @@ const CAPABILITIES: Capability[] = [
   },
 ];
 
+/* Palabras clave de la franja al pie del hero. */
+const HERO_KEYWORDS = [
+  "Páginas web",
+  "Automatizaciones",
+  "WhatsApp",
+  "Sistemas a la medida",
+  "Next.js",
+  "Supabase",
+  "Cali, Colombia",
+];
+
 /* Pasos tomados de las preguntas frecuentes de /servicios: solo compromisos ya publicados. */
 const PROCESS = [
   {
@@ -117,7 +129,7 @@ export default async function HomePage() {
       <section className="relative flex min-h-[100dvh] flex-col overflow-hidden">
         <DotField className="absolute inset-0 h-full w-full [mask-image:radial-gradient(ellipse_at_70%_40%,black_20%,transparent_75%)]" />
 
-        <div className="container-x relative flex flex-1 flex-col justify-center pb-12 pt-[calc(var(--header-h)+2rem)] sm:pb-16 sm:pt-[calc(var(--header-h)+4rem)]">
+        <div className="container-x relative flex flex-1 flex-col justify-center pb-8 pt-[calc(var(--header-h)+2rem)] sm:pb-10 sm:pt-[calc(var(--header-h)+4rem)]">
           <Reveal immediate className="flex items-center gap-2 text-sm text-ink-muted">
             <MapPin aria-hidden="true" size={14} className="text-signal" />
             Desde Cali, Colombia, para cualquier ciudad
@@ -157,15 +169,20 @@ export default async function HomePage() {
             </Reveal>
           </div>
         </div>
+
+        {/* Franja de marca: palabras clave que avanzan despacio (Marquee del video-kit). */}
+        <div className="relative">
+          <Marquee variant="mono" items={HERO_KEYWORDS} duration={60} maxBoost={1.5} label="Lo que hago" />
+        </div>
       </section>
 
       {/* 2. SERVICIOS (scroll horizontal anclado en escritorio) */}
-      <section id="servicios" className="border-t border-line py-24 sm:py-32 lg:py-0">
+      <section id="servicios" className="rule-draw py-24 sm:py-32 lg:py-0">
         <CapabilitiesPin items={CAPABILITIES} />
       </section>
 
       {/* 3. TRABAJO REAL */}
-      <section id="proyectos" className="container-x border-t border-line py-24 sm:py-32">
+      <section id="proyectos" className="container-x rule-draw py-24 sm:py-32">
         <SectionHeading
           index="02"
           eyebrow="Trabajo real"
@@ -198,7 +215,7 @@ export default async function HomePage() {
       </section>
 
       {/* 4. CÓMO TRABAJO: responde al miedo de contratar a un independiente */}
-      <section id="como-trabajo" className="container-x border-t border-line py-24 sm:py-32">
+      <section id="como-trabajo" className="container-x rule-draw py-24 sm:py-32">
         <SectionHeading
           index="03"
           eyebrow="Cómo trabajo"
@@ -235,7 +252,7 @@ export default async function HomePage() {
 
       {/* 5. TESTIMONIOS (solo si hay publicados) */}
       {testimonials.length > 0 && (
-        <section className="container-x border-t border-line py-24 sm:py-32">
+        <section className="container-x rule-draw py-24 sm:py-32">
           <div className="mb-12 flex items-center gap-4 font-mono text-[11px] uppercase tracking-[0.08em]">
             <span className="text-signal">04</span>
             <span className="text-ink-muted">Lo que dicen los clientes</span>
@@ -245,7 +262,7 @@ export default async function HomePage() {
       )}
 
       {/* 6. QUIÉN ESTÁ DETRÁS: una línea; el detalle vive en /sobre-mi y /experiencia */}
-      <section className="container-x border-t border-line py-16 sm:py-20">
+      <section className="container-x rule-draw py-16 sm:py-20">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end lg:gap-6">
           <p className="max-w-[62ch] text-lg leading-relaxed text-ink lg:col-span-8">
             Soy desarrollador de software, vivo en Cali y estudio Ingeniería de Sistemas en la UNIAJC. Trabajo en remoto con clientes de cualquier ciudad.

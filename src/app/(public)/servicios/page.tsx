@@ -134,7 +134,7 @@ export default async function ServiciosPage() {
       />
 
       {/* Servicios: filas numeradas gigantes */}
-      <section aria-label="Servicios" className="border-t border-line">
+      <section aria-label="Servicios" className="rule-draw">
         {SERVICES.map((s, i) => (
           <article key={s.slug} id={s.slug} className="container-x scroll-mt-24 border-b border-line py-20 sm:py-28">
             <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-6">
