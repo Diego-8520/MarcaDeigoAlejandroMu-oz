@@ -104,7 +104,7 @@ export function WorkIndex({ projects, showFilters = false }: { projects: Project
         {visible.length} proyectos{filter ? ` en ${filter}` : ""}
       </p>
 
-      <ol className="border-t border-line">
+      <ol data-cta-location="listado_proyectos" className="border-t border-line">
         {visible.map((project, i) => {
           const thumb = projectThumb(project);
           const dimmed = hovered !== null && hovered !== project.slug;

@@ -40,7 +40,7 @@ export default function ContactoPage() {
 
       <section className="container-x rule-draw py-20 sm:py-28">
         <div className="grid grid-cols-1 gap-20 lg:grid-cols-12 lg:gap-6">
-          <aside className="space-y-12 lg:col-span-4">
+          <aside data-cta-location="contacto_canales" className="space-y-12 lg:col-span-4">
             <div>
               <p className="eyebrow">Canales inmediatos</p>
               <ul className="mt-6 border-t border-line">

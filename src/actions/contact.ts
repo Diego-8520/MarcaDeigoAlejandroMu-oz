@@ -1,12 +1,14 @@
 "use server";
 
-import { contactSchema } from "@/lib/validation/contact";
+import { contactInsertRow, contactSchema } from "@/lib/validation/contact";
 import { createClient } from "@/lib/supabase/server";
 
 export type ContactActionState = {
   status: "idle" | "success" | "error";
   message?: string;
 };
+
+const field = (formData: FormData, key: string) => formData.get(key) ?? undefined;
 
 export async function submitContact(
   _prevState: ContactActionState,
@@ -18,6 +20,16 @@ export async function submitContact(
     company: formData.get("company") || undefined,
     requestType: formData.get("requestType"),
     message: formData.get("message"),
+    // Trazabilidad añadida por el cliente en segundo plano (Fase 3).
+    gaClientId: field(formData, "ga_client_id"),
+    utmSource: field(formData, "utm_source"),
+    utmMedium: field(formData, "utm_medium"),
+    utmCampaign: field(formData, "utm_campaign"),
+    utmContent: field(formData, "utm_content"),
+    utmTerm: field(formData, "utm_term"),
+    landingPage: field(formData, "landing_page"),
+    referrer: field(formData, "referrer"),
+    serviceInterest: field(formData, "service_interest"),
   });
 
   if (!parsed.success) {
@@ -29,18 +41,11 @@ export async function submitContact(
 
   try {
     const supabase = await createClient();
-    const { error } = await supabase.from("contacts").insert({
-      name: parsed.data.name,
-      email: parsed.data.email,
-      company: parsed.data.company ?? null,
-      request_type: parsed.data.requestType,
-      message: parsed.data.message,
-      status: "nuevo",
-    });
+    const { error } = await supabase.from("contacts").insert(contactInsertRow(parsed.data));
 
     if (error) throw error;
 
-    // TODO Fase 3: disparar webhook de n8n para notificación por email.
+    // TODO: disparar webhook de n8n para notificación por email.
 
     return { status: "success", message: "Mensaje enviado. Te responderé pronto." };
   } catch {

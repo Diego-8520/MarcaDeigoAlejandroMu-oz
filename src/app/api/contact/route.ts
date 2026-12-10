@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { contactSchema } from "@/lib/validation/contact";
+import { contactInsertRow, contactSchema } from "@/lib/validation/contact";
 import { createClient } from "@/lib/supabase/server";
 
 export async function POST(request: Request) {
@@ -14,14 +14,7 @@ export async function POST(request: Request) {
   }
 
   const supabase = await createClient();
-  const { error } = await supabase.from("contacts").insert({
-    name: parsed.data.name,
-    email: parsed.data.email,
-    company: parsed.data.company ?? null,
-    request_type: parsed.data.requestType,
-    message: parsed.data.message,
-    status: "nuevo",
-  });
+  const { error } = await supabase.from("contacts").insert(contactInsertRow(parsed.data));
 
   if (error) {
     return NextResponse.json({ error: "No se pudo guardar el contacto." }, { status: 500 });

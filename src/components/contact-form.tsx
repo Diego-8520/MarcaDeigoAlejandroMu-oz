@@ -4,7 +4,9 @@ import { useActionState, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { AlertCircle, ArrowRight, MessageSquare, RefreshCw } from "lucide-react";
 import { submitContact, type ContactActionState } from "@/actions/contact";
-import { sendGTMEvent } from "@next/third-parties/google";
+import { pushEvent } from "@/lib/analytics/datalayer";
+import { getAttribution, getGaClientId, UTM_KEYS } from "@/lib/analytics/attribution";
+import { CONTACT_FORM_ID } from "@/lib/validation/contact";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { CONTACT, SERVICE_NAMES, isServiceSlug } from "@/lib/site";
 import { cn } from "@/lib/utils";
@@ -30,7 +32,8 @@ export function ContactForm() {
   const prefillMotivo = (searchParams?.get("motivo") as IntentType) ?? "servicio";
   // Solo servicios conocidos: un parámetro arbitrario no se copia al mensaje.
   const servicioParam = searchParams?.get("servicio");
-  const prefillServicio = isServiceSlug(servicioParam) ? SERVICE_NAMES[servicioParam] : null;
+  const serviceSlug = isServiceSlug(servicioParam) ? servicioParam : null;
+  const prefillServicio = serviceSlug ? SERVICE_NAMES[serviceSlug] : null;
   const prefillProyecto = searchParams?.get("proyecto");
 
   const [selectedIntent, setSelectedIntent] = useState<IntentType>(prefillMotivo === "empleo" ? "empleo" : "servicio");
@@ -41,11 +44,42 @@ export function ContactForm() {
       ? `Hola Diego, me interesa consultar y cotizar el servicio «${prefillServicio}»...`
       : "";
 
-  // Conversión para GA4 vía GTM: el disparador "generate_lead" se configura en el contenedor.
-  useEffect(() => {
-    if (state.status === "success") {
-      sendGTMEvent({ event: "generate_lead", form: "contacto", request_type: selectedIntent });
+  // Trazabilidad invisible para el visitante: client_id de GA4, UTM, landing y
+  // referrer viajan con el envío y quedan en la fila de Supabase (Fase 3).
+  const submitWithAttribution = (formData: FormData) => {
+    const attribution = getAttribution();
+    for (const key of [...UTM_KEYS, "landing_page", "referrer"] as const) {
+      const value = attribution[key];
+      if (value) formData.set(key, value);
     }
+    const clientId = getGaClientId();
+    if (clientId) formData.set("ga_client_id", clientId);
+    if (serviceSlug) formData.set("service_interest", serviceSlug);
+    formAction(formData);
+  };
+
+  // Conversión para GA4 vía GTM, solo tras la confirmación de Supabase.
+  // Las propuestas laborales no son leads comerciales: van como interacción
+  // de reclutador para no inflar el evento clave `generate_lead`.
+  useEffect(() => {
+    if (state.status !== "success") return;
+    if (selectedIntent === "empleo") {
+      pushEvent({
+        event: "view_recruiter_profile",
+        target: "formulario_contacto",
+        audience_type: "recruiter",
+        form_id: CONTACT_FORM_ID,
+      });
+      return;
+    }
+    pushEvent({
+      event: "generate_lead",
+      lead_source: "formulario",
+      form_id: CONTACT_FORM_ID,
+      service_interest: serviceSlug ?? undefined,
+      request_type: selectedIntent,
+      cta_location: "contacto",
+    });
     // Solo al pasar a "success"; selectedIntent ya es el valor enviado.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [state.status]);
@@ -60,7 +94,8 @@ export function ContactForm() {
         <p className="mt-6 max-w-[56ch] leading-relaxed text-ink-muted">
           {state.message || "Gracias por escribirme. Revisaré los detalles y te responderé a tu correo en menos de 24 horas."}
         </p>
-        <div className="mt-10 flex flex-wrap items-center gap-4">
+        {/* Aviso posterior a un lead ya contado: no se mide como lead nuevo. */}
+        <div data-analytics="off" className="mt-10 flex flex-wrap items-center gap-4">
           <a
             href={CONTACT.whatsappUrl("Hola Diego, acabo de enviarte un mensaje a través de tu sitio web.")}
             target="_blank"
@@ -84,7 +119,7 @@ export function ContactForm() {
   }
 
   return (
-    <form action={formAction} className="space-y-12">
+    <form action={submitWithAttribution} className="space-y-12">
 
       <fieldset>
         <legend className={LABEL}>01 — ¿Cuál es el motivo de tu contacto? *</legend>

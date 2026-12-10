@@ -84,6 +84,7 @@ export function SiteMenu({ open, onClose }: { open: boolean; onClose: () => void
     <div
       ref={rootRef}
       id="site-menu"
+      data-cta-location="menu"
       role="dialog"
       aria-modal="true"
       aria-label="Menú principal"

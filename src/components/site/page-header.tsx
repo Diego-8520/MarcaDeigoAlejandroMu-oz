@@ -52,7 +52,7 @@ export function PageHeader({
           )}
           <Reveal immediate delay={0.4} className={notes && notes.length > 0 ? "lg:col-span-8" : "lg:col-span-8 lg:col-start-5"}>
             {lede && <div className="lede">{lede}</div>}
-            {actions && <div className="mt-8 flex flex-wrap items-center gap-3">{actions}</div>}
+            {actions && <div data-cta-location="cabecera" className="mt-8 flex flex-wrap items-center gap-3">{actions}</div>}
           </Reveal>
         </div>
       )}
