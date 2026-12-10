@@ -4,6 +4,7 @@ import { useEffect, useSyncExternalStore } from "react";
 import { usePathname } from "next/navigation";
 import type Lenis from "lenis";
 import { loadMotion, loadMotionIfStarted, motionEnabled } from "./gsap";
+import { useRuleDraw } from "./rule-draw";
 
 // Lenis es un sistema externo a React: se expone con un store mínimo.
 let current: Lenis | null = null;
@@ -35,6 +36,7 @@ export function useLenis() {
 export function MotionProvider({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const lenis = useLenis();
+  useRuleDraw(pathname);
 
   // Lenis y GSAP llegan después de la hidratación (import dinámico): el
   // scroll es nativo durante ese primer instante y luego se suaviza.

@@ -487,3 +487,65 @@ body {
     animation: brand-cursor-blink 1s steps(1, end) 1.6s 4;
   }
 }
+
+/* ------------------------------------------------------------------ */
+/* Líneas divisorias que se dibujan (elemento «Rule» del kit de video)  */
+/* useRuleDraw marca `data-drawn` al entrar en vista; sin JS o con      */
+/* movimiento reducido la línea se ve completa desde el inicio.         */
+/* ------------------------------------------------------------------ */
+.rule-draw {
+  position: relative;
+}
+.rule-draw::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  background: var(--line);
+  transform-origin: left center;
+  pointer-events: none;
+  transition: transform 900ms var(--ease-out-expo);
+}
+.js-motion .rule-draw:not([data-drawn])::before {
+  transform: scaleX(0);
+}
+/* Respaldo: si el script no llega, la línea aparece igual. */
+.js-motion .rule-draw:not([data-rule-ready]):not([data-drawn])::before {
+  animation: reveal-fallback 0s 2.5s forwards;
+}
+
+/* ------------------------------------------------------------------ */
+/* Logo que se dibuja (LogoDraw): primera visita de la sesión.          */
+/* El script de arranque añade `logo-intro`; CSS puro, sin esperar JS.  */
+/* ------------------------------------------------------------------ */
+@keyframes logo-stroke {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes logo-fill {
+  from { fill-opacity: 0; }
+  to { fill-opacity: 1; }
+}
+@keyframes logo-stroke-out {
+  to { stroke-opacity: 0; }
+}
+@keyframes logo-drop {
+  0% { opacity: 0; transform: translateY(-400%); }
+  1% { opacity: 1; }
+  100% { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .logo-intro .brand-mark--intro .brand-mark-d {
+    stroke: currentColor;
+    stroke-width: 8;
+    stroke-dasharray: 1;
+    animation:
+      logo-stroke 870ms var(--ease-in-out-quart) 200ms both,
+      logo-fill 460ms var(--ease-out-expo) 870ms both,
+      logo-stroke-out 300ms ease 1100ms both;
+  }
+  .logo-intro .brand-mark--intro .brand-mark-cursor {
+    animation: logo-drop 540ms var(--ease-out-expo) 1130ms both;
+  }
+}

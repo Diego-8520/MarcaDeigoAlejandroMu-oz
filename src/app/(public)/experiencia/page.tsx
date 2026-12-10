@@ -66,7 +66,7 @@ export default async function ExperienciaPage() {
       />
 
       {/* 1. Experiencia: línea de tiempo */}
-      <section className="container-x border-t border-line py-24 sm:py-32">
+      <section className="container-x rule-draw py-24 sm:py-32">
         <SectionHeading
           index="01"
           eyebrow="Experiencia laboral"
@@ -107,7 +107,7 @@ export default async function ExperienciaPage() {
       </section>
 
       {/* 2. Formación */}
-      <section id="educacion" className="container-x scroll-mt-20 border-t border-line py-24 sm:py-32">
+      <section id="educacion" className="container-x scroll-mt-20 rule-draw py-24 sm:py-32">
         <SectionHeading
           index="02"
           eyebrow="Formación académica"
@@ -136,7 +136,7 @@ export default async function ExperienciaPage() {
 
       {/* 3. Certificaciones */}
       {certifications.length > 0 && (
-        <section className="container-x border-t border-line py-24 sm:py-32">
+        <section className="container-x rule-draw py-24 sm:py-32">
           <SectionHeading
             index="03"
             eyebrow="Certificaciones & credenciales"

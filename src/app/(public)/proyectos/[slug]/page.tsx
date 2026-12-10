@@ -299,7 +299,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
 
         <div className="space-y-20 lg:col-span-8 lg:col-start-5">
           {chapters.map((chapter, i) => (
-            <section key={chapter.key} aria-labelledby={`cap-${chapter.key}`} className="border-t border-line pt-8">
+            <section key={chapter.key} aria-labelledby={`cap-${chapter.key}`} className="rule-draw pt-8">
               <div className="grid grid-cols-1 gap-6 sm:grid-cols-8">
                 <span className="display text-5xl text-signal sm:col-span-2">{String(i + 1).padStart(2, "0")}</span>
                 <div className="sm:col-span-6">
@@ -320,7 +320,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
 
       {/* Recorrido por las secciones clave */}
       {tour.length > 0 && (
-        <section aria-labelledby="recorrido" className="container-x border-t border-line py-20 sm:py-28">
+        <section aria-labelledby="recorrido" className="container-x rule-draw py-20 sm:py-28">
           <div className="mb-14 grid grid-cols-1 gap-6 lg:grid-cols-12">
             <p className="eyebrow lg:col-span-3">
               <span className="text-signal">{String(chapters.length + 1).padStart(2, "0")} —</span> Recorrido
@@ -335,7 +335,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
 
       {/* Testimonios vinculados */}
       {testimonials.length > 0 && (
-        <section className="container-x border-t border-line py-20">
+        <section className="container-x rule-draw py-20">
           <p className="eyebrow">Testimonios sobre este proyecto</p>
           <div className="mt-10 space-y-14">
             {testimonials.map((t) => (
@@ -356,7 +356,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
       )}
 
       {/* CTA de conversión */}
-      <section className="container-x border-t border-line py-16 sm:py-20">
+      <section className="container-x rule-draw py-16 sm:py-20">
         <div className="grid grid-cols-1 items-end gap-8 lg:grid-cols-12">
           <div className="lg:col-span-7 lg:col-start-4">
             <p className="eyebrow text-signal">¿Te interesa una solución similar?</p>

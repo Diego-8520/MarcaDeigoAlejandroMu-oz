@@ -64,7 +64,7 @@ export default async function CvPage() {
       />
 
       {/* Documento: resumen ejecutivo como una hoja impresa */}
-      <section className="container-x border-t border-line py-20 sm:py-28">
+      <section className="container-x rule-draw py-20 sm:py-28">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-6">
           <div className="lg:col-span-3">
             <p className="eyebrow">Resumen ejecutivo para reclutadores</p>
@@ -81,7 +81,7 @@ export default async function CvPage() {
       </section>
 
       {/* Descarga */}
-      <section className="border-t border-line bg-surface">
+      <section className="rule-draw bg-surface">
         <div className="container-x py-16 sm:py-24">
           {primaryCv ? (
             <div className="grid grid-cols-1 items-end gap-10 lg:grid-cols-12 lg:gap-6">

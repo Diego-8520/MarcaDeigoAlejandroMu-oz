@@ -38,7 +38,7 @@ export default function ContactoPage() {
         lede="¿Tienes una propuesta laboral para tu equipo de ingeniería o necesitas desarrollar un producto web a medida? Cuéntame sobre ello. Respondo personalmente cada mensaje."
       />
 
-      <section className="container-x border-t border-line py-20 sm:py-28">
+      <section className="container-x rule-draw py-20 sm:py-28">
         <div className="grid grid-cols-1 gap-20 lg:grid-cols-12 lg:gap-6">
           <aside className="space-y-12 lg:col-span-4">
             <div>

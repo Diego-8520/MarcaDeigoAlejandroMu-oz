@@ -47,7 +47,7 @@ export default async function ProyectosPage() {
         )}
       </section>
 
-      <section className="container-x border-t border-line py-16 sm:py-20">
+      <section className="container-x rule-draw py-16 sm:py-20">
         <div className="grid grid-cols-1 items-end gap-8 lg:grid-cols-12">
           <div className="lg:col-span-7 lg:col-start-4">
             <h2 className="display display-sm text-ink">
