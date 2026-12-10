@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Reveal, SplitReveal } from "@/components/motion/reveal";
+import { TypeLabel } from "@/components/motion/type-label";
 
 export interface PageNote {
   label: string;
@@ -30,7 +31,7 @@ export function PageHeader({
       <Reveal immediate className="flex items-center gap-4 font-mono text-[11px] uppercase tracking-[0.08em]">
         <span className="text-signal">{index}</span>
         <span aria-hidden="true" className="h-px w-10 bg-line-focus" />
-        <span className="text-ink-muted">{eyebrow}</span>
+        <TypeLabel className="text-ink-muted">{eyebrow}</TypeLabel>
       </Reveal>
 
       <SplitReveal as="h1" immediate className="display display-lg mt-8 text-ink sm:mt-10">
@@ -77,7 +78,7 @@ export function SectionHeading({
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
       <div className="flex items-center gap-4 font-mono text-[11px] uppercase tracking-[0.08em] lg:col-span-3 lg:items-start">
         <span className="text-signal">{index}</span>
-        <span className="text-ink-muted">{eyebrow}</span>
+        <TypeLabel className="text-ink-muted">{eyebrow}</TypeLabel>
       </div>
       <div className="lg:col-span-9">
         <SplitReveal id={id} className="display display-md text-ink">

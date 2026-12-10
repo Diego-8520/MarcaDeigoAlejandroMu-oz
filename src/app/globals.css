@@ -549,3 +549,50 @@ body {
     animation: logo-drop 540ms var(--ease-out-expo) 1130ms both;
   }
 }
+
+/* ------------------------------------------------------------------ */
+/* Rótulos que se escriben (MonoType del kit de video): <TypeLabel>.    */
+/* El ancho crece por pasos de un carácter (fuente mono: 1ch + tracking) */
+/* y el cursor lima parpadea dos veces y se va. Sin JS: texto completo.  */
+/* ------------------------------------------------------------------ */
+.type-on {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+}
+.type-on__text {
+  display: inline-block;
+  overflow: hidden;
+}
+.type-on__cursor {
+  display: none;
+  width: 0.75em;
+  height: 0.75em;
+  margin-left: 0.35em;
+  background: var(--signal);
+}
+@keyframes type-blink-out {
+  0%, 24% { opacity: 1; }
+  25%, 49% { opacity: 0; }
+  50%, 74% { opacity: 1; }
+  75%, 100% { opacity: 0; }
+}
+@keyframes type-fallback {
+  to { max-width: none; }
+}
+.js-motion .type-on .type-on__text {
+  max-width: calc(var(--n) * (1ch + 0.08em) + 2px);
+  transition: max-width calc(var(--n) * 35ms) steps(var(--n), end);
+}
+.js-motion .type-on:not([data-drawn]) .type-on__text {
+  max-width: 0;
+}
+.js-motion .type-on:not([data-rule-ready]):not([data-drawn]) .type-on__text {
+  animation: type-fallback 0s 2.5s forwards;
+}
+.js-motion .type-on[data-rule-ready] .type-on__cursor {
+  display: inline-block;
+}
+.js-motion .type-on[data-drawn] .type-on__cursor {
+  animation: type-blink-out 800ms steps(1, end) calc(var(--n) * 35ms + 300ms) forwards;
+}

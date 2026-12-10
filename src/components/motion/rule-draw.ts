@@ -4,9 +4,10 @@ import { useEffect } from "react";
 import { motionEnabled } from "./gsap";
 
 /**
- * Líneas divisorias (`.rule-draw`) que se trazan de izquierda a derecha al
- * entrar en vista (elemento «Rule» del kit de video). El dibujo es una
- * transición CSS; aquí solo se marca cada línea con `data-drawn`.
+ * Animaciones que arrancan al entrar en vista: líneas divisorias
+ * (`.rule-draw`, «Rule» del kit de video) y rótulos que se escriben
+ * (`.type-on`, «MonoType»). El movimiento es CSS; aquí solo se marca
+ * cada elemento con `data-drawn`.
  *
  * Se usa IntersectionObserver y no ScrollTrigger para no forzar la descarga
  * de GSAP en páginas que no lo necesitan. Las líneas ya visibles al montar
@@ -14,7 +15,7 @@ import { motionEnabled } from "./gsap";
  */
 export function useRuleDraw(key: string) {
   useEffect(() => {
-    const lines = Array.from(document.querySelectorAll<HTMLElement>(".rule-draw:not([data-drawn])"));
+    const lines = Array.from(document.querySelectorAll<HTMLElement>(".rule-draw:not([data-drawn]), .type-on:not([data-drawn])"));
     if (lines.length === 0) return;
 
     const draw = (el: Element) => el.setAttribute("data-drawn", "");
