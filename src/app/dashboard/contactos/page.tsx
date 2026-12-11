@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ContactsList } from "@/components/contacts/contacts-list";
 import {
   CONTACT_STATUSES,
+  CONTACT_STATUS_LABELS,
   getContactsAdmin,
 } from "@/lib/data/contacts-queries";
 
@@ -53,7 +54,7 @@ export default async function ContactosPage({
                 : "px-3 py-1.5 text-ink-muted hover:text-signal"
             }
           >
-            {item}
+            {CONTACT_STATUS_LABELS[item]}
           </Link>
         ))}
       </nav>

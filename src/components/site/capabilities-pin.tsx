@@ -74,6 +74,7 @@ export function CapabilitiesPin({ items }: { items: Capability[] }) {
       <div ref={trackRef} className="flex flex-col gap-px bg-line lg:motion-safe:w-max lg:motion-safe:flex-row lg:motion-safe:bg-transparent lg:motion-safe:pl-[var(--gutter)]">
         {items.map((cap, i) => (
           <article
+            data-cta-location="inicio_servicios"
             key={cap.id}
             className="flex flex-col justify-between gap-10 bg-paper px-[var(--gutter)] py-12 lg:px-12 lg:py-10 lg:motion-safe:h-[68vh] lg:motion-safe:w-[min(78vw,72rem)] lg:motion-safe:border-l lg:motion-safe:border-line"
           >
