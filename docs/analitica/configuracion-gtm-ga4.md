@@ -178,10 +178,5 @@ columnas nuevas y fallaría contra una tabla sin ellas.
 Usa siempre minúsculas. El sitio guarda los UTM de entrada de cada sesión y los
 asocia al lead.
 
-| Dónde | Enlace |
-| :--- | :--- |
-| Perfil de LinkedIn | `https://diegoalejandromunoz.com/?utm_source=linkedin&utm_medium=social&utm_campaign=perfil_profesional` |
-| Perfil de GitHub | `https://diegoalejandromunoz.com/?utm_source=github&utm_medium=referral&utm_campaign=repositorio_portfolio` |
-| Firma de correo | `https://diegoalejandromunoz.com/?utm_source=firma_correo&utm_medium=email&utm_campaign=firma` |
-| Propuesta comercial | `https://diegoalejandromunoz.com/servicios?utm_source=propuesta&utm_medium=email&utm_campaign=cotizacion_cliente` |
-| WhatsApp Business (estado/catálogo) | `https://diegoalejandromunoz.com/?utm_source=whatsapp&utm_medium=social&utm_campaign=perfil_whatsapp` |
+Vocabulario, enlaces listos por red y documento, y cómo leerlos en GA4:
+`../brand/enlaces-utm-ga4.md` (fuente de verdad; no dupliques enlaces aquí).
