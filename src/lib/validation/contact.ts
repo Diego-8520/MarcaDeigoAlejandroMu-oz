@@ -20,6 +20,10 @@ export const contactTrackingSchema = z.object({
     (value) => (typeof value === "string" && /^\d{1,20}\.\d{1,20}$/.test(value) ? value : undefined),
     z.string().optional(),
   ),
+  gaSessionId: z.preprocess(
+    (value) => (typeof value === "string" && /^\d{1,20}$/.test(value) ? value : undefined),
+    z.string().optional(),
+  ),
   utmSource: trackingText(200),
   utmMedium: trackingText(200),
   utmCampaign: trackingText(200),
@@ -63,6 +67,7 @@ export function contactInsertRow(data: ContactInput) {
     form_id: CONTACT_FORM_ID,
     service_interest: data.serviceInterest ?? null,
     ga_client_id: data.gaClientId ?? null,
+    ga_session_id: data.gaSessionId ?? null,
     utm_source: data.utmSource ?? null,
     utm_medium: data.utmMedium ?? null,
     utm_campaign: data.utmCampaign ?? null,

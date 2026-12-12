@@ -5,6 +5,8 @@
  * formulario de contacto para que cada lead en Supabase sepa de dónde vino.
  */
 
+import { GA4_MEASUREMENT_ID } from "./ga4";
+
 export const UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"] as const;
 
 export type Attribution = Partial<Record<(typeof UTM_KEYS)[number] | "landing_page" | "referrer", string>>;
@@ -72,4 +74,27 @@ export function getGaClientId(): string | null {
     return `${parts[2]}.${parts[3]}`;
   }
   return null;
+}
+
+/**
+ * `session_id` de GA4 a partir de la cookie `_ga_<ID>` (sin el prefijo "G-").
+ * Admite los dos formatos que escribe gtag:
+ * - GS1.1.1700000000.3.1.1700000100.0.0.0 → 1700000000
+ * - GS2.1.s1700000000$o3$g1$t1700000100$j60$l0$h0 → 1700000000
+ * Sin consentimiento de analítica la cookie no existe y se devuelve null.
+ */
+export function getGaSessionId(measurementId: string = GA4_MEASUREMENT_ID): string | null {
+  if (typeof document === "undefined") return null;
+  const name = `_ga_${measurementId.replace(/^G-/, "")}`;
+  const match = document.cookie.match(new RegExp(`(?:^|;\\s*)${name}=([^;]+)`));
+  return match ? parseGaSessionCookie(decodeURIComponent(match[1])) : null;
+}
+
+export function parseGaSessionCookie(value: string): string | null {
+  const body = value.replace(/^GS\d+\.\d+\./, "");
+  if (body === value) return null;
+  const id = body.includes("$")
+    ? body.split("$").find((part) => /^s\d+$/.test(part))?.slice(1)
+    : body.split(".")[0];
+  return id && /^\d{1,20}$/.test(id) ? id : null;
 }
