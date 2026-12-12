@@ -82,6 +82,7 @@ export async function updateContactStatus(
     const ga4 = await sendLeadStatusToGa4({
       status,
       gaClientId: contact.gaClientId,
+      gaSessionId: contact.gaSessionId,
       requestType: contact.requestType,
       leadSource: contact.leadSource,
       serviceInterest: contact.serviceInterest,

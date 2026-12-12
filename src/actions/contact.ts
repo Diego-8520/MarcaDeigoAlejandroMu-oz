@@ -22,6 +22,7 @@ export async function submitContact(
     message: formData.get("message"),
     // Trazabilidad añadida por el cliente en segundo plano (Fase 3).
     gaClientId: field(formData, "ga_client_id"),
+    gaSessionId: field(formData, "ga_session_id"),
     utmSource: field(formData, "utm_source"),
     utmMedium: field(formData, "utm_medium"),
     utmCampaign: field(formData, "utm_campaign"),

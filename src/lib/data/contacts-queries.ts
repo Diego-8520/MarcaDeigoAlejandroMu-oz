@@ -53,6 +53,7 @@ export type Contact = {
   leadSource: string | null;
   serviceInterest: string | null;
   gaClientId: string | null;
+  gaSessionId: string | null;
   utmSource: string | null;
   utmMedium: string | null;
   utmCampaign: string | null;
@@ -76,6 +77,7 @@ type ContactRow = {
   lead_source: string | null;
   service_interest: string | null;
   ga_client_id: string | null;
+  ga_session_id: string | null;
   utm_source: string | null;
   utm_medium: string | null;
   utm_campaign: string | null;
@@ -87,7 +89,7 @@ type ContactRow = {
 };
 
 export const CONTACT_COLUMNS =
-  "id,name,email,company,request_type,message,status,notes,created_at,lead_source,service_interest,ga_client_id,utm_source,utm_medium,utm_campaign,landing_page,referrer,loss_reason,deal_value,deal_currency";
+  "id,name,email,company,request_type,message,status,notes,created_at,lead_source,service_interest,ga_client_id,ga_session_id,utm_source,utm_medium,utm_campaign,landing_page,referrer,loss_reason,deal_value,deal_currency";
 
 export function mapContact(row: ContactRow): Contact {
   return {
@@ -103,6 +105,7 @@ export function mapContact(row: ContactRow): Contact {
     leadSource: row.lead_source,
     serviceInterest: row.service_interest,
     gaClientId: row.ga_client_id,
+    gaSessionId: row.ga_session_id,
     utmSource: row.utm_source,
     utmMedium: row.utm_medium,
     utmCampaign: row.utm_campaign,

@@ -5,7 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { AlertCircle, ArrowRight, MessageSquare, RefreshCw } from "lucide-react";
 import { submitContact, type ContactActionState } from "@/actions/contact";
 import { pushEvent } from "@/lib/analytics/datalayer";
-import { getAttribution, getGaClientId, UTM_KEYS } from "@/lib/analytics/attribution";
+import { getAttribution, getGaClientId, getGaSessionId, UTM_KEYS } from "@/lib/analytics/attribution";
 import { CONTACT_FORM_ID } from "@/lib/validation/contact";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { CONTACT, SERVICE_NAMES, isServiceSlug } from "@/lib/site";
@@ -54,6 +54,8 @@ export function ContactForm() {
     }
     const clientId = getGaClientId();
     if (clientId) formData.set("ga_client_id", clientId);
+    const sessionId = getGaSessionId();
+    if (sessionId) formData.set("ga_session_id", sessionId);
     if (serviceSlug) formData.set("service_interest", serviceSlug);
     formAction(formData);
   };

@@ -7,7 +7,8 @@
  * - GA4_MEASUREMENT_ID: opcional, por defecto el de producción.
  */
 
-const DEFAULT_MEASUREMENT_ID = "G-2QBM904L7R";
+import { GA4_MEASUREMENT_ID } from "./ga4";
+
 const ENDPOINT = "https://www.google-analytics.com/mp/collect";
 
 export type LeadStatus = "nuevo" | "en-seguimiento" | "calificado" | "descartado" | "ganado" | "perdido" | "cerrado";
@@ -15,6 +16,7 @@ export type LeadStatus = "nuevo" | "en-seguimiento" | "calificado" | "descartado
 export type LeadForTracking = {
   status: LeadStatus;
   gaClientId: string | null;
+  gaSessionId: string | null;
   requestType: string;
   leadSource: string | null;
   serviceInterest: string | null;
@@ -65,13 +67,19 @@ export type SendResult = { sent: true; event: string } | { sent: false; reason: 
 export async function sendLeadStatusToGa4(lead: LeadForTracking): Promise<SendResult> {
   // Las propuestas laborales no son leads comerciales.
   if (lead.requestType === "empleo") return { sent: false, reason: "propuesta laboral" };
-  const event = leadStatusEvent(lead);
-  if (!event) return { sent: false, reason: "estado sin evento" };
+  const statusEvent = leadStatusEvent(lead);
+  if (!statusEvent) return { sent: false, reason: "estado sin evento" };
+  // Con session_id, GA4 une el evento a la sesión en que se envió el
+  // formulario y hereda su fuente / medio / campaña. Sin él, el evento llega
+  // como una sesión nueva sin origen.
+  const event: McpEvent = lead.gaSessionId
+    ? { ...statusEvent, params: { ...statusEvent.params, session_id: lead.gaSessionId } }
+    : statusEvent;
   if (!lead.gaClientId) return { sent: false, reason: "lead sin client_id de GA4" };
   const apiSecret = process.env.GA4_API_SECRET;
   if (!apiSecret) return { sent: false, reason: "falta GA4_API_SECRET" };
 
-  const measurementId = process.env.GA4_MEASUREMENT_ID || DEFAULT_MEASUREMENT_ID;
+  const measurementId = process.env.GA4_MEASUREMENT_ID || GA4_MEASUREMENT_ID;
   const url = `${ENDPOINT}?measurement_id=${encodeURIComponent(measurementId)}&api_secret=${encodeURIComponent(apiSecret)}`;
 
   try {
