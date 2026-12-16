@@ -1,5 +1,7 @@
 /**
  * Aviso por correo cada vez que alguien llena el formulario de contacto.
+ * Se llama desde `notifyNewContact` (notify-new-contact.ts), que aplica el
+ * límite anti-abuso; no llamar directo desde rutas públicas.
  *
  * Cloudflare Email Routing solo recibe y reenvía (contacto@ → Gmail); para
  * enviar se usa Resend (API REST, sin dependencia). El aviso va a

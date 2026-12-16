@@ -61,3 +61,12 @@ describe("sendContactNotification", () => {
     expect(result.sent).toBe(false);
   });
 });
+
+describe("exceedsNotifyLimit", () => {
+  it("permite hasta el límite y corta al superarlo", async () => {
+    const { exceedsNotifyLimit, MAX_PER_EMAIL, MAX_GLOBAL } = await import("./notify-new-contact");
+    expect(exceedsNotifyLimit({ sameEmail: MAX_PER_EMAIL, total: MAX_GLOBAL })).toBeNull();
+    expect(exceedsNotifyLimit({ sameEmail: MAX_PER_EMAIL + 1, total: 1 })).toMatch(/mismo correo/);
+    expect(exceedsNotifyLimit({ sameEmail: 1, total: MAX_GLOBAL + 1 })).toMatch(/en 1 h/);
+  });
+});

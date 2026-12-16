@@ -1,5 +1,5 @@
 import { NextResponse, after } from "next/server";
-import { sendContactNotification } from "@/lib/email/contact-notification";
+import { notifyNewContact } from "@/lib/email/notify-new-contact";
 import { contactInsertRow, contactSchema } from "@/lib/validation/contact";
 import { createClient } from "@/lib/supabase/server";
 
@@ -22,7 +22,7 @@ export async function POST(request: Request) {
   }
 
   const lead = parsed.data;
-  after(() => sendContactNotification(lead));
+  after(() => notifyNewContact(lead));
 
   return NextResponse.json({ ok: true });
 }

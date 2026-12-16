@@ -2,7 +2,7 @@
 
 import { contactInsertRow, contactSchema } from "@/lib/validation/contact";
 import { createClient } from "@/lib/supabase/server";
-import { sendContactNotification } from "@/lib/email/contact-notification";
+import { notifyNewContact } from "@/lib/email/notify-new-contact";
 import { after } from "next/server";
 
 export type ContactActionState = {
@@ -50,7 +50,7 @@ export async function submitContact(
 
     // Aviso por correo tras responder: no retrasa ni bloquea el envío.
     const lead = parsed.data;
-    after(() => sendContactNotification(lead));
+    after(() => notifyNewContact(lead));
 
     return { status: "success", message: "Mensaje enviado. Te responderé pronto." };
   } catch {
