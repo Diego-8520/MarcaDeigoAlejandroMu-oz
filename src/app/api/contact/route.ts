@@ -1,4 +1,5 @@
-import { NextResponse } from "next/server";
+import { NextResponse, after } from "next/server";
+import { notifyNewContact } from "@/lib/email/notify-new-contact";
 import { contactInsertRow, contactSchema } from "@/lib/validation/contact";
 import { createClient } from "@/lib/supabase/server";
 
@@ -19,6 +20,9 @@ export async function POST(request: Request) {
   if (error) {
     return NextResponse.json({ error: "No se pudo guardar el contacto." }, { status: 500 });
   }
+
+  const lead = parsed.data;
+  after(() => notifyNewContact(lead));
 
   return NextResponse.json({ ok: true });
 }

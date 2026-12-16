@@ -2,6 +2,8 @@
 
 import { contactInsertRow, contactSchema } from "@/lib/validation/contact";
 import { createClient } from "@/lib/supabase/server";
+import { notifyNewContact } from "@/lib/email/notify-new-contact";
+import { after } from "next/server";
 
 export type ContactActionState = {
   status: "idle" | "success" | "error";
@@ -46,7 +48,9 @@ export async function submitContact(
 
     if (error) throw error;
 
-    // TODO: disparar webhook de n8n para notificación por email.
+    // Aviso por correo tras responder: no retrasa ni bloquea el envío.
+    const lead = parsed.data;
+    after(() => notifyNewContact(lead));
 
     return { status: "success", message: "Mensaje enviado. Te responderé pronto." };
   } catch {
