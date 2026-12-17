@@ -8,6 +8,7 @@ páginas públicas. Si el sitio cambia, este archivo cambia con él.
 Contexto completo de diseño: `../referencias/branding-contexto-diseno.txt`
 (carpeta de marca, fuera del repo). Piezas de perfil generadas:
 `../logo/redes/{svg,png}` con `python logo/fuente/redes.py logo/redes/svg`.
+Fotos de perfil: `../logo/redes/avatares` con `python logo/fuente/avatares.py`.
 
 ---
 
@@ -54,13 +55,20 @@ DATOS MONO · STACK · FECHA      DIEGOALEJANDROMUNOZ.COM
 - **Usuario objetivo:** `dalejandromunoz` (ya usado en LinkedIn). Reservarlo en
   Instagram, X, Threads, TikTok y YouTube. GitHub se queda en `Diego-8520`
   (las URLs de repos ya publicadas dependen de él).
-- **Avatar:** `avatar-oscuro.png` (D hueso + cursor lima sobre tinta). Para
-  fondos claros o variedad: `avatar-lima.png`. Si se usa foto, en escala de
-  grises sobre fondo `#0B0B0A`, como el retrato de `/sobre-mi`.
+- **Avatar:** archivos de `logo/redes/avatares` (símbolo al 58 %, centrado
+  óptico, dentro del círculo que recortan las redes; se lee hasta 32 px).
+  `avatar-lima-*` en TikTok e Instagram (su interfaz oscura se come el avatar
+  oscuro); `avatar-oscuro-*` en LinkedIn, X, YouTube, Facebook y GitHub, junto a
+  los banners oscuros. Si se usa foto, en escala de grises sobre fondo
+  `#0B0B0A`, como el retrato de `/sobre-mi`.
 - **Enlace:** siempre al sitio con UTM para leerlo en GA4:
   `https://www.diegoalejandromunoz.com/?utm_source=<red>&utm_medium=social&utm_campaign=bio`
 
 ### Bios (voz del sitio, sin emojis)
+
+Límites de caracteres: TikTok 80 (cada salto de línea cuenta) · Instagram 150 ·
+X 160 · Threads 150 · GitHub 160 · LinkedIn titular 220. En la columna Bio,
+` / ` es un salto de línea; la columna Red lleva las notas y no se copia.
 
 | Red | Bio |
 |---|---|
@@ -68,14 +76,20 @@ DATOS MONO · STACK · FECHA      DIEGOALEJANDROMUNOZ.COM
 | LinkedIn (acerca de) | Estudiante de Ingeniería de Sistemas (UNIAJC). Desarrollo aplicaciones web funcionales, paneles administrativos y herramientas con Next.js, React, TypeScript y PostgreSQL. Cada proyecto tiene código y demo verificables en diegoalejandromunoz.com. ¿Tienes un proyecto o una vacante? Respondo en menos de 24 h laborables. |
 | Instagram | Desarrollador de software — Cali, CO / Aplicaciones web, paneles e integraciones / Trabajo real y comprobable ↓ |
 | X / Threads | Desarrollo software con Next.js, TypeScript y Supabase. Comparto casos reales, decisiones técnicas y código. Cali, CO. |
-| TikTok / YouTube | Software que se construye en público: proyectos reales, código y proceso. Next.js · TypeScript · Supabase. |
+| TikTok (73 car.; sin stack: el público es amplio y lo muestran los videos) | Construyo apps web en público / Proyectos reales, código y proceso / Cali, CO |
+| TikTok sin enlace (63 car.; mientras TikTok no habilite el campo de enlace) | Apps web reales, construidas en público / diegoalejandromunoz.com |
+| YouTube | Software que se construye en público: proyectos reales, código y proceso. Next.js · TypeScript · Supabase. |
 | GitHub | Desarrollador de software · Next.js, React, TypeScript, Supabase · Cali, CO · diegoalejandromunoz.com |
 
 ### Piezas de perfil (en `logo/redes/png`)
 
 | Archivo | Medida | Uso |
 |---|---|---|
-| `avatar-oscuro.png` / `avatar-lima.png` | 1080×1080 | Foto de perfil en todas las redes (zona segura circular) |
+| `../avatares/avatar-{lima,oscuro}-1080.png` | 1080×1080 | Foto de perfil: TikTok, Instagram, Facebook |
+| `../avatares/avatar-{lima,oscuro}-800.png` | 800×800 | Foto de perfil: LinkedIn, YouTube |
+| `../avatares/avatar-{lima,oscuro}-400.png` | 400×400 | Foto de perfil: X, GitHub |
+| `../avatares/prueba-recorte-circular.png` | 1100×560 | Control: recorte circular a 220/110/56/40/32 px |
+| `avatar-oscuro.png` / `avatar-lima.png` | 1080×1080 | Versión anterior (símbolo al 46 %); reemplazada por `../avatares` |
 | `banner-linkedin.png` | 1584×396 | Portada LinkedIn. Texto a la derecha: la foto tapa la esquina inferior izquierda |
 | `banner-x.png` | 1500×500 | Cabecera X |
 | `banner-facebook.png` | 1640×624 | Portada Facebook |
