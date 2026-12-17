@@ -67,7 +67,8 @@ DATOS MONO · STACK · FECHA      DIEGOALEJANDROMUNOZ.COM
 ### Bios (voz del sitio, sin emojis)
 
 Límites de caracteres: TikTok 80 (cada salto de línea cuenta) · Instagram 150 ·
-X 160 · Threads 150 · GitHub 160 · LinkedIn titular 220.
+X 160 · Threads 150 · GitHub 160 · LinkedIn titular 220. En la columna Bio,
+` / ` es un salto de línea; la columna Red lleva las notas y no se copia.
 
 | Red | Bio |
 |---|---|
@@ -75,8 +76,8 @@ X 160 · Threads 150 · GitHub 160 · LinkedIn titular 220.
 | LinkedIn (acerca de) | Estudiante de Ingeniería de Sistemas (UNIAJC). Desarrollo aplicaciones web funcionales, paneles administrativos y herramientas con Next.js, React, TypeScript y PostgreSQL. Cada proyecto tiene código y demo verificables en diegoalejandromunoz.com. ¿Tienes un proyecto o una vacante? Respondo en menos de 24 h laborables. |
 | Instagram | Desarrollador de software — Cali, CO / Aplicaciones web, paneles e integraciones / Trabajo real y comprobable ↓ |
 | X / Threads | Desarrollo software con Next.js, TypeScript y Supabase. Comparto casos reales, decisiones técnicas y código. Cali, CO. |
-| TikTok (73 car.) | Construyo apps web en público / Proyectos reales, código y proceso / Cali, CO — tres líneas; sin stack: el público es amplio y lo muestran los videos |
-| TikTok sin enlace (63 car.) | Apps web reales, construidas en público / diegoalejandromunoz.com — mientras TikTok no habilite el campo de enlace |
+| TikTok (73 car.; sin stack: el público es amplio y lo muestran los videos) | Construyo apps web en público / Proyectos reales, código y proceso / Cali, CO |
+| TikTok sin enlace (63 car.; mientras TikTok no habilite el campo de enlace) | Apps web reales, construidas en público / diegoalejandromunoz.com |
 | YouTube | Software que se construye en público: proyectos reales, código y proceso. Next.js · TypeScript · Supabase. |
 | GitHub | Desarrollador de software · Next.js, React, TypeScript, Supabase · Cali, CO · diegoalejandromunoz.com |
 
