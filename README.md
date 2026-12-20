@@ -59,7 +59,10 @@ Ver `.env.example`. Nunca subir `.env.local` al repositorio.
 | ------------------------------- | ---------------------------------------------- |
 | `NEXT_PUBLIC_SUPABASE_URL`      | URL del proyecto Supabase                      |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Clave anonima (uso en cliente)                 |
-| `SUPABASE_SERVICE_ROLE_KEY`     | Clave de servicio (solo servidor, bypassa RLS) |
+| `SUPABASE_SERVICE_ROLE_KEY`     | Secret key de Supabase (`sb_secret_...`; solo servidor, bypassa RLS). En Vercel, tipo Sensitive |
+| `RESEND_API_KEY`                | Aviso por correo de cada lead del formulario (Resend, permiso Sending access). En Vercel, tipo Sensitive |
+| `CONTACT_NOTIFY_TO`             | Opcional. Destino del aviso; por defecto `contacto@diegoalejandromunoz.com` |
+| `CONTACT_NOTIFY_FROM`           | Opcional. Remitente del aviso; por defecto `Formulario web <formulario@diegoalejandromunoz.com>` |
 | `ADMIN_EMAILS`                  | **Obligatoria.** Emails con acceso al panel, separados por comas. Sin ella nadie entra a `/dashboard` |
 | `OPENAI_API_KEY`                | Fase 3 - AI Profile Assistant                  |
 | `N8N_WEBHOOK_URL`               | Fase 3 - notificaciones de leads               |
@@ -86,6 +89,27 @@ La conexión OAuth actual de GitHub solicita lectura de identidad y `public_repo
 para mantener el alcance limitado. Para descubrir repositorios privados con
 permisos de solo lectura será necesario crear una GitHub App independiente con
 permiso **Contents: read-only** y completar su flujo de instalación.
+
+## Correo de la marca
+
+La dirección pública es `contacto@diegoalejandromunoz.com` (`CONTACT.email` en
+`src/lib/site.ts`). El dominio usa Cloudflare como DNS y registrador.
+
+- **Recepción:** Cloudflare Email Routing reenvía `contacto@` a un Gmail. El
+  catch-all está en *Drop*. Registros: MX `route1/2/3.mx.cloudflare.net`,
+  SPF `v=spf1 include:_spf.mx.cloudflare.net ~all` y DKIM `cf2024-1._domainkey`.
+- **Envío:** Resend, región `sa-east-1`. Registros: TXT `resend._domainkey`,
+  CNAME `send` y `rsend` hacia `forge.rmta.net`, los dos en **DNS only** (sin
+  proxy). No se añade el MX de recepción de Resend porque rompería Email Routing.
+  - El formulario envía el aviso de cada lead desde `formulario@` con el
+    `reply_to` del visitante (`src/lib/email/`). Un límite por correo y por hora
+    evita inundar el buzón.
+  - Las respuestas manuales salen desde Gmail con «Enviar como» `contacto@`,
+    por SMTP `smtp.resend.com:587` (usuario `resend`, una API key propia de solo
+    envío).
+- **Autenticación:** DMARC `p=quarantine` con reportes en Cloudflare DMARC
+  Management, y DNSSEC activo (DS publicado por Cloudflare Registrar). Pasar a
+  `p=reject` y SPF `-all` cuando los reportes salgan limpios.
 
 ## Login con Google
 
