@@ -259,6 +259,7 @@ export default function ArquitecturaPage() {
             "Al crear o editar un proyecto, el panel consulta su repositorio de GitHub (lenguajes, temas, estrellas, README) y su sitio en vivo. Con eso propone título, descripción, tecnologías y textos de problema y solución como punto de partida; la redacción final siempre la reviso yo.",
             "Cuando un proyecto tiene URL pública, el servidor abre el sitio con un Chromium propio (Puppeteer y @sparticuz/chromium en Vercel) y guarda en Storage una captura de escritorio, hasta cuatro secciones con su título y una vista móvil. Una guarda contra SSRF impide apuntarlo a direcciones internas, y las imágenes que subo a mano nunca se reemplazan.",
             "La conexión con GitHub usa OAuth con alcance mínimo y el token se guarda cifrado con AES-256-GCM. Junto con las APIs de Vercel y de gestión de Supabase alimenta un inventario de recursos externos: repositorios, despliegues y bases de datos, para saber qué está publicado y qué falta documentar.",
+            "Cada mensaje del formulario de contacto se guarda primero en Supabase y, ya con la respuesta enviada al visitante, sale un aviso por correo con Resend desde el propio dominio. Un límite por remitente y por hora, contado sobre la misma tabla, evita que alguien inunde el buzón. El correo del dominio entra por Cloudflare Email Routing y sale firmado con SPF, DKIM y DMARC, y la zona DNS está protegida con DNSSEC.",
           ],
         },
         {

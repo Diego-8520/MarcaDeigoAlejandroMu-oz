@@ -21,7 +21,7 @@ export const NAV_ITEMS: NavItem[] = [
 const WHATSAPP_NUMBER = "573215150904";
 
 export const CONTACT = {
-  email: "diego_8520@outlook.com",
+  email: "contacto@diegoalejandromunoz.com",
   phoneDisplay: "+57 321 515 0904",
   linkedin: "https://www.linkedin.com/in/dalejandromunoz",
   linkedinHandle: "in/dalejandromunoz",
