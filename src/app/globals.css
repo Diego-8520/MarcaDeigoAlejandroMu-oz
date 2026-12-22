@@ -721,3 +721,22 @@ body {
     animation-delay: calc(var(--birth, 0s) + 1.35s);
   }
 }
+
+/* Servicios en celular: cada panel se queda fijo mientras su escena avanza con
+   el scroll. Solo con JS de movimiento activo; sin él, todo queda apilado. */
+@media (max-width: 1023px) and (prefers-reduced-motion: no-preference) {
+  .js-motion .cap-pinwrap {
+    height: 280svh;
+  }
+  .js-motion .cap-sticky {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    justify-content: center;
+    padding-top: 4rem;
+  }
+  .js-motion .cap-scene {
+    aspect-ratio: auto;
+    height: 46svh;
+  }
+}

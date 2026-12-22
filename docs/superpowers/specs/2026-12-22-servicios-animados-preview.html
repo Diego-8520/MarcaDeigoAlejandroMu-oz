@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Preview · Servicios animados</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root{--paper:#0b0b0a;--surface:#121210;--ink:#edebe6;--muted:#a3a09a;--subtle:#86837c;--line:#2a2926;--signal:#d4ff3a;--gutter:6vw}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{background:var(--paper);color:var(--ink);font-family:Archivo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  body{overflow-x:hidden}
+  .mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+  .serif{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400}
+  .hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:0 var(--gutter);gap:22px;border-bottom:1px solid var(--line)}
+  .hero h1{font-size:clamp(3rem,10vw,9rem);line-height:.85;font-weight:800;font-stretch:118%;letter-spacing:-.02em}
+  .hero p{color:var(--muted);max-width:52ch;line-height:1.6}
+  .tag{color:var(--signal)}
+
+  /* ---------- sección de servicios ---------- */
+  .head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;padding:0 var(--gutter);margin-bottom:28px}
+  .head .l{display:flex;gap:14px}
+  .panel{background:var(--paper);display:grid;gap:28px}
+  .num{color:var(--signal);font-weight:800;font-stretch:118%;line-height:.8;font-size:clamp(2.6rem,5vw,4.4rem)}
+  .eyebrow{color:var(--muted)}
+  .panel h3{font-size:clamp(1.5rem,2.6vw,2.4rem);line-height:1.02;font-weight:700;font-stretch:108%;margin-top:10px}
+  .panel .desc{color:var(--muted);line-height:1.6;margin-top:14px;max-width:52ch;font-size:15px}
+  .panel ul{list-style:none;margin-top:18px;padding-top:16px;border-top:1px solid var(--line);display:grid;gap:7px;font-size:14px}
+  .panel li{display:flex;gap:10px}.panel li b{color:var(--signal);font-family:"JetBrains Mono";font-weight:400}
+  .cta{margin-top:18px;display:inline-flex;gap:10px;color:var(--ink)}
+  .cta i{color:var(--signal);font-style:normal}
+  .anim{position:relative;border:1px solid var(--line);background:radial-gradient(120% 90% at 50% 40%,#151513,#0b0b0a);overflow:hidden}
+  .anim .stagebox{position:absolute;inset:34px 10px 10px 10px;display:flex;align-items:center;justify-content:center}
+  .stage{position:relative;width:800px;height:520px;flex:none;transform-origin:center}
+  .stage>svg,.stage>canvas{position:absolute;inset:0;width:800px;height:520px}
+  .anim .ph{position:absolute;left:12px;right:12px;top:10px;display:flex;justify-content:space-between;z-index:2;color:var(--subtle)}
+  .anim .ph b{color:var(--ink);font-weight:400}
+  .dots{display:flex;gap:4px}.dots i{width:14px;height:2px;background:var(--line)}.dots i.on{background:var(--signal)}
+
+  /* escritorio: pin horizontal */
+  @media (min-width:1024px){
+    #servicios{height:560vh;position:relative}
+    #servicios .sticky{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+    .track{display:flex;width:max-content;padding-left:var(--gutter);will-change:transform}
+    .pwrap{width:min(84vw,80rem);height:72vh;border-left:1px solid var(--line)}
+    .panel{height:100%;grid-template-columns:1.25fr 1fr;padding:28px 40px}
+    .anim{height:100%}
+    .txt{display:flex;flex-direction:column;justify-content:center}
+    .progress{margin:26px var(--gutter) 0;height:1px;background:var(--line)}
+    .progress i{display:block;height:100%;background:var(--signal);transform-origin:0 50%}
+    .bridge{position:absolute;z-index:5;pointer-events:none;display:flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid var(--signal);background:#0b0b0aee;color:var(--ink);opacity:0;white-space:nowrap}
+    .bridge i{width:8px;height:8px;border-radius:50%;background:var(--signal)}
+  }
+  /* celular: paneles apilados, cada uno anclado mientras avanza su animación */
+  @media (max-width:1023px){
+    .head{padding-top:72px}
+    .pwrap{height:280svh;position:relative;border-top:1px solid var(--line)}
+    .panel{position:sticky;top:0;height:100svh;grid-template-rows:auto 1fr;padding:56px var(--gutter) 22px;gap:16px;align-content:start}
+    .anim{height:46svh;order:-1}
+    .txt .desc,.txt ul,.txt .cta{display:none}
+    .txt .num{font-size:2rem}
+    .progress,.bridge{display:none}
+  }
+  .after{padding:120px var(--gutter);border-top:1px solid var(--line)}
+  .after h2{font-size:clamp(2.4rem,7vw,6rem);font-weight:800;font-stretch:112%;line-height:.9;margin-top:16px}
+
+  /* concepto 3 (DOM) */
+  .pc{position:absolute;left:0;top:0;display:flex;align-items:center;gap:8px;padding:0 10px;background:#1b1b19;border:1px solid #2f2e2a;border-radius:6px;overflow:hidden;will-change:transform}
+  .pc .ic{flex:none;width:16px;height:16px;border-radius:4px}
+  .pc .lb{font-family:"JetBrains Mono";font-size:11px;color:var(--ink);white-space:nowrap}
+  .dash{position:absolute;inset:0;pointer-events:none}
+  .dash .t{position:absolute;white-space:nowrap}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <span class="mono tag">Preview · sección de servicios</span>
+  <h1>Diego Alejandro <span class="serif">Muñoz</span></h1>
+  <p>(Aquí va tu hero tal como está hoy, sin cambios.) Baja despacio: la sección siguiente se ancla y cada panel cuenta su servicio con una animación que avanza con el scroll.</p>
+  <span class="mono tag">↓ Baja</span>
+</header>
+
+<section id="servicios">
+  <div class="sticky">
+    <div class="head mono"><span class="l"><span class="tag">01</span><span class="eyebrow">Qué puedo hacer por tu negocio</span></span><span>Ver servicios en detalle</span></div>
+    <div class="track" id="track">
+      <div class="pwrap"><article class="panel">
+        <div class="anim"><div class="ph mono"><b data-ph></b><span class="dots" data-dots></span></div><div class="stagebox"><div class="stage"><svg viewBox="0 0 800 520" id="a1"></svg></div></div></div>
+        <div class="txt"><span class="num">01</span><p class="mono eyebrow" style="margin-top:18px">Para que te encuentren y te escriban</p><h3>Tu página web, y la editas tú</h3>
+          <p class="desc">Una página rápida en el celular, con botón directo a tu WhatsApp y lista para aparecer en Google. Cambias textos, fotos y precios tú mismo, sin pagarle a nadie cada vez.</p>
+          <ul><li><b>+</b>Sitio o landing page adaptado a celular</li><li><b>+</b>Botón y formulario que llegan a tu WhatsApp o correo</li><li><b>+</b>Lista para que Google la encuentre</li><li><b>+</b>Editor de contenido y capacitación</li></ul>
+          <span class="cta mono">Cotizar este servicio <i>→</i></span></div>
+      </article></div>
+      <div class="pwrap"><article class="panel">
+        <div class="anim"><div class="ph mono"><b data-ph></b><span class="dots" data-dots></span></div><div class="stagebox"><div class="stage"><canvas id="a2" width="1600" height="1040"></canvas></div></div></div>
+        <div class="txt"><span class="num">02</span><p class="mono eyebrow" style="margin-top:18px">Para que ningún cliente se quede sin respuesta</p><h3>WhatsApp que atiende y organiza</h3>
+          <p class="desc">Un flujo en WhatsApp que pide los datos, recibe documentos y deja cada solicitud en orden para tu equipo. Cuando hace falta, pasa la conversación a una persona.</p>
+          <ul><li><b>+</b>Flujo guiado con paso a una persona</li><li><b>+</b>Cola de solicitudes ordenada para tu equipo</li><li><b>+</b>Autorización de datos personales (Ley 1581)</li><li><b>+</b>Documentación de cómo funciona</li></ul>
+          <span class="cta mono">Cotizar este servicio <i>→</i></span></div>
+      </article></div>
+      <div class="pwrap"><article class="panel">
+        <div class="anim"><div class="ph mono"><b data-ph></b><span class="dots" data-dots></span></div><div class="stagebox"><div class="stage" id="a3"></div></div></div>
+        <div class="txt"><span class="num">03</span><p class="mono eyebrow" style="margin-top:18px">Para dejar atrás el Excel y los chats sueltos</p><h3>Sistemas a la medida para ordenar tu operación</h3>
+          <p class="desc">Reúno en un solo lugar las solicitudes, inventarios o clientes que hoy se pierden entre chats y hojas de cálculo. Cada persona de tu equipo ve solo lo que le corresponde.</p>
+          <ul><li><b>+</b>Aplicación web con usuarios y permisos</li><li><b>+</b>Tus datos protegidos por usuario</li><li><b>+</b>Reportes de lo que pasa en tu negocio</li><li><b>+</b>Código fuente completo y documentado</li></ul>
+          <span class="cta mono">Cotizar este servicio <i>→</i></span></div>
+      </article></div>
+    </div>
+    <div class="progress"><i id="prog"></i></div>
+    <div class="bridge mono" id="bridge"><i></i><span id="bridgeTxt"></span></div>
+  </div>
+</section>
+
+<section class="after"><span class="mono tag">02 · Trabajo real</span><h2>Proyectos <span class="serif">reales</span></h2><p style="color:var(--muted);margin-top:16px">(Aquí sigue la página como está hoy.)</p></section>
+
+<script>
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const seg=(p,a,b)=>clamp((p-a)/(b-a));
+const lerp=(a,b,t)=>a+(b-a)*t;
+const eo=t=>1-Math.pow(1-t,3);
+const eio=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const NS="http://www.w3.org/2000/svg";
+const el=(tag,attrs={},parent,txt)=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(txt!=null)e.textContent=txt;parent&&parent.appendChild(e);return e};
+const phaseIdx=(p,list)=>{let r=0;list.forEach((x,i)=>{if(p>=x[0])r=i});return r};
+function rnd(seed){return()=>{seed=(seed*16807)%2147483647;return(seed-1)/2147483646}}
+
+/* =====================================================================
+   1. TU PÁGINA WEB — de boceto a negocio, y la editas tú
+   ===================================================================== */
+function build1(svg){
+  const defs=el("defs",{},svg);
+  defs.innerHTML=`<linearGradient id="g-food" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f29a3b"/><stop offset="1" stop-color="#b8381f"/></linearGradient>
+  <linearGradient id="g-c1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e7b65a"/><stop offset="1" stop-color="#8a4a1c"/></linearGradient>
+  <linearGradient id="g-c2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4e2b8"/><stop offset="1" stop-color="#c9893d"/></linearGradient>
+  <linearGradient id="g-c3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9cc46a"/><stop offset="1" stop-color="#3f6b2c"/></linearGradient>
+  <clipPath id="clip-browser"><rect x="60" y="70" width="680" height="400"/></clipPath>`;
+  const browser=el("g",{},svg);
+  const G={sketch:el("g",{fill:"none",stroke:"#d4ff3a","stroke-width":2,"stroke-linecap":"round","stroke-linejoin":"round"},browser),plan:el("g",{fill:"none",stroke:"#86837c","stroke-width":1},browser),code:el("g",{},browser),live:el("g",{"clip-path":"url(#clip-browser)"},browser),frame:el("g",{fill:"none",stroke:"#2a2926"},browser),edit:el("g",{},browser),cursor:el("g",{},browser)};
+  const phone=el("g",{},svg);
+  const BOX={nav:[90,84,640,16],title:[90,124,300,46],sub:[90,184,220,14],btn:[90,214,130,34],img:[430,116,280,146],c1:[90,290,190,156],c2:[300,290,190,156],c3:[510,290,200,156]};
+  const r=rnd(7);const wob=(x,y,w,h)=>{const j=()=>(r()-.5)*5;return `M${x+j()} ${y+j()} L${x+w+j()} ${y+j()} L${x+w+j()} ${y+h+j()} L${x+j()} ${y+h+j()} Z`};
+  const sk=[];const add=d=>sk.push(el("path",{d},G.sketch));
+  add(wob(60,30,680,440));add(`M60 70 L740 71`);[78,94,110].forEach(cx=>add(`M${cx-4} 50 a4 4 0 1 0 8 0 a4 4 0 1 0 -8 0`));
+  add("M90 92 L140 91 M600 92 L630 93 M645 92 L675 91 M690 92 L720 92");add("M90 140 Q120 128 150 142 T210 140 T270 142 T330 138 M90 160 Q130 150 170 162 T250 158");
+  add("M90 190 L300 189");add(wob(...BOX.btn));add(wob(...BOX.img));add("M430 116 L710 262 M710 116 L430 262");
+  ["c1","c2","c3"].forEach(k=>{const[x,y,w,h]=BOX[k];add(wob(x,y,w,h));add(`M${x+12} ${y+h-34} L${x+w-40} ${y+h-34} M${x+12} ${y+h-18} L${x+w-80} ${y+h-18}`)});
+  sk.forEach(p=>{const L=p.getTotalLength();p.dataset.l=L;p.style.strokeDasharray=L;p.style.strokeDashoffset=L});
+  const planEls=Object.values(BOX).map(([x,y,w,h])=>el("rect",{x,y,width:w,height:h,"stroke-dasharray":"3 4"},G.plan));
+  el("rect",{x:60,y:30,width:680,height:440},G.frame);el("line",{x1:60,y1:70,x2:740,y2:70},G.frame);[78,94,110].forEach(cx=>el("circle",{cx,cy:50,r:4,fill:"#2a2926",stroke:"none"},G.frame));
+  const tags={nav:"<nav>",title:"<h1>",sub:"<p>",btn:"<button>",img:"<img>",c1:"<article>",c2:"<article>",c3:"<article>"};const code=[];
+  Object.entries(BOX).forEach(([k,[x,y,w,h]],bi)=>{const rr=rnd(bi+3);code.push({tag:el("text",{x:x+6,y:y+12,fill:"#d4ff3a","font-family":"JetBrains Mono","font-size":9},G.code,tags[k])});
+    const n=Math.max(0,Math.floor((h-18)/10));for(let i=0;i<n;i++){const lw=(w-24)*(0.3+rr()*0.65);code.push({r:el("rect",{x:x+6+(rr()<.3?10:0),y:y+18+i*10,width:0,height:4,fill:["#86837c","#a3a09a","#d4ff3a","#6e8bff"][Math.floor(rr()*4)],opacity:.8},G.code),w:lw})}});
+  const L=G.live;const bg=el("rect",{x:60,y:70,width:680,height:400,fill:"#f6efe3"},L);const parts=[];const lv=(t,a,x)=>{const e=el(t,a,L,x);parts.push(e);return e};
+  lv("text",{x:90,y:97,"font-family":"Archivo","font-weight":800,"font-size":13,fill:"#2b1a10"},"FOGÓN CALEÑO");
+  lv("text",{x:560,y:97,"font-family":"Archivo","font-size":10,fill:"#6b5444"},"Menú    Reservas    Contacto");
+  const tA=lv("text",{x:90,y:150,"font-family":"Archivo","font-weight":800,"font-size":34,fill:"#2b1a10"},"Sabor del");
+  const tB=lv("text",{x:90,y:180,"font-family":"Instrument Serif","font-style":"italic","font-size":32,fill:"#b8381f"},"Pacífico");
+  lv("text",{x:90,y:202,"font-family":"Archivo","font-size":10,fill:"#6b5444"},"Cocina tradicional en el barrio San Antonio, Cali");
+  lv("rect",{x:90,y:214,width:130,height:34,rx:17,fill:"#b8381f"});lv("text",{x:111,y:235,"font-family":"Archivo","font-weight":700,"font-size":11,fill:"#fff"},"Reservar mesa");
+  lv("rect",{x:430,y:116,width:280,height:146,rx:6,fill:"url(#g-food)"});lv("circle",{cx:570,cy:189,r:52,fill:"#f6efe3",opacity:.95});lv("circle",{cx:570,cy:189,r:38,fill:"#e9a24a"});lv("circle",{cx:556,cy:180,r:9,fill:"#7a2d14"});lv("circle",{cx:582,cy:198,r:7,fill:"#3f6b2c"});
+  [["c1","g-c1","Sancocho de gallina","$32.000"],["c2","g-c2","Encocado de pescado","$38.000"],["c3","g-c3","Arroz atollado","$29.000"]].forEach(([k,g,n,pr])=>{const[x,y,w,h]=BOX[k];lv("rect",{x,y,width:w,height:h,rx:6,fill:"#fff"});lv("rect",{x:x+8,y:y+8,width:w-16,height:h-62,rx:4,fill:`url(#${g})`});lv("text",{x:x+12,y:y+h-34,"font-family":"Archivo","font-weight":700,"font-size":11,fill:"#2b1a10"},n);lv("text",{x:x+12,y:y+h-16,"font-family":"JetBrains Mono","font-size":10,fill:"#b8381f"},pr)});
+  /* edición */
+  const selBox=el("rect",{x:84,y:116,width:312,height:72,fill:"none",stroke:"#2d6bff","stroke-width":1.5,"stroke-dasharray":"4 3",opacity:0},G.edit);
+  const caret=el("rect",{x:0,y:124,width:2,height:30,fill:"#2d6bff",opacity:0},G.edit);
+  const saved=el("g",{opacity:0},G.edit);el("rect",{x:250,y:428,width:180,height:28,rx:14,fill:"#0b0b0a"},saved);el("text",{x:266,y:446,"font-family":"JetBrains Mono","font-size":10,fill:"#d4ff3a"},saved,"✓ GUARDADO · LO HICISTE TÚ");
+  const cur=el("g",{},G.cursor);el("path",{d:"M0 0 L0 18 L5 13 L9 22 L12 21 L8 12 L15 12 Z",fill:"#fff",stroke:"#0b0b0a","stroke-width":1.2},cur);
+  const ring=el("circle",{cx:155,cy:231,r:10,fill:"none",stroke:"#b8381f","stroke-width":2,opacity:0},G.cursor);
+  el("rect",{x:590,y:110,width:170,height:340,rx:26,fill:"#0b0b0a",stroke:"#3a3935","stroke-width":2},phone);el("rect",{x:598,y:118,width:154,height:324,rx:20,fill:"#121210"},phone);el("rect",{x:648,y:124,width:54,height:12,rx:6,fill:"#0b0b0a"},phone);
+  el("text",{x:675,y:190,"text-anchor":"middle","font-family":"Archivo","font-weight":700,"font-size":34,fill:"#edebe6"},phone,"7:42");el("text",{x:675,y:208,"text-anchor":"middle","font-family":"Archivo","font-size":10,fill:"#86837c"},phone,"sábado, 14 de marzo");
+  const toasts=[["GOOGLE","Te encontraron","«restaurante pacífico cali»"],["WHATSAPP","Nuevo mensaje","«¿Hay mesa para 4 hoy?»"],["FORMULARIO","Reserva recibida","Sábado · 8:00 p. m."]].map(([a,b,c],i)=>{const g=el("g",{},phone);const y=226+i*62;el("rect",{x:604,y,width:142,height:54,rx:12,fill:"#1f1f1c",stroke:"#2a2926"},g);el("rect",{x:612,y:y+9,width:14,height:14,rx:4,fill:i==1?"#25d366":"#d4ff3a"},g);el("text",{x:632,y:y+20,"font-family":"JetBrains Mono","font-size":7,fill:"#86837c"},g,a);el("text",{x:612,y:y+34,"font-family":"Archivo","font-weight":700,"font-size":9,fill:"#edebe6"},g,b);el("text",{x:612,y:y+46,"font-family":"Archivo","font-size":8,fill:"#a3a09a"},g,c);return g});
+  const type=(e,from,to)=>e<.4?from.slice(0,Math.round(from.length*(1-e/.4))):to.slice(0,Math.round(to.length*(e-.4)/.6));
+  const PH=[[0,"Boceto"],[.16,"Plano"],[.32,"Código"],[.48,"En vivo"],[.64,"Te escriben"],[.82,"La editas tú"]];
+  return{PH,draw(p){
+    sk.forEach((s,i)=>{const t=eo(seg(p,.01+i*.005,.09+i*.005));s.style.strokeDashoffset=s.dataset.l*(1-t)});
+    G.sketch.style.opacity=(1-seg(p,.17,.23)*.85)*(1-seg(p,.48,.53));
+    planEls.forEach((e,i)=>{const t=eo(seg(p,.16+i*.007,.23+i*.007));e.setAttribute("opacity",t*(1-seg(p,.5,.54)))});
+    G.frame.style.opacity=seg(p,.2,.26);
+    const ci=seg(p,.3,.46),N=code.length;code.forEach((c,i)=>{const t=eo(seg(ci,i/N*.8,i/N*.8+.2));c.r?c.r.setAttribute("width",c.w*t):c.tag.setAttribute("opacity",t)});G.code.style.opacity=1-seg(p,.5,.54);
+    bg.setAttribute("opacity",eo(seg(p,.48,.55)));parts.forEach((e,i)=>e.setAttribute("opacity",eo(seg(p,.49+i*.002,.55+i*.002))));
+    /* cursor: primero reserva, luego edita */
+    const c1=eio(seg(p,.55,.62)),c2=eio(seg(p,.83,.87));
+    let cx=lerp(520,150,c1),cy=lerp(420,228,c1);cx=lerp(cx,220,c2);cy=lerp(cy,150,c2);
+    cur.setAttribute("transform",`translate(${cx} ${cy})`);G.cursor.style.opacity=seg(p,.55,.57)*(1-seg(p,.68,.7))+seg(p,.82,.84)*(1-seg(p,.97,1));
+    const ck=seg(p,.62,.66);ring.setAttribute("opacity",ck>0&&ck<1?1-ck:0);ring.setAttribute("r",10+ck*22);
+    const pin=eo(seg(p,.64,.7));browser.style.transformOrigin="400px 260px";browser.style.transform=`translateX(${-70*pin}px) scale(${1-.08*pin})`;
+    phone.style.transform=`translateX(${(1-pin)*260}px)`;phone.style.opacity=pin;
+    toasts.forEach((g,i)=>{const t=eo(seg(p,.69+i*.035,.73+i*.035));g.style.opacity=t;g.style.transform=`translateY(${(1-t)*-14}px)`});
+    /* edición */
+    const ed=seg(p,.87,.96);selBox.setAttribute("opacity",seg(p,.86,.88)*(1-seg(p,.96,.98)));
+    tA.textContent=ed<.5?type(ed*2,"Sabor del","Hoy hay"):"Hoy hay";tB.textContent=ed<.5?"Pacífico":type((ed-.5)*2,"Pacífico","sancocho");
+    if(ed>0&&ed<1){const tgt=ed<.5?tA:tB;let w=0;try{w=tgt.getComputedTextLength()}catch(e){}caret.setAttribute("x",90+w+2);caret.setAttribute("y",ed<.5?124:154);caret.setAttribute("opacity",1)}else caret.setAttribute("opacity",0);
+    saved.setAttribute("opacity",eo(seg(p,.95,.99)));
+  }};
+}
+
+/* =====================================================================
+   2. WHATSAPP QUE ATIENDE Y ORGANIZA — la señal
+   ===================================================================== */
+function build2(cv){
+  const x=cv.getContext("2d");x.setTransform(2,0,0,2,0,0);
+  const r=rnd(11);
+  const HUB0=[400,262],HUB1=[150,262];
+  const CL=Array.from({length:10},(_,i)=>{const a=-Math.PI/2+i*(Math.PI*2/10)+(r()-.5)*.3;const d=165+r()*55;return{a,d}});
+  const CITY={0:"Bogotá",2:"Medellín",4:"Pasto",6:"Cali",8:"Barranquilla"};
+  const MSG=Array.from({length:22},(_,k)=>({c:k%10,t0:.02+k*.0105,d:.05}));
+  const REP=MSG.map((m,k)=>({c:m.c,t0:.3+k*.0085,d:.05}));
+  const COLS=[[360,"NUEVAS"],[505,"EN REVISIÓN"],[650,"LISTAS"]];
+  const NAMES=["Marta G.","Luis P.","Ana R.","Jorge M.","Paula T.","Camilo S.","Sofía V.","Andrés L.","Diana C.","Óscar F."];
+  const CARDS=NAMES.map((n,k)=>({n,col:[0,1,2,2,0,1,2,0,2,1][k],t0:.57+k*.019,d:.05,id:128+k}));
+  const colCount=[0,0,0];CARDS.forEach(c=>{c.row=colCount[c.col]++});
+  const CHAT=[["b","Hola, soy el asistente de la clínica. ¿Cuál es tu nombre?"],["u","Marta Gómez"],["b","Envíame una foto de tu orden médica"],["u","📎 orden.jpg"],["b","Listo, Marta. Tu turno es el #128"]];
+  const PH=[[0,"Llegan mensajes"],[.3,"Atiende solo"],[.55,"Organiza"],[.82,"Pasa a una persona"]];
+  function bubble(tx,ty,w,txt,mine,a){x.globalAlpha=a;x.fillStyle=mine?"#d4ff3a":"#1f1f1c";x.strokeStyle="#2f2e2a";x.beginPath();x.roundRect(tx,ty,w,26,9);x.fill();if(!mine)x.stroke();
+    x.fillStyle=mine?"#0b0b0a":"#edebe6";x.font="500 10.5px Archivo";x.fillText(txt,tx+10,ty+17)}
+  function card(cx,cy,c,a,hl){x.globalAlpha=a;x.fillStyle=hl?"#262620":"#1b1b19";x.strokeStyle=hl?"#d4ff3a":"#2f2e2a";x.lineWidth=1;x.beginPath();x.roundRect(cx,cy,125,32,6);x.fill();x.stroke();
+    x.fillStyle="#d4ff3a";x.font="500 9px 'JetBrains Mono'";x.fillText("#"+c.id,cx+8,cy+13);x.fillStyle="#edebe6";x.font="600 10.5px Archivo";x.fillText(c.n,cx+8,cy+26);
+    x.fillStyle="#86837c";x.font="500 8px 'JetBrains Mono'";x.fillText("📎 DOC",cx+82,cy+13)}
+  return{PH,draw(p,time){
+    x.clearRect(0,0,800,520);
+    /* fondo de puntos */
+    const lit=seg(p,.28,.4);
+    for(let yy=13;yy<520;yy+=26)for(let xx=13;xx<800;xx+=26){x.globalAlpha=.07+lit*.05*(1+Math.sin(time*.002-Math.hypot(xx-400,yy-262)*.03));x.fillStyle="#edebe6";x.fillRect(xx,yy,1.4,1.4)}
+    const mv=eio(seg(p,.52,.6));const hub=[lerp(HUB0[0],HUB1[0],mv),HUB0[1]];
+    const cAlpha=1-seg(p,.52,.58);
+    const pos=CL.map(c=>[HUB0[0]+Math.cos(c.a)*c.d*1.25,HUB0[1]+Math.sin(c.a)*c.d*.95]);
+    /* clientes */
+    CL.forEach((c,i)=>{const t=eo(seg(p,.0+i*.006,.04+i*.006))*cAlpha;if(!t)return;const[px,py]=pos[i];
+      x.globalAlpha=t*.18;x.strokeStyle="#edebe6";x.beginPath();x.moveTo(px,py);x.lineTo(hub[0],hub[1]);x.stroke();
+      x.globalAlpha=t;x.fillStyle="#edebe6";x.beginPath();x.arc(px,py,4,0,7);x.fill();
+      if(CITY[i]){x.fillStyle="#86837c";x.font="500 9px 'JetBrains Mono'";x.textAlign=px>400?"start":"end";x.fillText(CITY[i].toUpperCase(),px+(px>400?9:-9),py+3);x.textAlign="start"}});
+    /* mensajes que llegan */
+    let arrived=0,replied=0;
+    MSG.forEach(m=>{const t=seg(p,m.t0,m.t0+m.d);if(t>=1)arrived++;if(t<=0||t>=1||!cAlpha)return;const[px,py]=pos[m.c];const e=eio(t);
+      x.globalAlpha=cAlpha;x.fillStyle="#d4ff3a";x.beginPath();x.roundRect(lerp(px,hub[0],e)-6,lerp(py,hub[1],e)-4,12,8,3);x.fill()});
+    REP.forEach(m=>{const t=seg(p,m.t0,m.t0+m.d);if(t>=1)replied++;if(t<=0||t>=1||!cAlpha)return;const[px,py]=pos[m.c];const e=eio(t);
+      x.globalAlpha=cAlpha;x.fillStyle="#edebe6";x.beginPath();x.arc(lerp(hub[0],px,e),lerp(hub[1],py,e),3,0,7);x.fill()});
+    /* hub */
+    const act=seg(p,.28,.33);
+    for(let k=0;k<3&&act;k++){const t=((time*.0004)+k/3)%1;x.globalAlpha=(1-t)*.4*act;x.strokeStyle="#25d366";x.beginPath();x.arc(hub[0],hub[1],26+t*70,0,7);x.stroke()}
+    x.globalAlpha=1;x.fillStyle=act?"#25d366":"#2a2926";x.beginPath();x.arc(hub[0],hub[1],24,0,7);x.fill();
+    x.fillStyle=act?"#0b0b0a":"#86837c";x.beginPath();x.roundRect(hub[0]-11,hub[1]-9,22,15,5);x.fill();x.beginPath();x.moveTo(hub[0]-6,hub[1]+5);x.lineTo(hub[0]-9,hub[1]+11);x.lineTo(hub[0]-1,hub[1]+5);x.fill();
+    x.textAlign="center";x.fillStyle="#edebe6";x.font="700 12px Archivo";x.fillText("Tu WhatsApp",hub[0],hub[1]+44);
+    const pend=Math.max(0,arrived-replied);
+    x.font="500 9.5px 'JetBrains Mono'";
+    if(p<.55){x.fillStyle=pend>0?"#ff6b5a":"#d4ff3a";x.fillText(pend>0?`${pend} SIN RESPONDER`:"0 SIN RESPONDER",hub[0],hub[1]+60)}
+    else{x.fillStyle="#d4ff3a";x.fillText("TODOS ATENDIDOS",hub[0],hub[1]+60)}
+    x.textAlign="start";
+    /* chat del asistente */
+    const chatA=seg(p,.33,.36)*(1-seg(p,.52,.55));
+    if(chatA>0){CHAT.forEach(([who,txt],i)=>{const t=eo(seg(p,.35+i*.03,.38+i*.03));if(!t)return;x.font="500 10.5px Archivo";const w=x.measureText(txt).width+20;const mine=who==="u";
+      bubble(mine?760-w:480,96+i*34+(1-t)*8,w,txt,mine,t*chatA)})}
+    /* tablero */
+    const kA=seg(p,.55,.6);
+    if(kA>0){COLS.forEach(([cx,n],i)=>{x.globalAlpha=kA;x.strokeStyle="#2a2926";x.beginPath();x.roundRect(cx-6,70,137,400,8);x.stroke();x.fillStyle="#a3a09a";x.font="500 9px 'JetBrains Mono'";
+        const cnt=CARDS.filter(c=>c.col===i&&p>=c.t0+c.d).length;x.fillText(`${n} · ${cnt}`,cx+2,88)});
+      CARDS.forEach((c,k)=>{const t=seg(p,c.t0,c.t0+c.d);if(!t)return;const e=eio(t);const tx=COLS[c.col][0],ty=100+c.row*40;
+        const hl=c.col===1&&c.row===0&&p>.82;card(lerp(hub[0]-62,tx,e),lerp(hub[1]-16,ty,e),c,Math.min(1,t*3),hl)});
+      /* paso a persona */
+      const hp=seg(p,.84,.92);if(hp>0){const sx=505+62,sy=132,ax=567,ay=430;x.globalAlpha=1;x.strokeStyle="#d4ff3a";x.setLineDash([4,4]);x.beginPath();x.moveTo(sx,sy);x.lineTo(sx,lerp(sy,ay-22,eo(hp)));x.stroke();x.setLineDash([]);
+        const ha=seg(p,.9,.95);x.globalAlpha=ha;x.fillStyle="#d4ff3a";x.beginPath();x.arc(ax,ay,18,0,7);x.fill();x.fillStyle="#0b0b0a";x.font="800 12px Archivo";x.textAlign="center";x.fillText("AN",ax,ay+4);
+        x.fillStyle="#edebe6";x.font="600 11px Archivo";x.fillText("Ana, de tu equipo, toma el caso",ax,ay+36);x.textAlign="start"}}
+    x.globalAlpha=1;
+  }};
+}
+
+/* =====================================================================
+   3. SISTEMAS A LA MEDIDA — de archivos sueltos a un solo sistema
+   ===================================================================== */
+function build3(stage){
+  const r=rnd(5);
+  const shell=document.createElement("div");Object.assign(shell.style,{position:"absolute",left:"20px",top:"20px",width:"760px",height:"480px",border:"1px solid #2a2926",borderRadius:"10px",background:"#121210",opacity:0});stage.appendChild(shell);
+  const top=document.createElement("div");Object.assign(top.style,{height:"28px",borderBottom:"1px solid #2a2926",display:"flex",alignItems:"center",gap:"6px",padding:"0 10px"});top.innerHTML='<i style="width:8px;height:8px;border-radius:50%;background:#2a2926"></i><i style="width:8px;height:8px;border-radius:50%;background:#2a2926"></i><i style="width:8px;height:8px;border-radius:50%;background:#2a2926"></i><span class="mono" style="margin-left:10px;color:#86837c;font-size:9px">tunegocio.app/panel</span>';shell.appendChild(top);
+  const FILES=[["ventas_final_v3.xlsx","#1f9d55"],["Grupo: Pedidos","#25d366"],["inventario.xlsx","#1f9d55"],["clientes_2024.xlsx","#1f9d55"],["Chat: Proveedor","#25d366"],["cuentas.docx","#4c7dff"],["pedidos_mayo.xlsx","#1f9d55"],["Chat: Bodega","#25d366"],["notas.txt","#86837c"],["facturas.pdf","#e5484d"],["Chat: Ventas","#25d366"]];
+  const DASH=[[28,56,120,436],[164,64,138,78],[314,64,138,78],[464,64,138,78],[614,64,138,78],[164,154,438,200],[614,154,138,200],[164,366,588,24],[164,396,588,24],[164,426,588,24],[164,456,588,24]];
+  const pcs=FILES.map(([n,c],i)=>{const d=document.createElement("div");d.className="pc";d.innerHTML=`<span class="ic" style="background:${c}"></span><span class="lb">${n}</span>`;stage.appendChild(d);
+    const w=150+r()*40;return{d,lb:d.querySelector(".lb"),ic:d.querySelector(".ic"),sc:{x:30+r()*560,y:20+r()*440,w,h:34,rot:(r()-.5)*28},row:{x:180,y:44+i*38,w:440,h:30},ds:DASH[i]}});
+  const dash=document.createElement("div");dash.className="dash";stage.appendChild(dash);
+  const T=(txt,l,t,css="")=>{const s=document.createElement("span");s.className="t";s.textContent=txt;s.style.cssText=`left:${l}px;top:${t}px;${css}`;dash.appendChild(s);return s};
+  const side=["Inicio","Pedidos","Inventario","Clientes","Reportes"].map((n,i)=>T(n,44,92+i*28,`font:${i==1?700:500} 12px Archivo;color:${i==1?"#d4ff3a":"#a3a09a"}`));
+  T("TU NEGOCIO",44,68,"font:500 9px 'JetBrains Mono';color:#86837c;letter-spacing:.08em");
+  const kpis=[["PEDIDOS HOY",48,""],["VENTAS DEL MES",24.6,"$ M"],["POR DESPACHAR",12,""],["CLIENTES",312,""]].map(([l,v,u],i)=>({l:T(l,176+i*150,76,"font:500 9px 'JetBrains Mono';color:#86837c;letter-spacing:.06em"),v:T("0",176+i*150,96,"font:800 26px Archivo;color:#edebe6"),val:v,u}));
+  T("PEDIDOS · ÚLTIMOS 12 DÍAS",178,166,"font:500 9px 'JetBrains Mono';color:#86837c");
+  const bars=Array.from({length:12},(_,i)=>{const b=document.createElement("span");b.className="t";const h=40+Math.abs(Math.sin(i*1.3))*90+i*4;b.style.cssText=`left:${184+i*34}px;top:${340}px;width:20px;height:${h}px;background:${i==11?"#d4ff3a":"#3a3935"};transform-origin:50% 100%;transform:translateY(-100%) scaleY(0);border-radius:3px 3px 0 0`;dash.appendChild(b);return b});
+  T("STOCK BAJO",626,166,"font:500 9px 'JetBrains Mono';color:#ff6b5a");
+  ["Arroz · 3 u.","Aceite · 5 u.","Panela · 4 u."].forEach((s,i)=>T(s,626,190+i*24,"font:500 12px Archivo;color:#edebe6"));
+  const rows=[["#1042","Marta Gómez","2 productos","Enviado"],["#1043","Luis Pérez","5 productos","En bodega"],["#1044","Ana Ruiz","1 producto","Pagado"],["#1045","Jorge Mena","3 productos","Nuevo"]].map((c,i)=>c.map((v,j)=>T(v,176+[0,80,280,470][j],370+i*30,`font:${j==1?600:500} 11px ${j==0||j==3?"'JetBrains Mono'":"Archivo"};color:${j==3?"#d4ff3a":"#edebe6"}`)));
+  const role=T("VIENDO COMO: BODEGA",600,30,"font:500 9px 'JetBrains Mono';color:#0b0b0a;background:#d4ff3a;padding:5px 8px;border-radius:4px");
+  const lock=[2,5].map(i=>T("🔒 SOLO ADMINISTRACIÓN",DASH[i][0]+12,DASH[i][1]+DASH[i][3]-20,"font:500 9px 'JetBrains Mono';color:#a3a09a"));
+  const PH=[[0,"Todo regado"],[.3,"Se reúne"],[.55,"Un solo sistema"],[.82,"Cada quien ve lo suyo"]];
+  return{PH,draw(p,time){
+    shell.style.opacity=eo(seg(p,.55,.62));
+    const perm=eo(seg(p,.84,.9));
+    pcs.forEach((o,i)=>{const t1=eio(seg(p,.28+i*.008,.4+i*.008)),t2=eio(seg(p,.55+i*.008,.68+i*.008));
+      const fl=(1-t1)*Math.sin(time*.0011+i*1.7)*5;
+      let X=lerp(o.sc.x,o.row.x,t1),Y=lerp(o.sc.y,o.row.y,t1)+fl,W=lerp(o.sc.w,o.row.w,t1),H=lerp(o.sc.h,o.row.h,t1),R=lerp(o.sc.rot,0,t1);
+      const[dx,dy,dw,dh]=o.ds;X=lerp(X,dx,t2);Y=lerp(Y,dy,t2);W=lerp(W,dw,t2);H=lerp(H,dh,t2);
+      o.d.style.transform=`translate(${X}px,${Y}px) rotate(${R}deg)`;o.d.style.width=W+"px";o.d.style.height=H+"px";
+      o.lb.style.opacity=o.ic.style.opacity=1-seg(p,.55+i*.008,.6+i*.008);
+      o.d.style.borderColor=i===5&&p>.62?"#3a3935":"#2f2e2a";
+      const dim=(i===2||i===5)?1-perm*.75:1;o.d.style.opacity=dim;
+      o.d.style.background=i===0?(p>.6?"#161614":"#1b1b19"):"#1b1b19"});
+    const da=seg(p,.66,.72);dash.style.opacity=da;
+    kpis.forEach((k,i)=>{const t=eo(seg(p,.68+i*.02,.8+i*.02));const v=k.val*t;k.v.textContent=k.u?`$${v.toFixed(1).replace(".",",")} M`:Math.round(v);const dim=(i===1)?1-perm*.75:1;k.v.style.opacity=k.l.style.opacity=dim});
+    bars.forEach((b,i)=>{const t=eo(seg(p,.7+i*.008,.78+i*.008));b.style.transform=`translateY(-100%) scaleY(${t})`;b.style.opacity=1-perm*.75});
+    rows.forEach((rw,i)=>rw.forEach(s=>s.style.opacity=eo(seg(p,.72+i*.015,.76+i*.015))));
+    role.style.opacity=perm;lock.forEach(l=>l.style.opacity=perm);
+  }};
+}
+
+/* ---------- montaje ---------- */
+const A=[build1(document.getElementById("a1")),build2(document.getElementById("a2")),build3(document.getElementById("a3"))];
+const panels=[...document.querySelectorAll(".pwrap")];
+const phEls=panels.map(p=>p.querySelector("[data-ph]"));
+const dotEls=panels.map((p,i)=>{const d=p.querySelector("[data-dots]");d.innerHTML=A[i].PH.map(()=>"<i></i>").join("");return[...d.children]});
+function fit(){document.querySelectorAll(".stagebox").forEach(b=>{const s=b.firstElementChild;const k=Math.min(b.clientWidth/800,b.clientHeight/520);s.style.transform=`scale(${k})`})}
+addEventListener("resize",fit);
+const desk=matchMedia("(min-width:1024px)");
+const sec=document.getElementById("servicios"),track=document.getElementById("track"),prog=document.getElementById("prog"),bridge=document.getElementById("bridge"),bridgeTxt=document.getElementById("bridgeTxt");
+const HOLD=[[0,.27],[.35,.62],[.7,1]];
+const last=[-1,-1,-1];
+function frame(time){
+  let ps=[0,0,0];
+  if(desk.matches){
+    const r=sec.getBoundingClientRect();const s=clamp(-r.top/(r.height-innerHeight));
+    const off=panels.map(p=>p.offsetLeft-panels[0].offsetLeft);
+    let X=0;
+    if(s<HOLD[0][1])X=0;else if(s<HOLD[1][0])X=lerp(off[0],off[1],eio(seg(s,HOLD[0][1],HOLD[1][0])));else if(s<HOLD[1][1])X=off[1];else if(s<HOLD[2][0])X=lerp(off[1],off[2],eio(seg(s,HOLD[1][1],HOLD[2][0])));else X=off[2];
+    const maxX=track.scrollWidth-innerWidth;X=Math.min(X,maxX+0);
+    track.style.transform=`translateX(${-X}px)`;prog.style.transform=`scaleX(${s})`;
+    ps=HOLD.map(([a,b])=>seg(s,a,b-.02));
+    /* puente entre paneles */
+    let bt=-1,txt="";if(s>HOLD[0][1]&&s<HOLD[1][0]){bt=seg(s,HOLD[0][1],HOLD[1][0]);txt="Nuevo mensaje por WhatsApp"}else if(s>HOLD[1][1]&&s<HOLD[2][0]){bt=seg(s,HOLD[1][1],HOLD[2][0]);txt="Solicitud #128 → al sistema"}
+    if(bt>=0){bridgeTxt.textContent=txt;const e=eio(bt);bridge.style.opacity=Math.sin(Math.PI*bt);bridge.style.left=lerp(innerWidth*.62,innerWidth*.22,e)+"px";bridge.style.top=(innerHeight*.5-60*Math.sin(Math.PI*bt))+"px"}else bridge.style.opacity=0;
+  }else{
+    track.style.transform="none";
+    ps=panels.map(p=>{const r=p.getBoundingClientRect();return clamp(-r.top/(r.height-innerHeight)/0.92)});
+  }
+  ps.forEach((p,i)=>{const r=panels[i].getBoundingClientRect();if(r.right<0||r.left>innerWidth||r.bottom<0||r.top>innerHeight)return;
+    A[i].draw(p,time);const k=phaseIdx(p,A[i].PH);if(k!==last[i]){last[i]=k;phEls[i].textContent=`${String(k+1).padStart(2,"0")} · ${A[i].PH[k][1]}`;dotEls[i].forEach((d,j)=>d.classList.toggle("on",j<=k))}});
+  requestAnimationFrame(frame);
+}
+fit();requestAnimationFrame(frame);
+</script>
+</body>
+</html>
