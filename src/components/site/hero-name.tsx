@@ -24,16 +24,17 @@ export function HeroName({ className }: { className?: string }) {
         <Fragment key={word}>
           {line > 0 && " "}
           <span className="birth-line block">
-            {Array.from(word).map((ch) => {
-              const k = i++;
-              return (
-                <span key={k} className="birth-mask">
-                  <span className="birth-char" style={charStyle(k)}>
+            {/* Una máscara por palabra (overflow, recortado en la GPU) y no por letra. */}
+            <span className="birth-word">
+              {Array.from(word).map((ch) => {
+                const k = i++;
+                return (
+                  <span key={k} className="birth-char" style={charStyle(k)}>
                     {ch}
                   </span>
-                </span>
-              );
-            })}
+                );
+              })}
+            </span>
             {line === LINES.length - 1 && (
               // El punto final es el cursor del logo D·Cursor: aterriza y parpadea.
               <span aria-hidden="true" data-birth-origin="" className="brand-cursor brand-cursor--land" style={charStyle(i)} />
