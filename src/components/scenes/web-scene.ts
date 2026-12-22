@@ -152,12 +152,18 @@ const createWebScene: SceneFactory = (root, env) => {
     lv("text", { x: x + 12, y: y + h - 16, "font-family": fonts.mono, "font-size": fs(10), fill: "#b8381f" }, price);
   });
 
-  /* 6 · edición */
+  /* 6 · a tu medida: lo que el cliente pide y la página que se ajusta */
+  const ask = el("g", { opacity: 0 }, G.edit);
+  el("rect", { x: 232, y: 210, width: 186, height: 44, rx: 10, fill: colors.paper, stroke: colors.signal, "stroke-width": 1.2 }, ask);
+  el("path", { d: "M248 254 L244 264 L258 254 Z", fill: colors.paper, stroke: colors.signal, "stroke-width": 1.2, "stroke-linejoin": "round" }, ask);
+  el("rect", { x: 247, y: 252, width: 14, height: 3, fill: colors.paper }, ask);
+  el("text", { x: 244, y: 226, "font-family": fonts.mono, "font-size": fs(8), fill: colors.signal }, ask, "TÚ PIDES");
+  el("text", { x: 244, y: 244, "font-family": fonts.display, "font-weight": 700, "font-size": fs(11), fill: colors.ink }, ask, "«Que se vea el plato del día»");
   const selBox = el("rect", { x: 84, y: 116, width: 312, height: 72, fill: "none", stroke: "#2d6bff", "stroke-width": 1.5, "stroke-dasharray": "4 3", opacity: 0 }, G.edit);
   const caret = el("rect", { x: 0, y: 124, width: 2, height: 30, fill: "#2d6bff", opacity: 0 }, G.edit);
   const saved = el("g", { opacity: 0 }, G.edit);
   el("rect", { x: 240, y: 426, width: 200, height: 30, rx: 15, fill: colors.paper }, saved);
-  el("text", { x: 340, y: 445, "text-anchor": "middle", "font-family": fonts.mono, "font-size": fs(10), fill: colors.signal }, saved, "✓ GUARDADO · LO HICISTE TÚ");
+  el("text", { x: 340, y: 445, "text-anchor": "middle", "font-family": fonts.mono, "font-size": fs(10), fill: colors.signal }, saved, "✓ HECHA A TU MEDIDA");
 
   /* cursor */
   const cursor = el("g", {}, G.cursor);
@@ -205,7 +211,7 @@ const createWebScene: SceneFactory = (root, env) => {
       { at: 0.32, label: "Código" },
       { at: 0.48, label: "En vivo" },
       { at: 0.64, label: "Te escriben" },
-      { at: 0.82, label: "La editas tú" },
+      { at: 0.82, label: "A tu medida" },
     ],
     draw(p) {
       sketch.forEach((path, i) => {
@@ -227,13 +233,10 @@ const createWebScene: SceneFactory = (root, env) => {
       w.attr(bg, "opacity", String(easeOut(seg(p, 0.48, 0.55))));
       parts.forEach((e, i) => w.attr(e, "opacity", String(easeOut(seg(p, 0.49 + i * 0.002, 0.55 + i * 0.002)))));
 
-      // Cursor: primero reserva mesa, después vuelve para editar el título.
+      // Cursor: un visitante reserva mesa.
       const c1 = easeInOut(seg(p, 0.55, 0.62));
-      const c2 = easeInOut(seg(p, 0.83, 0.87));
-      const cx = lerp(lerp(520, 150, c1), 220, c2);
-      const cy = lerp(lerp(420, 228, c1), 150, c2);
-      w.attr(cursor, "transform", `translate(${cx} ${cy})`);
-      w.style(G.cursor, "opacity", String(seg(p, 0.55, 0.57) * (1 - seg(p, 0.68, 0.7)) + seg(p, 0.82, 0.84) * (1 - seg(p, 0.97, 1))));
+      w.attr(cursor, "transform", `translate(${lerp(520, 150, c1)} ${lerp(420, 228, c1)})`);
+      w.style(G.cursor, "opacity", String(seg(p, 0.55, 0.57) * (1 - seg(p, 0.68, 0.7))));
       const click = seg(p, 0.62, 0.66);
       w.attr(ring, "opacity", String(click > 0 && click < 1 ? 1 - click : 0));
       w.attr(ring, "r", String(10 + click * 22));
@@ -248,6 +251,10 @@ const createWebScene: SceneFactory = (root, env) => {
         w.style(g, "transform", `translateY(${(1 - t) * -14}px)`);
       });
 
+      // Llega el pedido del cliente y la página se rehace a su gusto.
+      const asked = easeOut(seg(p, 0.82, 0.86));
+      w.attr(ask, "opacity", String(asked));
+      w.attr(ask, "transform", `translate(0 ${(1 - asked) * 10})`);
       const ed = seg(p, 0.87, 0.96);
       w.attr(selBox, "opacity", String(seg(p, 0.86, 0.88) * (1 - seg(p, 0.96, 0.98))));
       w.text(titleA, ed < 0.5 ? typed(ed * 2, "Sabor del", "Hoy hay") : "Hoy hay");

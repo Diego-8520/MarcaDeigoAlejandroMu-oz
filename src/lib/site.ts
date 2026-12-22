@@ -45,7 +45,7 @@ export function isActivePath(pathname: string, href: string) {
 
 export const SERVICE_NAMES = {
   "aplicaciones-web": "Sistemas a la medida para ordenar tu operación",
-  "landing-pages-conversion": "Tu página web, y la editas tú",
+  "landing-pages-conversion": "Tu página web, hecha a tu medida",
   "automatizacion-integraciones": "WhatsApp y automatización de tareas",
 } as const;
 
