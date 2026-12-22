@@ -15,6 +15,10 @@ const RIPPLE_DELAY_MS = BIRTH_CHAR_COUNT * BIRTH_CHAR_STEP_MS + 600;
 
 // Sale con fuerza al tocar el cursor y frena al llegar a los bordes.
 const easeOutQuart = (t: number) => 1 - (1 - t) ** 4;
+/* Opacidad cuantizada: los puntos se agrupan por (color, nivel) y cada grupo
+   se pinta con un solo fill(). Cambiar fillStyle/globalAlpha en cada uno de
+   los ~1.400 puntos era el mayor coste de cada fotograma. */
+const ALPHA_LEVELS = 12;
 
 /**
  * Matriz de puntos en canvas que se aparta del cursor y se tiñe de acento.
@@ -77,6 +81,12 @@ export function DotField({ className, birth = false }: { className?: string; bir
 
     const resize = () => {
       const rect = canvas.getBoundingClientRect();
+      // El observer también avisa sin cambio real de tamaño (p. ej. al cargar
+      // fuentes): reasignar canvas.width reserva el búfer y rehace la malla.
+      if (points.length && rect.width === width && rect.height === height) {
+        readOrigin(); // el nombre pudo moverse aunque el canvas no cambie
+        return;
+      }
       width = rect.width;
       height = rect.height;
       canvas.width = Math.round(width * dpr);
@@ -101,6 +111,8 @@ export function DotField({ className, birth = false }: { className?: string; bir
       pointer.x += (pointer.tx - pointer.x) * 0.12;
       pointer.y += (pointer.ty - pointer.y) * 0.12;
       let moving = Math.abs(pointer.tx - pointer.x) + Math.abs(pointer.ty - pointer.y) > 0.5;
+      // Un trazado por (color, nivel de opacidad): índice = nivel * 2 + acento.
+      const paths: (Path2D | undefined)[] = [];
       for (const p of points) {
         const dx = p.ox - pointer.x;
         const dy = p.oy - pointer.y;
@@ -120,10 +132,18 @@ export function DotField({ className, birth = false }: { className?: string; bir
           born = Math.min(1, (radius - d) / 24 + wave);
         }
         const size = 1.2 + force * 2.2 + wave * 2.6;
-        ctx.fillStyle = force > 0.05 || wave > 0.45 ? accent : base;
-        ctx.globalAlpha = Math.min(1, (0.45 + force * 0.55 + wave * 0.55) * born);
-        ctx.fillRect(p.x - size / 2, p.y - size / 2, size, size);
+        const alpha = Math.min(1, (0.45 + force * 0.55 + wave * 0.55) * born);
+        const level = Math.round(alpha * ALPHA_LEVELS);
+        if (level === 0) continue;
+        const key = level * 2 + (force > 0.05 || wave > 0.45 ? 1 : 0);
+        (paths[key] ??= new Path2D()).rect(p.x - size / 2, p.y - size / 2, size, size);
       }
+      paths.forEach((path, key) => {
+        if (!path) return;
+        ctx.fillStyle = key % 2 ? accent : base;
+        ctx.globalAlpha = (key >> 1) / ALPHA_LEVELS;
+        ctx.fill(path);
+      });
       ctx.globalAlpha = 1;
       return moving || ripple < 1;
     };
