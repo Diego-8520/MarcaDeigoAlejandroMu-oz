@@ -5,10 +5,11 @@ import { ArrowRight, MapPin } from "lucide-react";
 import { getPublishedProjects } from "@/lib/data/projects-queries";
 import { getExperiences } from "@/lib/data/experiences-queries";
 import { getPublishedTestimonials } from "@/lib/data/testimonials-queries";
-import { Reveal, SplitReveal } from "@/components/motion/reveal";
+import { Reveal } from "@/components/motion/reveal";
 import { Marquee } from "@/components/motion/marquee";
 import { DotField } from "@/components/site/dot-field";
 import { HeroCtas } from "@/components/site/hero-ctas";
+import { HeroName } from "@/components/site/hero-name";
 import { WorkIndex } from "@/components/site/work-index";
 import { SectionHeading } from "@/components/site/page-header";
 import { CapabilitiesPin, type Capability } from "@/components/site/capabilities-pin";
@@ -126,8 +127,10 @@ export default async function HomePage() {
     <>
       <JsonLd data={graph(personNode(), profilePageNode("/", HOME_TITLE))} />
       {/* 1. HERO: qué resuelvo, para quién y cómo contactarme */}
-      <section className="relative flex min-h-[100dvh] flex-col overflow-hidden">
-        <DotField className="absolute inset-0 h-full w-full [mask-image:radial-gradient(ellipse_at_70%_40%,black_20%,transparent_75%)]" />
+      <section className="hero-birth relative flex min-h-[100dvh] flex-col overflow-hidden">
+        {/* Destello lima de entrada (IntroFlash del video-kit): solo en carga completa. */}
+        <div aria-hidden="true" className="birth-flash" />
+        <DotField birth className="absolute inset-0 h-full w-full [mask-image:radial-gradient(ellipse_at_70%_40%,black_20%,transparent_75%)]" />
 
         <div className="container-x relative flex flex-1 flex-col justify-center pb-8 pt-[calc(var(--header-h)+2rem)] sm:pb-10 sm:pt-[calc(var(--header-h)+4rem)]">
           <Reveal immediate className="flex items-center gap-2 text-sm text-ink-muted">
@@ -141,24 +144,16 @@ export default async function HomePage() {
           */}
           <div className="mt-6 flex flex-col sm:mt-12 lg:grid lg:grid-cols-12 lg:gap-x-6">
             <h1 className="lg:col-span-12 lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:grid lg:grid-cols-subgrid lg:grid-rows-subgrid">
-              <SplitReveal as="span" immediate delay={0.15} className="display display-xl block text-ink lg:col-span-12">
-                <span className="block">Diego</span>{" "}
-                <span className="block">Alejandro</span>{" "}
-                <span className="block">
-                  Muñoz
-                  {/* El punto final es el cursor del logo D·Cursor: parpadea al cargar. */}
-                  <span aria-hidden="true" className="brand-cursor" />
-                </span>
-              </SplitReveal>{" "}
-              <span className="mt-8 block border-t border-line pt-6 sm:mt-10 sm:pt-8 lg:col-span-12 lg:grid lg:grid-cols-subgrid">
-                <Reveal as="span" immediate delay={0.55} className="block lg:col-span-5">
+              <HeroName className="text-ink lg:col-span-12" />{" "}
+              <span className="birth-rule relative mt-8 block pt-6 sm:mt-10 sm:pt-8 lg:col-span-12 lg:grid lg:grid-cols-subgrid">
+                <Reveal as="span" immediate delay={1.05} className="block lg:col-span-5">
                   <span className="block font-serif text-[clamp(1.5rem,2.8vw,2.6rem)] italic leading-[1.12] text-ink">
                     Páginas web, automatizaciones y sistemas a la medida para tu negocio
                   </span>
                 </Reveal>
               </span>
             </h1>
-            <Reveal immediate delay={0.65} className="mt-6 lg:col-span-6 lg:col-start-7 lg:row-start-2 lg:mt-10 lg:border-t lg:border-transparent lg:pt-8">
+            <Reveal immediate delay={1.2} className="mt-6 lg:col-span-6 lg:col-start-7 lg:row-start-2 lg:mt-10 lg:border-t lg:border-transparent lg:pt-8">
               <p className="lede max-w-[52ch]">
                 Construyo la herramienta que tu negocio necesita, como una página que te traiga clientes, respuestas automáticas en
                 WhatsApp o un sistema para organizar pedidos y citas. A tu medida y fácil de usar.
@@ -171,7 +166,7 @@ export default async function HomePage() {
         </div>
 
         {/* Franja de marca: palabras clave que avanzan despacio (Marquee del video-kit). */}
-        <div className="relative">
+        <div className="birth-marquee relative">
           <Marquee variant="mono" items={HERO_KEYWORDS} duration={60} maxBoost={1.5} label="Lo que hago" />
         </div>
       </section>
