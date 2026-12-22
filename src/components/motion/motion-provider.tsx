@@ -42,6 +42,16 @@ export function MotionProvider({ children }: { children: React.ReactNode }) {
   // primera navegación interna lo retira aunque no hayan pasado los 3 s.
   // Layout effect: se retira en el mismo commit que monta el hero, antes de
   // pintar, así el destello no llega a verse.
+  // Si React tuvo que rehacer el documento (p. ej. Safari en iPhone alteró el
+  // HTML antes de hidratar), <html> vuelve a su className de servidor y pierde
+  // las clases del script de arranque: sin `js-motion` nada anima. Se reponen
+  // en layout effect, antes de que corran los efectos de los hijos.
+  useLayoutEffect(() => {
+    const root = document.documentElement;
+    root.classList.add("js");
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) root.classList.add("js-motion");
+  }, []);
+
   const prevPath = useRef(pathname);
   useLayoutEffect(() => {
     if (prevPath.current !== pathname) document.documentElement.classList.remove("boot");

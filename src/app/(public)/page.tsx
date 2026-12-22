@@ -132,8 +132,9 @@ export default async function HomePage() {
         <div aria-hidden="true" className="birth-flash" />
         <DotField birth className="absolute inset-0 h-full w-full [mask-image:radial-gradient(ellipse_at_70%_40%,black_20%,transparent_75%)]" />
 
-        <div className="container-x relative flex flex-1 flex-col justify-center pb-8 pt-[calc(var(--header-h)+2rem)] sm:pb-10 sm:pt-[calc(var(--header-h)+4rem)]">
-          <Reveal immediate className="flex items-center gap-2 text-sm text-ink-muted">
+        <div className="container-x relative flex flex-1 flex-col justify-center pb-8 pt-[calc(var(--header-h)+2rem)] sm:pb-10 sm:pt-[calc(var(--header-h)+4rem)] md:pt-[calc(var(--header-h)+2rem)]">
+          {/* En escritorio la ubicación va en la barra del menú. */}
+          <Reveal immediate className="flex items-center gap-2 text-sm text-ink-muted md:hidden">
             <MapPin aria-hidden="true" size={14} className="text-signal" />
             Cali, Colombia
           </Reveal>
@@ -142,7 +143,7 @@ export default async function HomePage() {
             Un solo H1: nombre (marca) + línea de valor con las palabras que
             busca un cliente. En escritorio la entradilla queda a la derecha.
           */}
-          <div className="mt-6 flex flex-col sm:mt-12 lg:grid lg:grid-cols-12 lg:gap-x-6">
+          <div className="mt-6 flex flex-col sm:mt-12 md:mt-0 lg:grid lg:grid-cols-12 lg:gap-x-6">
             <h1 className="lg:col-span-12 lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:grid lg:grid-cols-subgrid lg:grid-rows-subgrid">
               <HeroName className="text-ink lg:col-span-12" />{" "}
               <span className="birth-rule relative mt-8 block pt-6 sm:mt-10 sm:pt-8 lg:col-span-12 lg:grid lg:grid-cols-subgrid">
