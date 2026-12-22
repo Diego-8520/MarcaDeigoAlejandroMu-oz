@@ -10,7 +10,10 @@
     "ship": "git add .gitignore package.json supabase/migrations/0011_seed_real_content.sql && git commit -m \"feat(data): seed contenido real en Supabase (perfil, educacion, experiencia, proyectos, skills)\" && git push origin main",
     "test": "vitest run",
     "empleo:contexto": "tsx --env-file-if-exists=.env.local scripts/empleo/contexto.ts",
-    "empleo:guardar": "tsx --env-file-if-exists=.env.local scripts/empleo/guardar.ts"
+    "empleo:guardar": "tsx --env-file-if-exists=.env.local scripts/empleo/guardar.ts",
+    "calendario:importar": "tsx --env-file-if-exists=.env.local scripts/calendario/importar.ts",
+    "calendario:ver": "tsx --env-file-if-exists=.env.local scripts/calendario/ver.ts",
+    "calendario:actualizar": "tsx --env-file-if-exists=.env.local scripts/calendario/actualizar.ts"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.9.1",

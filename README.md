@@ -166,6 +166,22 @@ No aplicar archivos de migración manualmente desde el SQL Editor salvo una
 emergencia. Si se usa ese procedimiento, registrar después la causa, el SQL
 ejecutado y la reconciliación necesaria antes del siguiente `supabase db push`.
 
+## Calendario de contenido
+
+`/dashboard/calendario` (privado) reúne publicaciones, tareas, historias y guía.
+Migración: `0022_content_calendar.sql`, con RLS y sin políticas: solo entra el
+servidor. "Publicado" se deduce de las redes marcadas. El contenido vive en la
+base de datos, nunca en este repo.
+
+```bash
+npm run calendario:ver                       # resumen; añade un código o --guia
+npm run calendario:actualizar -- 6 --etapa guion
+npm run calendario:actualizar -- 6 --estado realizado --video ruta/video.mp4
+```
+
+`--video` sube una copia liviana al bucket privado `content-videos` (requiere
+`ffmpeg`). `calendario:importar` cargó una sola vez el calendario local.
+
 ## Storage
 
 Crear manualmente en Supabase Storage el bucket `project-images` con lectura

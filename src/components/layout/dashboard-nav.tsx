@@ -17,6 +17,7 @@ const DASHBOARD_ITEMS = [
   { href: "/dashboard/cv", label: "CV" },
   { href: "/dashboard/perfil", label: "Perfil" },
   { href: "/dashboard/testimonios", label: "Testimonios" },
+  { href: "/dashboard/calendario", label: "Calendario" },
   { href: "/dashboard/contactos", label: "Contactos" },
   { href: "/dashboard/empleo", label: "Empleo" },
 ];
