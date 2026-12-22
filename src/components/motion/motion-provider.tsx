@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useSyncExternalStore } from "react";
+import { useEffect, useLayoutEffect, useRef, useSyncExternalStore } from "react";
 import { usePathname } from "next/navigation";
 import type Lenis from "lenis";
 import { loadMotion, loadMotionIfStarted, motionEnabled } from "./gsap";
@@ -37,6 +37,16 @@ export function MotionProvider({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const lenis = useLenis();
   useRuleDraw(pathname);
+
+  // `boot` (destello y espera del hero) es solo del documento inicial: la
+  // primera navegación interna lo retira aunque no hayan pasado los 3 s.
+  // Layout effect: se retira en el mismo commit que monta el hero, antes de
+  // pintar, así el destello no llega a verse.
+  const prevPath = useRef(pathname);
+  useLayoutEffect(() => {
+    if (prevPath.current !== pathname) document.documentElement.classList.remove("boot");
+    prevPath.current = pathname;
+  }, [pathname]);
 
   // Lenis y GSAP llegan después de la hidratación (import dinámico): el
   // scroll es nativo durante ese primer instante y luego se suaviza.

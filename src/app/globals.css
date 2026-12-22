@@ -609,10 +609,14 @@ body {
 .birth-line {
   white-space: nowrap;
 }
-.birth-mask {
+/* Máscara por palabra: overflow (lo recorta el compositor, sin repintar) en
+   vez de clip-path por letra. El relleno deja sitio a la tilde de la Ñ. */
+.birth-word {
   display: inline-block;
-  /* Recorta lo que sube desde abajo sin cortar tildes (Ñ) ni el tracking. */
-  clip-path: inset(-0.4em -0.3em 0 -0.3em);
+  vertical-align: top;
+  overflow-y: clip;
+  padding-block: 0.3em 0.04em;
+  margin-block: -0.3em -0.04em;
 }
 .birth-char {
   display: inline-block;
@@ -647,10 +651,11 @@ body {
     transform: translate3d(0, 112%, 0);
   }
 }
+/* Ensanche (WidthBreath) como escala horizontal: se compone en la GPU.
+   Animar "wdth" re-maquetaba el titular gigante en cada fotograma. */
 @keyframes birth-breath {
   from {
-    font-variation-settings: "wdth" 100;
-    letter-spacing: -0.01em;
+    transform: scaleX(0.82);
   }
 }
 @keyframes birth-rule {
@@ -695,6 +700,7 @@ body {
     animation-delay: calc(var(--birth, 0s) + var(--i) * 38ms);
   }
   .js-motion .birth-name {
+    transform-origin: 0 50%;
     animation: birth-breath 1.7s var(--ease-out-expo) var(--birth, 0s) both;
   }
   .js-motion .brand-cursor--land {

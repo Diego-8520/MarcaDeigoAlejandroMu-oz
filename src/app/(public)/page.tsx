@@ -135,7 +135,7 @@ export default async function HomePage() {
         <div className="container-x relative flex flex-1 flex-col justify-center pb-8 pt-[calc(var(--header-h)+2rem)] sm:pb-10 sm:pt-[calc(var(--header-h)+4rem)]">
           <Reveal immediate className="flex items-center gap-2 text-sm text-ink-muted">
             <MapPin aria-hidden="true" size={14} className="text-signal" />
-            Desde Cali, Colombia, para cualquier ciudad
+            Cali, Colombia
           </Reveal>
 
           {/*

@@ -1,14 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { CONTACT } from "@/lib/site";
-
-const formatter = new Intl.DateTimeFormat("es-CO", {
-  hour: "2-digit",
-  minute: "2-digit",
-  hour12: false,
-  timeZone: CONTACT.timezone,
-});
+import { formatCaliTime } from "@/lib/cali-time";
 
 function subscribe(cb: () => void) {
   const id = window.setInterval(cb, 15_000);
@@ -19,7 +12,7 @@ function subscribe(cb: () => void) {
 export function CaliClock({ className }: { className?: string }) {
   const time = useSyncExternalStore(
     subscribe,
-    () => formatter.format(Date.now()),
+    () => formatCaliTime(Date.now()),
     () => "--:--",
   );
 
