@@ -10,6 +10,7 @@ import { CONTACT_FORM_ID } from "@/lib/validation/contact";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { CONTACT, SERVICE_NAMES, isServiceSlug } from "@/lib/site";
 import { cn } from "@/lib/utils";
+import { brokenLinkMessage, sanitizeFromPath } from "@/lib/not-found";
 
 const initialState: ContactActionState = { status: "idle" };
 
@@ -35,10 +36,16 @@ export function ContactForm() {
   const serviceSlug = isServiceSlug(servicioParam) ? servicioParam : null;
   const prefillServicio = serviceSlug ? SERVICE_NAMES[serviceSlug] : null;
   const prefillProyecto = searchParams?.get("proyecto");
+  // Ruta rota desde la página 404 (solo rutas internas cortas).
+  const prefillDesde = sanitizeFromPath(searchParams?.get("desde"));
 
-  const [selectedIntent, setSelectedIntent] = useState<IntentType>(prefillMotivo === "empleo" ? "empleo" : "servicio");
+  const [selectedIntent, setSelectedIntent] = useState<IntentType>(
+    prefillMotivo === "empleo" || prefillMotivo === "otro" ? prefillMotivo : "servicio",
+  );
 
-  const defaultMessage = prefillProyecto
+  const defaultMessage = prefillDesde
+    ? brokenLinkMessage(prefillDesde)
+    : prefillProyecto
     ? `Hola Diego, vi tu proyecto "${prefillProyecto}" y me gustaría discutir una solución similar para mi empresa...`
     : prefillServicio
       ? `Hola Diego, me interesa consultar y cotizar el servicio «${prefillServicio}»...`

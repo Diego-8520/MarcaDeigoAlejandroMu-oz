@@ -11,6 +11,7 @@ import {
 } from "@/lib/seo";
 import { graph, personRef, websiteNode } from "@/lib/schema";
 import { JsonLd } from "@/components/seo/json-ld";
+import { InlineScript } from "@/components/analytics/inline-script";
 
 // Las tres familias aparecen en la primera pantalla (titular, rol en serif,
 // datos en mono), así que las tres se precargan: medido con Lighthouse móvil,
@@ -84,7 +85,7 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: motionBootScript }} />
+        <InlineScript id="motion-boot" html={motionBootScript} />
       </head>
       <body className="min-h-full bg-paper text-ink">
         <JsonLd data={jsonLd} />
