@@ -1,4 +1,5 @@
 import { easeInOut, easeOut, lerp, seg } from "@/lib/scenes/timeline";
+import { createWriter } from "./dom-writer";
 import type { SceneFactory } from "./types";
 
 /**
@@ -42,6 +43,7 @@ let instance = 0;
 
 const createWebScene: SceneFactory = (root, env) => {
   const uid = `ws${++instance}`;
+  const w = createWriter();
   const { fonts, colors } = env;
   const fs = (n: number) => (env.compact ? Math.max(n, 11) : n);
 
@@ -78,11 +80,9 @@ const createWebScene: SceneFactory = (root, env) => {
   const r = rnd(7);
   const j = () => (r() - 0.5) * 5;
   const wob = (x: number, y: number, w: number, h: number) => `M${x + j()} ${y + j()} L${x + w + j()} ${y + j()} L${x + w + j()} ${y + h + j()} L${x + j()} ${y + h + j()} Z`;
-  const sketch: { path: SVGPathElement; len: number }[] = [];
-  const add = (d: string) => {
-    const path = el("path", { d }, G.sketch);
-    sketch.push({ path, len: 0 });
-  };
+  // pathLength=1 evita medir cada trazo (getTotalLength fuerza un layout).
+  const sketch: SVGPathElement[] = [];
+  const add = (d: string) => sketch.push(el("path", { d, pathLength: 1, "stroke-dasharray": 1, "stroke-dashoffset": 1 }, G.sketch));
   add(wob(60, 30, 680, 440));
   add("M60 70 L740 71");
   [78, 94, 110].forEach((cx) => add(`M${cx - 4} 50 a4 4 0 1 0 8 0 a4 4 0 1 0 -8 0`));
@@ -96,11 +96,6 @@ const createWebScene: SceneFactory = (root, env) => {
     const [x, y, w, h] = BOX[k];
     add(wob(x, y, w, h));
     add(`M${x + 12} ${y + h - 34} L${x + w - 40} ${y + h - 34} M${x + 12} ${y + h - 18} L${x + w - 80} ${y + h - 18}`);
-  });
-  sketch.forEach((s) => {
-    s.len = s.path.getTotalLength();
-    s.path.style.strokeDasharray = String(s.len);
-    s.path.style.strokeDashoffset = String(s.len);
   });
 
   /* 2 · plano */
@@ -192,6 +187,13 @@ const createWebScene: SceneFactory = (root, env) => {
     return g;
   });
 
+  // Ancho del título medido en un canvas aparte: getComputedTextLength forzaría layout.
+  const meter = document.createElement("canvas").getContext("2d")!;
+  const textWidth = (t: SVGTextElement) => {
+    meter.font = t === titleA ? `800 34px ${fonts.display}` : `italic 32px ${fonts.serif}`;
+    return meter.measureText(t.textContent ?? "").width;
+  };
+
   /** Texto a medio editar: primero borra lo anterior, luego escribe lo nuevo. */
   const typed = (e: number, from: string, to: string) =>
     e < 0.4 ? from.slice(0, Math.round(from.length * (1 - e / 0.4))) : to.slice(0, Math.round((to.length * (e - 0.4)) / 0.6));
@@ -206,57 +208,57 @@ const createWebScene: SceneFactory = (root, env) => {
       { at: 0.82, label: "La editas tú" },
     ],
     draw(p) {
-      sketch.forEach((s, i) => {
-        s.path.style.strokeDashoffset = String(s.len * (1 - easeOut(seg(p, 0.01 + i * 0.005, 0.09 + i * 0.005))));
+      sketch.forEach((path, i) => {
+        w.style(path, "stroke-dashoffset", String(1 - easeOut(seg(p, 0.01 + i * 0.005, 0.09 + i * 0.005))));
       });
-      G.sketch.style.opacity = String((1 - seg(p, 0.17, 0.23) * 0.85) * (1 - seg(p, 0.48, 0.53)));
-      plan.forEach((e, i) => e.setAttribute("opacity", String(easeOut(seg(p, 0.16 + i * 0.007, 0.23 + i * 0.007)) * (1 - seg(p, 0.5, 0.54)))));
-      G.frame.style.opacity = String(seg(p, 0.2, 0.26));
+      w.style(G.sketch, "opacity", String((1 - seg(p, 0.17, 0.23) * 0.85) * (1 - seg(p, 0.48, 0.53))));
+      plan.forEach((e, i) => w.attr(e, "opacity", String(easeOut(seg(p, 0.16 + i * 0.007, 0.23 + i * 0.007)) * (1 - seg(p, 0.5, 0.54)))));
+      w.style(G.frame, "opacity", String(seg(p, 0.2, 0.26)));
 
       const ci = seg(p, 0.3, 0.46);
       code.forEach((c, i) => {
         const a = (i / code.length) * 0.8;
         const t = easeOut(seg(ci, a, a + 0.2));
-        if ("rect" in c) c.rect.setAttribute("width", String(c.w * t));
-        else c.tag.setAttribute("opacity", String(t));
+        if ("rect" in c) w.attr(c.rect, "width", String(c.w * t));
+        else w.attr(c.tag, "opacity", String(t));
       });
-      G.code.style.opacity = String(1 - seg(p, 0.5, 0.54));
+      w.style(G.code, "opacity", String(1 - seg(p, 0.5, 0.54)));
 
-      bg.setAttribute("opacity", String(easeOut(seg(p, 0.48, 0.55))));
-      parts.forEach((e, i) => e.setAttribute("opacity", String(easeOut(seg(p, 0.49 + i * 0.002, 0.55 + i * 0.002)))));
+      w.attr(bg, "opacity", String(easeOut(seg(p, 0.48, 0.55))));
+      parts.forEach((e, i) => w.attr(e, "opacity", String(easeOut(seg(p, 0.49 + i * 0.002, 0.55 + i * 0.002)))));
 
       // Cursor: primero reserva mesa, después vuelve para editar el título.
       const c1 = easeInOut(seg(p, 0.55, 0.62));
       const c2 = easeInOut(seg(p, 0.83, 0.87));
       const cx = lerp(lerp(520, 150, c1), 220, c2);
       const cy = lerp(lerp(420, 228, c1), 150, c2);
-      cursor.setAttribute("transform", `translate(${cx} ${cy})`);
-      G.cursor.style.opacity = String(seg(p, 0.55, 0.57) * (1 - seg(p, 0.68, 0.7)) + seg(p, 0.82, 0.84) * (1 - seg(p, 0.97, 1)));
+      w.attr(cursor, "transform", `translate(${cx} ${cy})`);
+      w.style(G.cursor, "opacity", String(seg(p, 0.55, 0.57) * (1 - seg(p, 0.68, 0.7)) + seg(p, 0.82, 0.84) * (1 - seg(p, 0.97, 1))));
       const click = seg(p, 0.62, 0.66);
-      ring.setAttribute("opacity", String(click > 0 && click < 1 ? 1 - click : 0));
-      ring.setAttribute("r", String(10 + click * 22));
+      w.attr(ring, "opacity", String(click > 0 && click < 1 ? 1 - click : 0));
+      w.attr(ring, "r", String(10 + click * 22));
 
       const pin = easeOut(seg(p, 0.64, 0.7));
-      browser.style.transform = `translateX(${-70 * pin}px) scale(${1 - 0.08 * pin})`;
-      phone.style.transform = `translateX(${(1 - pin) * 260}px)`;
-      phone.style.opacity = String(pin);
+      w.style(browser, "transform", `translateX(${-70 * pin}px) scale(${1 - 0.08 * pin})`);
+      w.style(phone, "transform", `translateX(${(1 - pin) * 260}px)`);
+      w.style(phone, "opacity", String(pin));
       toasts.forEach((g, i) => {
         const t = easeOut(seg(p, 0.69 + i * 0.035, 0.73 + i * 0.035));
-        g.setAttribute("opacity", String(t));
-        g.style.transform = `translateY(${(1 - t) * -14}px)`;
+        w.attr(g, "opacity", String(t));
+        w.style(g, "transform", `translateY(${(1 - t) * -14}px)`);
       });
 
       const ed = seg(p, 0.87, 0.96);
-      selBox.setAttribute("opacity", String(seg(p, 0.86, 0.88) * (1 - seg(p, 0.96, 0.98))));
-      titleA.textContent = ed < 0.5 ? typed(ed * 2, "Sabor del", "Hoy hay") : "Hoy hay";
-      titleB.textContent = ed < 0.5 ? "Pacífico" : typed((ed - 0.5) * 2, "Pacífico", "sancocho");
+      w.attr(selBox, "opacity", String(seg(p, 0.86, 0.88) * (1 - seg(p, 0.96, 0.98))));
+      w.text(titleA, ed < 0.5 ? typed(ed * 2, "Sabor del", "Hoy hay") : "Hoy hay");
+      w.text(titleB, ed < 0.5 ? "Pacífico" : typed((ed - 0.5) * 2, "Pacífico", "sancocho"));
       if (ed > 0 && ed < 1) {
         const target = ed < 0.5 ? titleA : titleB;
-        caret.setAttribute("x", String(92 + target.getComputedTextLength()));
-        caret.setAttribute("y", ed < 0.5 ? "124" : "154");
-        caret.setAttribute("opacity", "1");
-      } else caret.setAttribute("opacity", "0");
-      saved.setAttribute("opacity", String(easeOut(seg(p, 0.95, 0.99))));
+        w.attr(caret, "x", String(92 + textWidth(target)));
+        w.attr(caret, "y", ed < 0.5 ? "124" : "154");
+        w.attr(caret, "opacity", "1");
+      } else w.attr(caret, "opacity", "0");
+      w.attr(saved, "opacity", String(easeOut(seg(p, 0.95, 0.99))));
     },
     destroy() {
       root.replaceChildren();

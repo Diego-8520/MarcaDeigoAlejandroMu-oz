@@ -7,7 +7,7 @@ import type { ServiceSlug } from "@/lib/site";
 import { useMotion } from "@/components/motion/gsap";
 import { SceneFrame, type SceneFrameHandle } from "@/components/scenes/scene-frame";
 import type { SceneKind } from "@/components/scenes/types";
-import { easeInOut, lerp, pinTimeline } from "@/lib/scenes/timeline";
+import { clamp, easeInOut, lerp, pinTimeline } from "@/lib/scenes/timeline";
 
 export interface Capability {
   id: string;
@@ -29,6 +29,9 @@ const BRIDGES = ["Nuevo mensaje por WhatsApp", "Solicitud #128 → al sistema"];
 /** Recorrido del ancla de escritorio, en alturas de pantalla. */
 const PIN_SCREENS = 4.6;
 
+/** En celular la escena termina un poco antes de soltar el panel, para verla completa. */
+const MOBILE_END = 0.92;
+
 /**
  * Capacidades como paneles en scroll horizontal anclado (desde lg). Cada panel
  * se detiene mientras su escena avanza con el scroll y luego desliza al
@@ -44,7 +47,7 @@ export function CapabilitiesPin({ items }: { items: Capability[] }) {
   const frames = useRef<(SceneFrameHandle | null)[]>([]);
 
   useMotion(
-    ({ gsap }) => {
+    ({ gsap, ScrollTrigger }) => {
       const mm = gsap.matchMedia();
       mm.add("(min-width: 1024px)", () => {
         const track = trackRef.current;
@@ -57,9 +60,14 @@ export function CapabilitiesPin({ items }: { items: Capability[] }) {
         const panels = Array.from(track.querySelectorAll<HTMLElement>("[data-cap-panel]"));
         let offsets: number[] = [];
         let maxX = 0;
+        let sectionW = 0;
+        let sectionH = 0;
+        // Medidas leídas solo al refrescar: leerlas en cada cuadro forzaría layout.
         const measure = () => {
           offsets = panels.map((p) => p.offsetLeft - panels[0].offsetLeft);
           maxX = Math.max(0, track.scrollWidth - window.innerWidth);
+          sectionW = section.clientWidth;
+          sectionH = section.clientHeight;
         };
         measure();
 
@@ -76,8 +84,7 @@ export function CapabilitiesPin({ items }: { items: Capability[] }) {
             const arc = Math.sin(Math.PI * b.t);
             bridgeText.textContent = BRIDGES[b.index];
             bridge.style.opacity = String(arc);
-            bridge.style.left = `${lerp(0.62, 0.22, easeInOut(b.t)) * section.clientWidth}px`;
-            bridge.style.top = `${section.clientHeight / 2 - 60 * arc}px`;
+            bridge.style.transform = `translate3d(${lerp(0.62, 0.22, easeInOut(b.t)) * sectionW}px,${sectionH / 2 - 60 * arc}px,0)`;
           } else bridge.style.opacity = "0";
         };
 
@@ -105,15 +112,29 @@ export function CapabilitiesPin({ items }: { items: Capability[] }) {
           bridge.style.opacity = "0";
         };
       });
+      // Celular: cada panel se queda fijo mientras su escena avanza (CSS sticky);
+      // aquí solo se traduce el avance del envoltorio en progreso de la escena.
+      mm.add("(max-width: 1023px)", () => {
+        const wraps = Array.from(sectionRef.current?.querySelectorAll<HTMLElement>("[data-cap-pinwrap]") ?? []);
+        wraps.forEach((wrap, i) => {
+          const send = (p: number) => frames.current[i]?.setProgress(clamp(p / MOBILE_END));
+          ScrollTrigger.create({
+            trigger: wrap,
+            start: "top top",
+            end: "bottom bottom",
+            onUpdate: (self) => send(self.progress),
+            onRefresh: (self) => send(self.progress),
+          });
+        });
+      });
       return () => mm.revert();
     },
     [],
-    // El pin horizontal solo existe en escritorio.
-    { scope: sectionRef, trigger: sectionRef, media: "(min-width: 1024px)" },
+    { scope: sectionRef, trigger: sectionRef },
   );
 
   return (
-    <div ref={sectionRef} className="relative overflow-hidden lg:motion-safe:flex lg:motion-safe:h-[100dvh] lg:motion-safe:flex-col lg:motion-safe:justify-center">
+    <div ref={sectionRef} className="relative lg:overflow-hidden lg:motion-safe:flex lg:motion-safe:h-[100dvh] lg:motion-safe:flex-col lg:motion-safe:justify-center">
       <div className="container-x mb-10 flex items-end justify-between gap-6 lg:mb-6">
         <div className="flex items-center gap-4 font-mono text-[11px] uppercase tracking-[0.08em]">
           <span className="text-signal">01</span>
@@ -133,25 +154,31 @@ export function CapabilitiesPin({ items }: { items: Capability[] }) {
             data-cap-panel
             data-cta-location="inicio_servicios"
             key={cap.id}
-            className="grid grid-cols-1 gap-8 bg-paper px-[var(--gutter)] py-12 lg:grid-cols-12 lg:gap-10 lg:px-10 lg:py-8 lg:motion-safe:h-[calc(100dvh-9.5rem)] lg:motion-safe:max-h-[52rem] lg:motion-safe:w-[min(84vw,80rem)] lg:motion-safe:border-l lg:motion-safe:border-line"
+            className="grid grid-cols-1 gap-8 bg-paper px-[var(--gutter)] py-12 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-x-10 lg:gap-y-4 lg:px-10 lg:py-8 lg:motion-safe:h-[calc(100dvh-9.5rem)] lg:motion-safe:max-h-[52rem] lg:motion-safe:w-[min(84vw,80rem)] lg:motion-safe:border-l lg:motion-safe:border-line"
           >
-            {SCENES[cap.id] && (
-              <SceneFrame
-                ref={(h) => {
-                  frames.current[i] = h;
-                }}
-                kind={SCENES[cap.id]}
-                className="hidden aspect-[800/560] lg:col-span-6 lg:block xl:col-span-7 lg:motion-safe:aspect-auto lg:motion-safe:h-full"
-              />
-            )}
+            {/* En celular este bloque se ancla (sticky) mientras corre la escena; en
+                escritorio sus envoltorios desaparecen (`contents`) y sus hijos van al grid. */}
+            <div data-cap-pinwrap className="cap-pinwrap lg:contents">
+              <div className="cap-sticky flex flex-col gap-6 lg:contents">
+                {SCENES[cap.id] && (
+                  <SceneFrame
+                    ref={(h) => {
+                      frames.current[i] = h;
+                    }}
+                    kind={SCENES[cap.id]}
+                    className="cap-scene aspect-[800/560] lg:col-span-6 lg:row-span-2 xl:col-span-7 lg:motion-safe:aspect-auto lg:motion-safe:h-full"
+                  />
+                )}
+                <div className="lg:col-span-6 xl:col-span-5">
+                  <span className="display block text-[clamp(2.2rem,min(5vw,8vh),4.4rem)] leading-[0.8] text-signal">{String(i + 1).padStart(2, "0")}</span>
+                  <p className="eyebrow mt-5 xl:mt-6">{cap.eyebrow}</p>
+                  <h3 className="display display-sm mt-4 text-ink lg:text-[clamp(1.6rem,min(3vw,5.2vh),3rem)]">{cap.title}</h3>
+                </div>
+              </div>
+            </div>
 
             <div className="flex min-h-0 flex-col justify-between gap-6 lg:col-span-6 xl:col-span-5">
-              <div>
-                <span className="display block text-[clamp(2.2rem,min(5vw,8vh),4.4rem)] leading-[0.8] text-signal">{String(i + 1).padStart(2, "0")}</span>
-                <p className="eyebrow mt-5 xl:mt-6">{cap.eyebrow}</p>
-                <h3 className="display display-sm mt-4 text-ink lg:text-[clamp(1.6rem,min(3vw,5.2vh),3rem)]">{cap.title}</h3>
-                <p className="mt-4 max-w-[56ch] text-base leading-relaxed xl:mt-5 text-ink-muted">{cap.description}</p>
-              </div>
+              <p className="max-w-[56ch] text-base leading-relaxed text-ink-muted">{cap.description}</p>
 
               <div className="grid grid-cols-1 gap-6 border-t border-line pt-5 sm:grid-cols-2 lg:grid-cols-1">
                 <ul className="space-y-2 text-sm text-ink">
@@ -183,7 +210,7 @@ export function CapabilitiesPin({ items }: { items: Capability[] }) {
         ref={bridgeRef}
         aria-hidden="true"
         data-cap-bridge
-        className="pointer-events-none absolute z-[5] hidden items-center gap-2 whitespace-nowrap border border-signal bg-paper/95 px-3 py-2 font-mono text-[11px] uppercase tracking-[0.08em] text-ink opacity-0 lg:motion-safe:flex"
+        className="pointer-events-none absolute left-0 top-0 z-[5] hidden items-center gap-2 whitespace-nowrap border border-signal bg-paper/95 px-3 py-2 font-mono text-[11px] uppercase tracking-[0.08em] text-ink opacity-0 lg:motion-safe:flex"
       >
         <i className="size-2 rounded-full bg-signal" />
         <span ref={bridgeTextRef} />

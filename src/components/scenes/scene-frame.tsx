@@ -62,17 +62,24 @@ export function SceneFrame({ kind, className, ref }: { kind: SceneKind; classNam
       phasesRef.current = scene.phases;
       setPhases(scene.phases);
       lastP = -1;
-      if (!animated) scene.draw(1, 0);
+      if (!animated) {
+        // Sin movimiento la escena queda en su estado final, y la etiqueta también.
+        scene.draw(1, 0);
+        phaseRef.current = scene.phases.length - 1;
+        setPhase(phaseRef.current);
+      }
     };
 
+    // Escala del escenario; la da el ResizeObserver para no forzar un layout leyendo tamaños.
+    let k = 0;
     const fit = () => {
-      const k = Math.min(box.clientWidth / STAGE_W, box.clientHeight / STAGE_H);
       if (!(k > 0)) return;
       stage.style.transform = `scale(${k})`;
       const nextCompact = k < COMPACT_SCALE;
-      if (nextCompact !== compact) {
+      if (nextCompact !== compact || !scene) {
         compact = nextCompact;
         create();
+        start();
       }
     };
 
@@ -80,7 +87,7 @@ export function SceneFrame({ kind, className, ref }: { kind: SceneKind; classNam
       raf = 0;
       if (!visible || !scene) return;
       const p = progress.current;
-      if (p !== lastP || time - lastT >= IDLE_MS) {
+      if (p !== lastP || (time - lastT >= IDLE_MS && scene.idle?.(p))) {
         scene.draw(p, time);
         lastP = p;
         lastT = time;
@@ -91,7 +98,10 @@ export function SceneFrame({ kind, className, ref }: { kind: SceneKind; classNam
       if (animated && visible && scene && !raf) raf = requestAnimationFrame(loop);
     };
 
-    const resize = new ResizeObserver(fit);
+    const resize = new ResizeObserver(([e]) => {
+      k = Math.min(e.contentRect.width / STAGE_W, e.contentRect.height / STAGE_H);
+      fit();
+    });
     const seen = new IntersectionObserver(([e]) => {
       visible = e.isIntersecting;
       start();
@@ -103,10 +113,7 @@ export function SceneFrame({ kind, className, ref }: { kind: SceneKind; classNam
         loadScene(kind).then((f) => {
           if (cancelled) return;
           factory = f;
-          compact = Math.min(box.clientWidth / STAGE_W, box.clientHeight / STAGE_H) < COMPACT_SCALE;
-          create();
           fit();
-          start();
         });
       },
       { rootMargin: "0px 50% 50% 0px" },
@@ -142,8 +149,8 @@ export function SceneFrame({ kind, className, ref }: { kind: SceneKind; classNam
           ))}
         </span>
       </div>
-      <div ref={boxRef} className="absolute inset-x-2.5 bottom-2.5 top-8 flex items-center justify-center">
-        <div ref={stageRef} className="relative shrink-0 origin-center" style={{ width: STAGE_W, height: STAGE_H }} />
+      <div ref={boxRef} className="absolute inset-x-2.5 bottom-2.5 top-8 flex items-center justify-center [contain:strict]">
+        <div ref={stageRef} className="relative shrink-0 origin-center will-change-transform" style={{ width: STAGE_W, height: STAGE_H }} />
       </div>
     </div>
   );

@@ -109,6 +109,8 @@ const createWhatsappScene: SceneFactory = (root, env) => {
       { at: 0.55, label: "Organiza" },
       { at: 0.82, label: "Pasa a una persona" },
     ],
+    // Anillos y fondo de puntos laten desde que el asistente se enciende.
+    idle: (p) => p >= 0.28,
     draw(p, time) {
       x.clearRect(0, 0, W, H);
 

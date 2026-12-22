@@ -8,6 +8,8 @@ import type { Phase } from "@/lib/scenes/timeline";
 export interface Scene {
   phases: readonly Phase[];
   draw(p: number, time: number): void;
+  /** ¿Cambia el dibujo con el tiempo estando quieto en `p`? (brillos en reposo). */
+  idle?(p: number): boolean;
   destroy(): void;
 }
 

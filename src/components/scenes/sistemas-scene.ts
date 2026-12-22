@@ -1,4 +1,5 @@
 import { easeInOut, easeOut, lerp, seg } from "@/lib/scenes/timeline";
+import { createWriter } from "./dom-writer";
 import type { SceneFactory } from "./types";
 
 /**
@@ -58,6 +59,7 @@ const createSistemasScene: SceneFactory = (root, env) => {
   const { fonts, colors } = env;
   const big = env.compact ? 1.4 : 1;
   const r = rnd(5);
+  const w = createWriter();
 
   const div = (css: Partial<CSSStyleDeclaration>, parent: HTMLElement = root) => {
     const d = document.createElement("div");
@@ -142,8 +144,10 @@ const createSistemasScene: SceneFactory = (root, env) => {
       { at: 0.55, label: "Un solo sistema" },
       { at: 0.82, label: "Cada quien ve lo suyo" },
     ],
+    // Los archivos flotan mientras siguen regados.
+    idle: (p) => p < 0.5,
     draw(p, time) {
-      shell.style.opacity = String(easeOut(seg(p, 0.55, 0.62)));
+      w.style(shell, "opacity", easeOut(seg(p, 0.55, 0.62)));
       const perm = easeOut(seg(p, 0.84, 0.9));
       const dimLocked = String(1 - perm * 0.75);
 
@@ -157,28 +161,31 @@ const createSistemasScene: SceneFactory = (root, env) => {
         const Wd = lerp(lerp(o.sc.w, o.row.w, t1), dw, t2);
         const Hd = lerp(lerp(o.sc.h, o.row.h, t1), dh, t2);
         const R = lerp(o.sc.rot, 0, t1);
-        o.d.style.transform = `translate(${X}px,${Y}px) rotate(${R}deg)`;
-        o.d.style.width = `${Wd}px`;
-        o.d.style.height = `${Hd}px`;
-        o.lb.style.opacity = o.ic.style.opacity = String(1 - seg(p, 0.55 + i * 0.008, 0.6 + i * 0.008));
-        o.d.style.borderColor = i === 5 && p > 0.62 ? EDGE_ON : EDGE;
-        o.d.style.opacity = LOCKED.has(i) ? dimLocked : "1";
-        o.d.style.background = i === 0 && p > 0.6 ? CARD_BG_DIM : CARD_BG;
+        w.style(o.d, "transform", `translate(${X}px,${Y}px) rotate(${R}deg)`);
+        w.style(o.d, "width", `${Wd}px`);
+        w.style(o.d, "height", `${Hd}px`);
+        const labelA = 1 - seg(p, 0.55 + i * 0.008, 0.6 + i * 0.008);
+        w.style(o.lb, "opacity", labelA);
+        w.style(o.ic, "opacity", labelA);
+        w.style(o.d, "border-color", i === 5 && p > 0.62 ? EDGE_ON : EDGE);
+        w.style(o.d, "opacity", LOCKED.has(i) ? dimLocked : "1");
+        w.style(o.d, "background", i === 0 && p > 0.6 ? CARD_BG_DIM : CARD_BG);
       });
 
-      dash.style.opacity = String(seg(p, 0.66, 0.72));
+      w.style(dash, "opacity", seg(p, 0.66, 0.72));
       kpis.forEach((k, i) => {
         const v = k.val * easeOut(seg(p, 0.68 + i * 0.02, 0.8 + i * 0.02));
-        k.v.textContent = k.money ? `$${v.toFixed(1).replace(".", ",")} M` : String(Math.round(v));
-        k.v.style.opacity = k.l.style.opacity = i === 1 ? dimLocked : "1";
+        w.text(k.v, k.money ? `$${v.toFixed(1).replace(".", ",")} M` : String(Math.round(v)));
+        w.style(k.v, "opacity", i === 1 ? dimLocked : "1");
+        w.style(k.l, "opacity", i === 1 ? dimLocked : "1");
       });
       bars.forEach((b, i) => {
-        b.style.transform = `translateY(-100%) scaleY(${easeOut(seg(p, 0.7 + i * 0.008, 0.78 + i * 0.008))})`;
-        b.style.opacity = dimLocked;
+        w.style(b, "transform", `translateY(-100%) scaleY(${easeOut(seg(p, 0.7 + i * 0.008, 0.78 + i * 0.008))})`);
+        w.style(b, "opacity", dimLocked);
       });
-      rows.forEach((row, i) => row.forEach((s) => (s.style.opacity = String(easeOut(seg(p, 0.72 + i * 0.015, 0.76 + i * 0.015))))));
-      role.style.opacity = String(perm);
-      locks.forEach((l) => (l.style.opacity = String(perm)));
+      rows.forEach((row, i) => row.forEach((s) => w.style(s, "opacity", easeOut(seg(p, 0.72 + i * 0.015, 0.76 + i * 0.015)))));
+      w.style(role, "opacity", perm);
+      locks.forEach((l) => w.style(l, "opacity", perm));
     },
     destroy() {
       root.replaceChildren();
