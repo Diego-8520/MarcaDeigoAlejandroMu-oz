@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { CaliClock } from "./cali-clock";
+import { MapPin } from "lucide-react";
 import { SiteMenu } from "./site-menu";
 import { BrandMark } from "@/components/brand/brand-mark";
 import { cn } from "@/lib/utils";
@@ -86,7 +86,10 @@ export function SiteHeader() {
           </Link>
 
           <div className="hidden items-center gap-5 font-mono text-[11px] uppercase tracking-[0.08em] text-ink md:flex">
-            <CaliClock />
+            <span className="flex items-center gap-1.5">
+              <MapPin aria-hidden="true" size={12} className="text-signal" />
+              Cali, Colombia
+            </span>
             <span className="flex items-center gap-2">
               <span aria-hidden="true" className="pulse-dot h-1.5 w-1.5 rounded-full bg-emerald" />
               Disponible

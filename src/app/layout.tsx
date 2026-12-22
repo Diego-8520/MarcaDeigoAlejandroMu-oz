@@ -54,6 +54,9 @@ export const metadata: Metadata = {
   description: HOME_DESCRIPTION,
   authors: [{ name: SITE_NAME, url: SITE_URL }],
   creator: SITE_NAME,
+  // Safari en iPhone convierte teléfonos, direcciones y fechas en enlaces antes
+  // de hidratar; ese cambio al DOM hace que React rehaga la página.
+  formatDetection: { telephone: false, address: false, email: false, date: false },
   // Sin canonical ni og:url aquí: cada página declara los suyos (pageMetadata).
   // Un canonical en el layout raíz lo heredarían todas las rutas.
   openGraph: {
