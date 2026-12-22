@@ -25,6 +25,8 @@ export function SceneFrame({ kind, className, ref }: { kind: SceneKind; classNam
   const progress = useRef(0);
   const [phases, setPhases] = useState<readonly Phase[]>([]);
   const [phase, setPhase] = useState(0);
+  // Cada cambio de fase vuelve a montar el destello (la key reinicia la animación CSS).
+  const [flash, setFlash] = useState(0);
   const phaseRef = useRef(0);
   const phasesRef = useRef<readonly Phase[]>([]);
 
@@ -35,6 +37,7 @@ export function SceneFrame({ kind, className, ref }: { kind: SceneKind; classNam
       if (idx !== phaseRef.current) {
         phaseRef.current = idx;
         setPhase(idx);
+        setFlash((n) => n + 1);
       }
     },
   }));
@@ -142,13 +145,14 @@ export function SceneFrame({ kind, className, ref }: { kind: SceneKind; classNam
       )}
     >
       <div className="absolute inset-x-3 top-2.5 z-[1] flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.08em] text-ink-subtle">
-        <span className="text-ink">{phases.length ? `${String(phase + 1).padStart(2, "0")} · ${phases[phase].label}` : ""}</span>
+        <span key={flash} className={cn("-mx-1.5 px-1.5 py-0.5 text-ink", flash > 0 && "scene-label-flash")}>{phases.length ? `${String(phase + 1).padStart(2, "0")} · ${phases[phase].label}` : ""}</span>
         <span className="flex gap-1">
           {phases.map((ph, i) => (
             <i key={ph.label} className={cn("h-0.5 w-3.5", i <= phase ? "bg-signal" : "bg-line")} />
           ))}
         </span>
       </div>
+      {flash > 0 && <span key={flash} className="scene-flash" />}
       <div ref={boxRef} className="absolute inset-x-2.5 bottom-2.5 top-8 flex items-center justify-center [contain:strict]">
         <div ref={stageRef} className="relative shrink-0 origin-center will-change-transform" style={{ width: STAGE_W, height: STAGE_H }} />
       </div>

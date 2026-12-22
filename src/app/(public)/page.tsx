@@ -34,15 +34,15 @@ const CAPABILITIES: Capability[] = [
   {
     id: "web",
     service: "landing-pages-conversion",
-    title: "Tu página web, y la editas tú",
+    title: "Tu página web, hecha a tu medida",
     eyebrow: "Para que te encuentren y te escriban",
     description:
-      "Una página rápida en el celular, con botón directo a tu WhatsApp y lista para aparecer en Google. Cambias textos, fotos y precios tú mismo, sin pagarle a nadie cada vez.",
+      "La diseño a partir de lo que quieres, buscas y necesitas para tu negocio, sin plantillas genéricas. Rápida en el celular, con botón directo a tu WhatsApp y lista para aparecer en Google.",
     deliverables: [
       "Sitio o landing page adaptado a celular",
       "Botón y formulario que llegan a tu WhatsApp o correo",
       "Lista para que Google la encuentre y la muestre bien",
-      "Editor de contenido y capacitación para usarlo",
+      "Diseño hecho a tu medida, con los cambios que pidas",
     ],
     stack: ["Next.js", "React", "Tailwind CSS"],
   },
