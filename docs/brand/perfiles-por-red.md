@@ -16,7 +16,7 @@ redactado para completar el kit; Diego debe revisarlo antes de publicarlo.
 | [Instagram](#instagram) | Dueños de negocio | Lima | Destacadas | Aprobados (nombre: propuesta) |
 | [YouTube](#youtube) | Dueños de negocio | Oscuro | `portada-youtube-negocios.png` | Aprobados (extras: propuesta) |
 | [Facebook](#facebook) | Dueños de negocio | Oscuro | `portada-facebook-negocios.png` | Aprobados |
-| [WhatsApp Business](#whatsapp-business) | Clientes que ya escriben | Lima | `portada-whatsapp-negocios.png` | Propuesta |
+| [WhatsApp Business](#whatsapp-business) | Clientes que ya escriben | Lima | `portada-whatsapp-negocios.png` | Aprobados (falta horario) |
 | [LinkedIn](#linkedin) | Reclutadores y empresas | Oscuro | `portada-linkedin.png` | Aprobados |
 | [GitHub](#github) | Quien evalúa código | Oscuro | Vista previa de repos | Aprobados (README: propuesta) |
 | [X](#x) | Comunidad dev | Oscuro | `portada-x.png` | Aprobados (fijado: propuesta) |
@@ -231,13 +231,13 @@ mostraron interés.
 | Catálogo | Los tres servicios del sitio, sin precio (se cotiza): `https://www.diegoalejandromunoz.com/servicios?utm_source=whatsapp&utm_medium=social&utm_campaign=catalogo` |
 | Etiquetas | Nuevo · En conversación · Propuesta enviada · Ganado · No por ahora |
 
-**Info** · 48 de 139 car. · Propuesta
+**Info** · 48 de 139 car. · Aprobado
 
 ```
 Software y sistemas a la medida para tu negocio.
 ```
 
-**Descripción** · 222 de 256 car. · Propuesta
+**Descripción** · 222 de 256 car. · Aprobado
 
 ```
 Desarrollo software y sistemas a la medida para tu negocio: páginas web, WhatsApp, automatización y SEO.
@@ -245,7 +245,7 @@ Cuéntame qué necesitas y te preparo una propuesta con alcance claro y precio f
 Cali, Colombia · También en remoto
 ```
 
-**Mensaje de bienvenida** · 136 car. · Propuesta
+**Mensaje de bienvenida** · 136 car. · Aprobado
 
 ```
 Hola, soy Diego. Gracias por escribirme.
@@ -254,14 +254,14 @@ Para ayudarte mejor, cuéntame:
 2. ¿Qué te gustaría resolver o mejorar?
 ```
 
-**Mensaje de ausencia** · 245 car. · Propuesta
+**Mensaje de ausencia** · 245 car. · Aprobado
 
 ```
 Hola, soy Diego. En este momento no puedo contestar, pero te respondo en menos de 24 horas.
 Mientras tanto, puedes ver proyectos reales aquí: https://www.diegoalejandromunoz.com/?utm_source=whatsapp&utm_medium=social&utm_campaign=mensaje_directo
 ```
 
-**Textos del catálogo** · Propuesta (los nombres son los del sitio)
+**Textos del catálogo** · Aprobado (los nombres son los del sitio)
 
 | Servicio | Descripción |
 |---|---|
