@@ -15,7 +15,7 @@ redactado para completar el kit; Diego debe revisarlo antes de publicarlo.
 | [TikTok](#tiktok) | Público amplio | Lima | No tiene | Aprobados |
 | [Instagram](#instagram) | Dueños de negocio | Lima | Destacadas | Aprobados (nombre: propuesta) |
 | [YouTube](#youtube) | Dueños de negocio | Oscuro | `portada-youtube-negocios.png` | Aprobados (extras: propuesta) |
-| [Facebook](#facebook) | Dueños de negocio | Oscuro | `portada-facebook-negocios.png` | Propuesta |
+| [Facebook](#facebook) | Dueños de negocio | Oscuro | `portada-facebook-negocios.png` | Aprobados |
 | [WhatsApp Business](#whatsapp-business) | Clientes que ya escriben | Lima | `portada-whatsapp-negocios.png` | Propuesta |
 | [LinkedIn](#linkedin) | Reclutadores y empresas | Oscuro | `banner-linkedin.png` | Aprobados |
 | [GitHub](#github) | Quien evalúa código | Oscuro | Vista previa de repos | Aprobados (README: propuesta) |
@@ -185,13 +185,13 @@ Objetivo: negocios locales que buscan o piden recomendaciones en Facebook. Usa u
 | Formatos | Los de Instagram |
 | Llamado | "Escríbeme por WhatsApp" |
 
-**Presentación** · 93 de 101 car. · Propuesta
+**Presentación** · 93 de 101 car. · Aprobado
 
 ```
 Software y sistemas a la medida para tu negocio: páginas web, WhatsApp, automatización y SEO.
 ```
 
-**Información adicional** · 381 car. · Propuesta
+**Información adicional** · 381 car. · Aprobado
 
 ```
 Desarrollo software y sistemas a la medida para tu negocio: páginas web, WhatsApp, automatización y SEO.
@@ -203,7 +203,7 @@ contacto@diegoalejandromunoz.com
 diegoalejandromunoz.com
 ```
 
-**Respuesta automática de Messenger** · 131 car. · Propuesta
+**Respuesta automática de Messenger** · 131 car. · Aprobado
 
 ```
 Hola, soy Diego. Gracias por escribirme. Cuéntame qué hace tu negocio y qué te gustaría resolver. Te respondo en menos de 24 horas.
