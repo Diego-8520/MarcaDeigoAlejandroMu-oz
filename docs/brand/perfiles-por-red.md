@@ -5,21 +5,21 @@ contacto y qué fijar. Es la fuente de verdad de los textos de perfil.
 Complementa `redes-sociales.md` (identidad, contenido y plantillas) y
 `enlaces-utm-ga4.md` (enlaces).
 
-**Estados.** *Aprobado*: Diego ya lo revisó o ya estaba en el kit. *Propuesta*:
-redactado para completar el kit; Diego debe revisarlo antes de publicarlo.
+Diego aprobó todos los textos en diciembre de 2026. Un texto nuevo se marca como
+*Propuesta* hasta que lo revise.
 
 ## Resumen
 
 | Red | Le habla a | Foto | Portada | Textos |
 |---|---|---|---|---|
 | [TikTok](#tiktok) | Público amplio | Lima | No tiene | Aprobados |
-| [Instagram](#instagram) | Dueños de negocio | Lima | Destacadas | Aprobados (nombre: propuesta) |
-| [YouTube](#youtube) | Dueños de negocio | Oscuro | `portada-youtube-negocios.png` | Aprobados (extras: propuesta) |
+| [Instagram](#instagram) | Dueños de negocio | Lima | Destacadas | Aprobados |
+| [YouTube](#youtube) | Dueños de negocio | Oscuro | `portada-youtube-negocios.png` | Aprobados |
 | [Facebook](#facebook) | Dueños de negocio | Oscuro | `portada-facebook-negocios.png` | Aprobados |
 | [WhatsApp Business](#whatsapp-business) | Clientes que ya escriben | Lima | `portada-whatsapp-negocios.png` | Aprobados (falta horario) |
 | [LinkedIn](#linkedin) | Reclutadores y empresas | Oscuro | `portada-linkedin.png` | Aprobados |
-| [GitHub](#github) | Quien evalúa código | Oscuro | Vista previa de repos | Aprobados (README: propuesta) |
-| [X](#x) | Comunidad dev | Oscuro | `portada-x.png` | Aprobados (fijado: propuesta) |
+| [GitHub](#github) | Quien evalúa código | Oscuro | Vista previa de repos | Aprobados |
+| [X](#x) | Comunidad dev | Oscuro | `portada-x.png` | Aprobados |
 | [Threads](#threads) | Comunidad dev | La de Instagram | No tiene | Aprobado |
 
 ## Igual en todas
@@ -93,7 +93,7 @@ e historias.
 | Formatos | Post y carrusel 1080×1350 · reel e historia 1080×1920 |
 | Llamado | "Escríbeme por WhatsApp o mira el enlace del perfil" |
 
-**Nombre** · 28 de 30 car. · Propuesta
+**Nombre** · 28 de 30 car. · Aprobado
 
 ```
 Diego Alejandro Muñoz | Webs
@@ -107,7 +107,7 @@ Páginas web · WhatsApp · Automatización · SEO
 Cali, CO · Proyectos reales ↓
 ```
 
-**Qué va en cada destacada** · Propuesta
+**Qué va en cada destacada** · Aprobado
 
 | Destacada | Historias |
 |---|---|
@@ -149,13 +149,13 @@ contacto@diegoalejandromunoz.com
 diegoalejandromunoz.com
 ```
 
-**Palabras clave del canal** · 187 de 500 car. · Propuesta
+**Palabras clave del canal** · 187 de 500 car. · Aprobado
 
 ```
 desarrollo de software, software a la medida, páginas web para negocios, automatización, WhatsApp para negocios, sistemas para negocios, SEO, desarrollador web Cali, Diego Alejandro Muñoz
 ```
 
-**Final de la descripción de cada video** · 220 car. · Propuesta
+**Final de la descripción de cada video** · 220 car. · Aprobado
 
 ```
 ¿Tienes un proyecto en mente? Escríbeme: respondo en menos de 24 horas.
@@ -326,7 +326,7 @@ Objetivo: evidencia para quien evalúa tu código. Se actualiza con cada proyect
 Desarrollador de software · Next.js, React, TypeScript, Supabase · Cali, CO · diegoalejandromunoz.com
 ```
 
-**README del perfil (repo Diego-8520/Diego-8520)** · 423 car. · Propuesta
+**README del perfil (repo Diego-8520/Diego-8520)** · 423 car. · Aprobado
 
 ```
 # Diego Alejandro Muñoz
@@ -364,7 +364,7 @@ semana.
 Desarrollo software con Next.js, TypeScript y Supabase. Comparto casos reales, decisiones técnicas y código. Cali, CO.
 ```
 
-**Post fijado** · 223 de 280 car. · Propuesta
+**Post fijado** · 223 de 280 car. · Aprobado
 
 ```
 Soy Diego, desarrollador de software en Cali. Aquí comparto cómo construyo aplicaciones web con Next.js, TypeScript y Supabase: decisiones, errores y código.
@@ -398,7 +398,6 @@ Si Threads trae la bio de Instagram, se cambia por esta.
 
 ## Pendiente
 
-- [ ] Diego revisa los textos marcados como *Propuesta*.
 - [ ] Definir el horario de WhatsApp Business.
 - [ ] Confirmar que `dalejandromunoz` está libre en cada red.
 - [ ] Copiar las cinco portadas de `docs/brand/piezas/` a `logo/redes/png`.
