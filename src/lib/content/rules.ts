@@ -1,4 +1,6 @@
 import {
+  CODE_PREFIX,
+  POST_TYPES,
   STAGE_LABELS,
   STATUS_LABELS,
   TYPE_LABELS,
@@ -6,6 +8,7 @@ import {
   type ContentTask,
   type PostStatus,
   type PostType,
+  type StoryWeek,
 } from "./types";
 
 type StatusFields = Pick<ContentPost, "status" | "stage" | "networks">;
@@ -24,7 +27,9 @@ export function statusLabel(post: StatusFields): string {
 }
 
 export function postName(post: Pick<ContentPost, "type" | "code">): string {
-  return `${TYPE_LABELS[post.type]} ${post.type === "carrusel" ? post.code.replace(/^C(?=\d)/, "") : post.code}`;
+  const prefix = CODE_PREFIX[post.type];
+  const number = prefix && /^\d/.test(post.code.slice(1)) && post.code.startsWith(prefix) ? post.code.slice(1) : post.code;
+  return `${TYPE_LABELS[post.type]} ${number}`;
 }
 
 /** Día actual en Colombia, como YYYY-MM-DD. */
@@ -100,7 +105,7 @@ export function weekLabel(date: string): string {
 export const longDate = (date: string) => format(date, { weekday: "long", day: "numeric", month: "long" });
 
 export function nextCode(type: PostType, codes: string[]): string {
-  const prefix = type === "carrusel" ? "C" : "";
+  const prefix = CODE_PREFIX[type];
   const pattern = new RegExp(`^${prefix}(\\d+)$`);
   const max = codes.reduce((top, code) => Math.max(top, Number(code.match(pattern)?.[1] ?? 0)), 0);
   return `${prefix}${max + 1}`;
@@ -135,11 +140,22 @@ export function isReady(post: ContentPost): boolean {
   return ["realizado", "programado", "publicado"].includes(effectiveStatus(post));
 }
 
+/** Historias planeadas para esa semana, por fecha. */
+export function storiesOf(week: Pick<StoryWeek, "startsOn" | "endsOn">, posts: ContentPost[]): ContentPost[] {
+  return posts
+    .filter((p) => p.type === "historia" && p.scheduledOn && p.scheduledOn >= week.startsOn && p.scheduledOn <= week.endsOn)
+    .sort(byDate);
+}
+
+/** Días distintos con alguna historia publicada. */
+export function publishedDays(stories: ContentPost[]): number {
+  return new Set(stories.filter((p) => effectiveStatus(p) === "publicado").map((p) => p.scheduledOn)).size;
+}
+
 /** Resumen de cabecera: avance, en qué estamos y qué sigue. */
 export function summarize(posts: ContentPost[]) {
   const sorted = [...posts].sort(byDate);
   const videos = sorted.filter((p) => p.type === "video");
-  const carousels = sorted.filter((p) => p.type === "carrusel");
   const published = (p: ContentPost) => effectiveStatus(p) === "publicado";
   return {
     current:
@@ -147,11 +163,14 @@ export function summarize(posts: ContentPost[]) {
       videos.find((p) => effectiveStatus(p) === "pendiente") ??
       null,
     next: sorted.find((p) => p.scheduledOn && !published(p)) ?? null,
-    progress: [
-      { label: "Videos creados", done: videos.filter(isReady).length, total: videos.length },
-      { label: "Videos publicados", done: videos.filter(published).length, total: videos.length },
-      { label: "Carruseles creados", done: carousels.filter(isReady).length, total: carousels.length },
-      { label: "Carruseles publicados", done: carousels.filter(published).length, total: carousels.length },
-    ],
+    progress: POST_TYPES.map((type) => {
+      const pieces = sorted.filter((p) => p.type === type);
+      return {
+        type,
+        made: pieces.filter(isReady).length,
+        out: pieces.filter(published).length,
+        total: pieces.length,
+      };
+    }),
   };
 }

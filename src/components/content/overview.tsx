@@ -1,5 +1,11 @@
 import { dueLabel, postName, shortDate, statusLabel, type summarize } from "@/lib/content/rules";
-import type { ContentPost } from "@/lib/content/types";
+import type { ContentPost, PostType } from "@/lib/content/types";
+
+const PROGRESS: Record<PostType, { label: string; made: [string, string]; out: [string, string] }> = {
+  video: { label: "Videos", made: ["creado", "creados"], out: ["publicado", "publicados"] },
+  carrusel: { label: "Carruseles", made: ["creado", "creados"], out: ["publicado", "publicados"] },
+  historia: { label: "Historias", made: ["creada", "creadas"], out: ["publicada", "publicadas"] },
+};
 
 /** Avance y lo que sigue, en una sola franja. */
 export function Overview({
@@ -26,16 +32,10 @@ export function Overview({
       detail: next?.scheduledOn ? [shortDate(next.scheduledOn), dueLabel(next, today)].filter(Boolean).join(", ") : "",
     },
   ];
-  const [videosDone, videosOut, carouselsDone, carouselsOut] = summary.progress;
-  const progress = [
-    { label: "Videos", made: videosDone.done, out: videosOut.done, total: videosDone.total },
-    { label: "Carruseles", made: carouselsDone.done, out: carouselsOut.done, total: carouselsDone.total },
-  ];
-
   return (
-    <div className="mt-5 grid grid-cols-2 gap-px border border-line bg-line xl:grid-cols-4">
+    <div className="mt-5 grid grid-cols-6 gap-px border border-line bg-line xl:grid-cols-[1.4fr_1.4fr_1fr_1fr_1fr]">
       {highlights.map(({ label, post, empty, detail }) => (
-        <div key={label} className="col-span-2 min-w-0 bg-paper px-4 py-3 sm:col-span-1">
+        <div key={label} className="col-span-6 min-w-0 bg-paper px-4 py-3 sm:col-span-3 xl:col-span-1">
           <p className="text-xs text-ink-muted">
             {label}
             {detail && `: ${detail}`}
@@ -53,14 +53,14 @@ export function Overview({
           )}
         </div>
       ))}
-      {progress.map(({ label, made, out, total }) => (
-        <div key={label} className="bg-paper px-4 py-3">
+      {summary.progress.map(({ type, made, out, total }) => (
+        <div key={type} className="col-span-2 min-w-0 bg-paper px-3 py-3 sm:px-4 xl:col-span-1">
           <p className="text-xs text-ink-muted">
-            {label}: {total} en total
+            {PROGRESS[type].label}: {total} en total
           </p>
           <p className="mt-0.5 text-sm text-ink">
-            <span className="font-semibold tabular-nums">{made}</span> {made === 1 ? "creado" : "creados"},{" "}
-            <span className="font-semibold tabular-nums">{out}</span> {out === 1 ? "publicado" : "publicados"}
+            <span className="font-semibold tabular-nums">{made}</span> {PROGRESS[type].made[made === 1 ? 0 : 1]},{" "}
+            <span className="font-semibold tabular-nums">{out}</span> {PROGRESS[type].out[out === 1 ? 0 : 1]}
           </p>
           <span aria-hidden="true" className="relative mt-2 block h-1 bg-line">
             <span className="absolute inset-y-0 left-0 bg-ink" style={{ width: `${total ? (made / total) * 100 : 0}%` }} />

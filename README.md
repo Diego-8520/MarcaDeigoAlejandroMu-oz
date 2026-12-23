@@ -169,9 +169,12 @@ ejecutado y la reconciliación necesaria antes del siguiente `supabase db push`.
 ## Calendario de contenido
 
 `/dashboard/calendario` (privado) reúne publicaciones, tareas, historias y guía.
-Migraciones: `0022_content_calendar.sql` y `0023_content_task_dates.sql`, con RLS y sin políticas: solo entra el
+Migraciones: `0022_content_calendar.sql`, `0023_content_task_dates.sql` y `0024_content_stories.sql`, con RLS y sin políticas: solo entra el
 servidor. "Publicado" se deduce de las redes marcadas. El contenido vive en la
 base de datos, nunca en este repo.
+
+Una publicación es un video (`8`), un carrusel (`C3`) o una historia (`H2`). Las historias publicadas
+suman solas a la meta de días de su semana.
 
 Vistas de mes, semana, lista y tablero. La tecla `?` muestra los atajos. El porqué del
 diseño está en `docs/superpowers/specs/2026-12-23-calendario-rediseno.md`.
