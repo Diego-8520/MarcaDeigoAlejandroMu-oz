@@ -107,7 +107,7 @@ export function StoryWeeks({ weeks, month, mutate }: { weeks: StoryWeek[]; month
   const visible = weeks.filter((w) => w.startsOn.slice(0, 7) <= month && w.endsOn.slice(0, 7) >= month);
 
   return (
-    <section aria-labelledby="historias-titulo" className="mt-12">
+    <section aria-labelledby="historias-titulo" className="mt-2">
       <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
         <h2 id="historias-titulo" className="text-lg font-semibold text-ink">
           Historias de Instagram
@@ -120,14 +120,14 @@ export function StoryWeeks({ weeks, month, mutate }: { weeks: StoryWeek[]; month
       {visible.length === 0 && editing !== "nueva" && (
         <p className="text-sm text-ink-muted">No hay semanas de historias este mes.</p>
       )}
-      <div className="grid gap-x-6 border-t border-line md:grid-cols-2 xl:grid-cols-4">
+      <div className="grid gap-x-6 border-t border-line md:grid-cols-2 2xl:grid-cols-4">
         {visible.map((week) =>
           editing === week.id ? (
             <div key={week.id} className="py-4 md:col-span-2">
               <WeekForm week={week} month={month} mutate={mutate} onDone={() => setEditing(null)} />
             </div>
           ) : (
-            <article key={week.id} className="border-b border-line py-4 xl:border-b-0">
+            <article key={week.id} className="border-b border-line py-4 2xl:border-b-0">
               <div className="flex items-baseline justify-between gap-2">
                 <h3 className="font-semibold text-ink">{week.label}</h3>
                 <button

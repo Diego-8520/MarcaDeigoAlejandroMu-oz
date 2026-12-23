@@ -49,3 +49,9 @@ export async function markNetwork(id: string, network: Network, published: boole
   if (error) throw error;
   if (!data?.length) throw new ContentError("Esa red ya no está en la publicación.");
 }
+
+export async function updateTask(id: string, values: Record<string, unknown>) {
+  const { data, error } = await createAdminClient().from("content_tasks").update(values).eq("id", id).select("id");
+  if (error) throw error;
+  if (!data?.length) throw new ContentError("Esa tarea ya no existe.");
+}

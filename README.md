@@ -169,9 +169,12 @@ ejecutado y la reconciliación necesaria antes del siguiente `supabase db push`.
 ## Calendario de contenido
 
 `/dashboard/calendario` (privado) reúne publicaciones, tareas, historias y guía.
-Migración: `0022_content_calendar.sql`, con RLS y sin políticas: solo entra el
+Migraciones: `0022_content_calendar.sql` y `0023_content_task_dates.sql`, con RLS y sin políticas: solo entra el
 servidor. "Publicado" se deduce de las redes marcadas. El contenido vive en la
 base de datos, nunca en este repo.
+
+Vistas de mes, semana, lista y tablero. La tecla `?` muestra los atajos. El porqué del
+diseño está en `docs/superpowers/specs/2026-12-23-calendario-rediseno.md`.
 
 Los festivos de Colombia y las fechas especiales se calculan para cualquier año en
 `src/lib/content/special-days.ts`. Las que se anuncian cada año (Hot Sale, cambios
@@ -181,6 +184,7 @@ del Día del Padre) se agregan a mano en `ANNOUNCED` y `FATHERS_DAY`.
 npm run calendario:ver                       # resumen; añade un código o --guia
 npm run calendario:actualizar -- 6 --etapa guion
 npm run calendario:actualizar -- 6 --estado realizado --video ruta/video.mp4
+npm run calendario:actualizar -- 6 --tarea-hecha <id> --hecha-el 2027-01-05
 ```
 
 `--video` sube una copia liviana al bucket privado `content-videos` (requiere

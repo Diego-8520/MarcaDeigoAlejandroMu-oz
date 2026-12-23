@@ -1,12 +1,15 @@
+import { useSyncExternalStore, type DragEvent } from "react";
 import type { ContentActionResult } from "@/actions/content";
-import type { ContentCalendar, ContentPost, PostStatus, Stage } from "@/lib/content/types";
+import type { ContentCalendar, ContentPost, ContentTask, PostStatus, Stage } from "@/lib/content/types";
 
 export type Change = (data: ContentCalendar) => ContentCalendar;
+/** Aviso tras guardar. Con `undo`, ofrece deshacer. */
+export type Notice = { message: string; undo?: () => void };
 /** Aplica el cambio en pantalla al instante, lo guarda y avisa si falla. Devuelve si se guardó. */
 export type Mutate = (
   change: Change | null,
   action: () => Promise<ContentActionResult>,
-  success?: string,
+  success?: string | Notice,
 ) => Promise<boolean>;
 
 export const FIELD =
@@ -20,6 +23,61 @@ export const STATUS_DOT: Record<PostStatus, string> = {
   programado: "bg-signal",
   publicado: "bg-emerald",
 };
+
+/** Borde de color de cada estado; el texto siempre lo acompaña. */
+export const STATUS_EDGE: Record<PostStatus, string> = {
+  pendiente: "border-l-ink-subtle",
+  en_proceso: "border-l-amber",
+  realizado: "border-l-ink",
+  programado: "border-l-signal",
+  publicado: "border-l-emerald",
+};
+
+/** Lo que se arrastra: una publicación o una tarea. */
+type Dragged = { kind: "post" | "task"; id: string };
+export function startDrag(event: DragEvent, kind: Dragged["kind"], id: string) {
+  event.dataTransfer.setData("text/plain", `${kind}:${id}`);
+  event.dataTransfer.effectAllowed = "move";
+}
+export function readDrag(event: DragEvent): Dragged | null {
+  const [kind, id] = event.dataTransfer.getData("text/plain").split(":");
+  return id && (kind === "post" || kind === "task") ? { kind, id } : null;
+}
+
+const listeners = new Set<() => void>();
+const subscribe = (listener: () => void) => {
+  listeners.add(listener);
+  return () => void listeners.delete(listener);
+};
+/** Preferencia recordada en este navegador. Si no se puede guardar, vale hasta recargar. */
+const memory = new Map<string, string>();
+export function usePreference(name: string, fallback: string): [string, (value: string) => void] {
+  const key = `calendario:${name}`;
+  const read = () => {
+    try {
+      return memory.get(key) ?? window.localStorage.getItem(key) ?? fallback;
+    } catch {
+      return fallback;
+    }
+  };
+  const value = useSyncExternalStore(subscribe, read, () => fallback);
+  return [
+    value,
+    (next) => {
+      memory.set(key, next);
+      try {
+        window.localStorage.setItem(key, next);
+      } catch {
+        // Almacenamiento bloqueado: queda en memoria.
+      }
+      listeners.forEach((listener) => listener());
+    },
+  ];
+}
+
+export const patchTask =
+  (id: string, patch: Partial<ContentTask>): Change =>
+  (data) => ({ ...data, tasks: data.tasks.map((t) => (t.id === id ? { ...t, ...patch } : t)) });
 
 export const patchPost =
   (id: string, patch: (post: ContentPost) => Partial<ContentPost>): Change =>

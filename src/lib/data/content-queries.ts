@@ -26,7 +26,14 @@ type PostRow = {
   video_path: string | null;
   content_post_networks: { network: Network; published_at: string | null }[];
 };
-type TaskRow = { id: string; post_id: string | null; text: string; done: boolean };
+type TaskRow = {
+  id: string;
+  post_id: string | null;
+  text: string;
+  done: boolean;
+  due_on: string | null;
+  done_on: string | null;
+};
 type WeekRow = {
   id: string;
   label: string;
@@ -71,7 +78,7 @@ export async function getContentCalendar(): Promise<ContentCalendar> {
       .select(
         "id,code,type,title,scheduled_on,schedule_note,pillar,pain,detail,cta,status,stage,project_folder,video_path,content_post_networks(network,published_at)",
       ),
-    supabase.from("content_tasks").select("id,post_id,text,done").order("sort_order").order("created_at"),
+    supabase.from("content_tasks").select("id,post_id,text,done,due_on,done_on").order("sort_order").order("created_at"),
     supabase.from("content_story_weeks").select("*").order("starts_on"),
     supabase.from("content_guide").select("body").maybeSingle(),
   ]);
@@ -80,7 +87,14 @@ export async function getContentCalendar(): Promise<ContentCalendar> {
 
   return {
     posts: (posts.data as unknown as PostRow[]).map(mapPost),
-    tasks: (tasks.data as TaskRow[]).map((t) => ({ id: t.id, postId: t.post_id, text: t.text, done: t.done })),
+    tasks: (tasks.data as TaskRow[]).map((t) => ({
+      id: t.id,
+      postId: t.post_id,
+      text: t.text,
+      done: t.done,
+      dueOn: t.due_on,
+      doneOn: t.done_on,
+    })),
     storyWeeks: (weeks.data as WeekRow[]).map((w) => ({
       id: w.id,
       label: w.label,

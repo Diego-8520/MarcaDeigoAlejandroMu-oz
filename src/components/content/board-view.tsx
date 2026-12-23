@@ -1,10 +1,10 @@
 import { useState } from "react";
-import { byDate, dueLabel, effectiveStatus, postName, shortDate } from "@/lib/content/rules";
+import { byDate, dueLabel, effectiveStatus, shortDate } from "@/lib/content/rules";
 import { POST_STATUSES, STATUS_LABELS, type ContentPost, type PostStatus } from "@/lib/content/types";
 import { cn } from "@/lib/utils";
-import { LateMark, StatusMark } from "./post-card";
+import { LateMark, PostKind, StatusMark } from "./post-card";
 import { StatusSelect, type SetStatus } from "./status-select";
-import { STATUS_DOT } from "./ui";
+import { STATUS_DOT, STATUS_EDGE, readDrag, startDrag } from "./ui";
 
 export function BoardView({
   posts,
@@ -58,7 +58,7 @@ export function BoardView({
             onDrop={(event) => {
               event.preventDefault();
               setOver(null);
-              const post = posts.find((p) => p.id === event.dataTransfer.getData("text/plain"));
+              const post = posts.find((p) => p.id === readDrag(event)?.id);
               if (post && effectiveStatus(post) !== status) onStatus(post, status, post.stage);
             }}
             className={cn(
@@ -77,17 +77,14 @@ export function BoardView({
                 <li
                   key={post.id}
                   draggable
-                  onDragStart={(event) => {
-                    event.dataTransfer.setData("text/plain", post.id);
-                    event.dataTransfer.effectAllowed = "move";
-                  }}
+                  onDragStart={(event) => startDrag(event, "post", post.id)}
                   className={cn(
-                    "border p-3 lg:cursor-grab",
-                    post.type === "carrusel" ? "border-dashed border-line-focus" : "border-line-focus bg-surface-elevated",
+                    "border border-l-2 border-line bg-surface-elevated p-3 transition-colors hover:border-line-focus lg:cursor-grab",
+                    STATUS_EDGE[status],
                   )}
                 >
                   <p className="flex flex-wrap items-center justify-between gap-1 text-xs text-ink-muted">
-                    {postName(post)}
+                    <PostKind post={post} />
                     <LateMark post={post} today={today} />
                   </p>
                   <button
