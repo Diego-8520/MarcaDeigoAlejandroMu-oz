@@ -14,6 +14,7 @@ import {
   statusLabel,
   summarize,
 } from "@/lib/content/rules";
+import { DAY_KINDS, DAY_KIND_LABELS, monthTheme, specialDays } from "@/lib/content/special-days";
 import { NETWORKS, NETWORK_LABELS, POST_TYPES, TYPE_LABELS, type ContentCalendar } from "@/lib/content/types";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -22,6 +23,7 @@ import { GuideEditor } from "./guide-editor";
 import { MonthView } from "./month-view";
 import { PostCard } from "./post-card";
 import { PostSheet } from "./post-sheet";
+import { SpecialDayLegend } from "./special-day-list";
 import type { SetStatus } from "./status-select";
 import { StoryWeeks } from "./story-weeks";
 import { TasksPanel } from "./tasks-panel";
@@ -45,6 +47,8 @@ export function ContentCalendarView({ data: saved, today }: { data: ContentCalen
       : (summary.next?.scheduledOn?.slice(0, 7) ?? current);
   });
   const [filters, setFilters] = useState({ type: "", pillar: "", network: "" });
+  /** "" = todas, "ninguna" = ocultas, o una clase de fecha. */
+  const [dayKind, setDayKind] = useState("");
   const [sheet, setSheet] = useState<Sheet | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -101,6 +105,9 @@ export function ContentCalendarView({ data: saved, today }: { data: ContentCalen
       (!filters.network || p.networks.some((n) => n.network === filters.network)),
   );
   const inMonth = matching.filter((p) => p.scheduledOn?.startsWith(month)).sort(byDate);
+  const specials = specialDays(Number(month.slice(0, 4))).filter(
+    (d) => d.date.startsWith(month) && (!dayKind || d.kind === dayKind),
+  );
   const undated = matching.filter((p) => !p.scheduledOn).sort(byDate);
   const pillars = [...new Set(data.posts.flatMap((p) => p.pillar ?? []))].sort();
   const openTasks = data.tasks.filter((t) => !t.done).length;
@@ -218,7 +225,7 @@ export function ContentCalendarView({ data: saved, today }: { data: ContentCalen
             Hoy
           </button>
         </div>
-        <div className="flex w-full gap-2 sm:ml-auto sm:w-auto">
+        <div className="grid w-full grid-cols-2 gap-2 sm:ml-auto sm:flex sm:w-auto">
           <select
             aria-label="Filtrar por tipo"
             value={filters.type}
@@ -256,15 +263,38 @@ export function ContentCalendarView({ data: saved, today }: { data: ContentCalen
               </option>
             ))}
           </select>
+          {view === "mes" && (
+            <select
+              aria-label="Fechas especiales"
+              value={dayKind}
+              onChange={(event) => setDayKind(event.target.value)}
+              className={FILTER}
+            >
+              <option value="">Todas las fechas</option>
+              {DAY_KINDS.map((kind) => (
+                <option key={kind} value={kind}>
+                  {DAY_KIND_LABELS[kind]}
+                </option>
+              ))}
+              <option value="ninguna">Sin fechas especiales</option>
+            </select>
+          )}
         </div>
       </div>
 
       <div className="mt-4">
         {view === "mes" ? (
           <>
+            {dayKind !== "ninguna" && (
+              <div className="mb-3 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+                <p className="text-sm text-ink">{monthTheme(month)}</p>
+                <SpecialDayLegend />
+              </div>
+            )}
             <MonthView
               month={month}
               posts={inMonth}
+              specials={specials}
               today={today}
               onOpen={open}
               onCreate={(date) => setSheet({ kind: "new", date })}
