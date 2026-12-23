@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
 import {
+  addDays,
+  groupTasks,
+  weekLabel,
+  weekOf,
   byDone,
   byDue,
   dueLabel,
@@ -113,5 +117,27 @@ describe("orden de las tareas", () => {
   it("hechas: primero la más reciente; sin fecha, al final", () => {
     const list = [task("a", {}), task("b", { doneOn: "2030-01-01" }), task("c", { doneOn: "2030-02-01" })];
     expect(list.sort(byDone).map((t) => t.id)).toEqual(["c", "b", "a"]);
+  });
+});
+
+describe("semana y grupos", () => {
+  it("la semana va de lunes a domingo y cruza meses y años", () => {
+    expect(weekOf("2026-12-30")).toEqual([
+      "2026-12-28", "2026-12-29", "2026-12-30", "2026-12-31", "2027-01-01", "2027-01-02", "2027-01-03",
+    ]);
+    expect(weekOf("2027-01-03")[0]).toBe("2026-12-28");
+    expect(weekLabel("2026-12-23")).toBe("21 a 27 de diciembre de 2026");
+    expect(weekLabel("2026-12-30")).toBe("28 de diciembre a 3 de enero de 2027");
+    expect(addDays("2028-02-28", 1)).toBe("2028-02-29");
+  });
+  it("agrupa las tareas por urgencia y deja fuera las hechas", () => {
+    const task = (id: string, dueOn: string | null, done = false): ContentTask => ({
+      id, postId: null, text: id, done, dueOn, doneOn: null,
+    });
+    const groups = groupTasks(
+      [task("n", "2030-01-11"), task("h", "2030-01-10"), task("t", "2030-01-09"), task("s", null), task("x", "2030-01-01", true)],
+      "2030-01-10",
+    );
+    expect(Object.values(groups).map((g) => g.map((t) => t.id))).toEqual([["t"], ["h"], ["n"], ["s"]]);
   });
 });

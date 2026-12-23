@@ -173,6 +173,9 @@ Migraciones: `0022_content_calendar.sql` y `0023_content_task_dates.sql`, con RL
 servidor. "Publicado" se deduce de las redes marcadas. El contenido vive en la
 base de datos, nunca en este repo.
 
+Vistas de mes, semana, lista y tablero. La tecla `?` muestra los atajos. El porqué del
+diseño está en `docs/superpowers/specs/2026-12-23-calendario-rediseno.md`.
+
 Los festivos de Colombia y las fechas especiales se calculan para cualquier año en
 `src/lib/content/special-days.ts`. Las que se anuncian cada año (Hot Sale, cambios
 del Día del Padre) se agregan a mano en `ANNOUNCED` y `FATHERS_DAY`.

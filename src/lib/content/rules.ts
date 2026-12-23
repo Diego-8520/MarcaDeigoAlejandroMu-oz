@@ -70,6 +70,16 @@ export function shiftMonth(month: string, delta: number): string {
   return new Date(Date.UTC(year, m - 1 + delta, 1)).toISOString().slice(0, 7);
 }
 
+export function addDays(date: string, days: number): string {
+  return new Date(Date.parse(date) + days * 86_400_000).toISOString().slice(0, 10);
+}
+
+/** Los siete días, de lunes a domingo, de la semana de esa fecha. */
+export function weekOf(date: string): string[] {
+  const monday = addDays(date, -((new Date(Date.parse(date)).getUTCDay() + 6) % 7));
+  return Array.from({ length: 7 }, (_, i) => addDays(monday, i));
+}
+
 const format = (date: string, options: Intl.DateTimeFormatOptions) =>
   new Intl.DateTimeFormat("es-CO", { ...options, timeZone: "UTC" }).format(new Date(`${date}T00:00:00Z`));
 
@@ -79,6 +89,14 @@ export const monthLabel = (month: string) => {
 };
 export const shortDate = (date: string) =>
   format(date, { weekday: "short", day: "numeric", month: "short" }).replaceAll(".", "").replace(",", "");
+/** "21 a 27 de diciembre de 2026", con los dos meses si la semana los cruza. */
+export function weekLabel(date: string): string {
+  const days = weekOf(date);
+  const [from, to] = [days[0], days[6]];
+  const month = (d: string) => format(d, { month: "long" });
+  const start = from.slice(0, 7) === to.slice(0, 7) ? "" : ` de ${month(from)}`;
+  return `${Number(from.slice(-2))}${start} a ${Number(to.slice(-2))} de ${month(to)} de ${to.slice(0, 4)}`;
+}
 export const longDate = (date: string) => format(date, { weekday: "long", day: "numeric", month: "long" });
 
 export function nextCode(type: PostType, codes: string[]): string {
@@ -101,6 +119,17 @@ export const byDue = (a: ContentTask, b: ContentTask) => (a.dueOn ?? "9999").loc
 
 /** Las cumplidas más recientes primero; sin fecha, al final. */
 export const byDone = (a: ContentTask, b: ContentTask) => (b.doneOn ?? "").localeCompare(a.doneOn ?? "");
+
+/** Tareas por hacer, agrupadas por urgencia. */
+export function groupTasks(tasks: ContentTask[], today: string) {
+  const open = tasks.filter((t) => !t.done).sort(byDue);
+  return {
+    late: open.filter((t) => t.dueOn !== null && t.dueOn < today),
+    today: open.filter((t) => t.dueOn === today),
+    next: open.filter((t) => t.dueOn !== null && t.dueOn > today),
+    undated: open.filter((t) => t.dueOn === null),
+  };
+}
 
 export function isReady(post: ContentPost): boolean {
   return ["realizado", "programado", "publicado"].includes(effectiveStatus(post));

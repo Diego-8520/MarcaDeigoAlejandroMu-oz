@@ -157,6 +157,17 @@ export async function setTaskDue(id: string, dueOn: string | null): Promise<Cont
   return run(() => updateTask(idSchema.parse(id), { due_on: dateSchema.nullable().parse(dueOn) }));
 }
 
+/** Pasa varias tareas al mismo día, de una vez. */
+export async function moveTasks(ids: string[], dueOn: string): Promise<ContentActionResult> {
+  return run(async () => {
+    const { error } = await createAdminClient()
+      .from("content_tasks")
+      .update({ due_on: dateSchema.parse(dueOn) })
+      .in("id", z.array(idSchema).min(1).max(200).parse(ids));
+    if (error) throw error;
+  });
+}
+
 export async function deleteTask(id: string): Promise<ContentActionResult> {
   return run(async () => {
     const { error } = await createAdminClient().from("content_tasks").delete().eq("id", idSchema.parse(id));

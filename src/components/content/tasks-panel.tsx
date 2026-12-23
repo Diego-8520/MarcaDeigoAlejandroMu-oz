@@ -1,15 +1,14 @@
 import { useState } from "react";
 import { X } from "lucide-react";
-import { createTask, deleteTask, setTaskDone, setTaskDue } from "@/actions/content";
-import { byDate, byDone, byDue, postName, shortDate, todayInBogota } from "@/lib/content/rules";
+import { createTask, deleteTask, moveTasks, setTaskDone, setTaskDue } from "@/actions/content";
+import { addDays, byDate, byDone, groupTasks, postName, shortDate, todayInBogota } from "@/lib/content/rules";
+import { parseQuickDate } from "@/lib/content/quick-date";
 import type { ContentPost, ContentTask } from "@/lib/content/types";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { FIELD, LABEL, type Change, type Mutate } from "./ui";
+import { FIELD, patchTask, startDrag, type Mutate } from "./ui";
 
-const patchTask =
-  (id: string, patch: Partial<ContentTask>): Change =>
-  (data) => ({ ...data, tasks: data.tasks.map((t) => (t.id === id ? { ...t, ...patch } : t)) });
+const CHIP = "min-h-10 border border-line-focus px-3 text-sm text-ink-muted hover:border-ink hover:text-ink lg:min-h-8";
 
 /** Con año solo si no es el actual. */
 const dayLabel = (date: string, today: string) =>
@@ -51,7 +50,7 @@ function TaskDate({ task, mutate }: { task: ContentTask; mutate: Mutate }) {
   };
   return (
     <form
-      className="flex flex-wrap items-center gap-2 pb-3"
+      className="flex flex-wrap items-center gap-2 pb-3 pt-1"
       onSubmit={(event) => {
         event.preventDefault();
         save(draft);
@@ -70,6 +69,16 @@ function TaskDate({ task, mutate }: { task: ContentTask; mutate: Mutate }) {
       <button type="submit" className={buttonVariants({ variant: "outline" })}>
         Guardar
       </button>
+      {!task.done &&
+        [
+          { name: "Hoy", date: today },
+          { name: "Mañana", date: addDays(today, 1) },
+          { name: "En una semana", date: addDays(today, 7) },
+        ].map(({ name, date }) => (
+          <button key={name} type="button" onClick={() => save(date)} className={CHIP}>
+            {name}
+          </button>
+        ))}
       {!task.done && value && (
         <button type="button" onClick={() => save(null)} className={buttonVariants({ variant: "ghost" })}>
           Quitar fecha
@@ -98,7 +107,12 @@ export function TaskList({
       {tasks.map((task) => {
         const post = posts?.find((p) => p.id === task.postId);
         return (
-          <li key={task.id} className="flex items-start gap-1 border-b border-line">
+          <li
+            key={task.id}
+            draggable={!task.done}
+            onDragStart={(event) => startDrag(event, "task", task.id)}
+            className="flex items-start gap-1 border-b border-line"
+          >
             <div className="min-w-0 flex-1">
               <label className="flex min-h-8 cursor-pointer items-start gap-3 pt-3 text-sm leading-snug">
                 <input
@@ -106,7 +120,13 @@ export function TaskList({
                   checked={task.done}
                   onChange={(event) => {
                     const doneOn = event.target.checked ? todayInBogota() : null;
-                    void mutate(patchTask(task.id, { done: doneOn !== null, doneOn }), () => setTaskDone(task.id, doneOn));
+                    void mutate(patchTask(task.id, { done: doneOn !== null, doneOn }), () => setTaskDone(task.id, doneOn), {
+                      message: doneOn ? "Tarea cumplida hoy." : "La tarea volvió a quedar por hacer.",
+                      undo: () =>
+                        void mutate(patchTask(task.id, { done: task.done, doneOn: task.doneOn }), () =>
+                          setTaskDone(task.id, task.doneOn),
+                        ),
+                    });
                     if (doneOn) onDone?.();
                   }}
                   className="mt-0.5 h-4 w-4 flex-none accent-[var(--signal)]"
@@ -146,14 +166,20 @@ export function TaskForm({ posts, postId, mutate }: { posts?: ContentPost[]; pos
   const [text, setText] = useState("");
   const [target, setTarget] = useState("");
   const [dueOn, setDueOn] = useState("");
+  /** Texto cuya fecha escrita se descartó a mano. */
+  const [ignored, setIgnored] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const today = todayInBogota();
+  const typed = dueOn || ignored === text ? null : parseQuickDate(text, today);
   return (
     <form
       className="mt-3 flex flex-wrap gap-2"
       onSubmit={async (event) => {
         event.preventDefault();
         setBusy(true);
-        const saved = await mutate(null, () => createTask(text, postId ?? (target || null), dueOn || null));
+        const saved = await mutate(null, () =>
+          createTask(typed?.text ?? text, postId ?? (target || null), typed?.dueOn ?? (dueOn || null)),
+        );
         setBusy(false);
         if (!saved) return;
         setText("");
@@ -162,19 +188,43 @@ export function TaskForm({ posts, postId, mutate }: { posts?: ContentPost[]; pos
     >
       <input
         aria-label="Nueva tarea"
-        placeholder="Nueva tarea"
+        placeholder="Nueva tarea: editar video mañana"
         required
         maxLength={300}
         value={text}
         onChange={(event) => setText(event.target.value)}
-        className={cn(FIELD, "mt-0 min-w-0 flex-1 basis-48")}
+        className={cn(FIELD, "mt-0 min-w-0 flex-1 basis-full")}
+      />
+      <p role="status" className={cn("basis-full text-sm text-ink", !typed && "sr-only")}>
+        {typed && (
+          <>
+            Quedará para el {dayLabel(typed.dueOn, today)}.{" "}
+            <button
+              type="button"
+              onClick={() => setIgnored(text)}
+              className="text-ink-muted underline underline-offset-4 hover:text-ink"
+            >
+              No es una fecha
+            </button>
+          </>
+        )}
+      </p>
+      <input
+        type="date"
+        aria-label="Fecha límite de la tarea nueva"
+        value={typed?.dueOn ?? dueOn}
+        onChange={(event) => {
+          setIgnored(text);
+          setDueOn(event.target.value);
+        }}
+        className={cn(FIELD, "mt-0 w-auto min-w-38 flex-1")}
       />
       {posts && (
         <select
           aria-label="Publicación de la tarea"
           value={target}
           onChange={(event) => setTarget(event.target.value)}
-          className={cn(FIELD, "mt-0 w-auto")}
+          className={cn(FIELD, "mt-0 w-auto min-w-26 flex-1")}
         >
           <option value="">General</option>
           {[...posts].sort(byDate).map((p) => (
@@ -184,15 +234,6 @@ export function TaskForm({ posts, postId, mutate }: { posts?: ContentPost[]; pos
           ))}
         </select>
       )}
-      <label className={cn(LABEL, "flex items-center gap-2")}>
-        Para el
-        <input
-          type="date"
-          value={dueOn}
-          onChange={(event) => setDueOn(event.target.value)}
-          className={cn(FIELD, "mt-0 w-auto")}
-        />
-      </label>
       <button type="submit" disabled={busy} className={buttonVariants({ variant: "outline", className: "h-auto min-h-10" })}>
         Añadir
       </button>
@@ -203,22 +244,63 @@ export function TaskForm({ posts, postId, mutate }: { posts?: ContentPost[]; pos
 export function TasksPanel({ tasks, posts, mutate }: { tasks: ContentTask[]; posts: ContentPost[]; mutate: Mutate }) {
   // Se abre al cumplir una tarea, para ver su fecha y poder cambiarla.
   const [showDone, setShowDone] = useState(false);
-  const open = tasks.filter((t) => !t.done).sort(byDue);
+  const today = todayInBogota();
+  const groups = groupTasks(tasks, today);
   const done = tasks.filter((t) => t.done).sort(byDone);
+  const total = tasks.length - done.length;
+
+  const moveLate = () => {
+    const before = groups.late;
+    const ids = before.map((t) => t.id);
+    void mutate(
+      (d) => ({ ...d, tasks: d.tasks.map((t) => (ids.includes(t.id) ? { ...t, dueOn: today } : t)) }),
+      () => moveTasks(ids, today),
+      {
+        message: ids.length === 1 ? "La tarea pasó a hoy." : `${ids.length} tareas pasaron a hoy.`,
+        undo: () => before.forEach((t) => void mutate(patchTask(t.id, { dueOn: t.dueOn }), () => setTaskDue(t.id, t.dueOn))),
+      },
+    );
+  };
+
   return (
-    <section id="tareas" aria-labelledby="tareas-titulo" className="scroll-mt-20 border border-line p-5">
+    <section id="tareas" aria-labelledby="tareas-titulo" className="scroll-mt-20 border border-line p-4">
       <div className="flex items-baseline justify-between gap-3">
-        <h2 id="tareas-titulo" className="text-lg font-semibold text-ink">
+        <h2 id="tareas-titulo" className="font-semibold text-ink">
           Tareas
         </h2>
-        {open.length > 0 && <span className="text-sm text-ink-muted">{open.length} por hacer</span>}
+        {total > 0 && <span className="text-sm text-ink-muted">{total} por hacer</span>}
       </div>
-      {open.length > 0 ? (
-        <TaskList tasks={open} posts={posts} mutate={mutate} onDone={() => setShowDone(true)} />
-      ) : (
-        <p className="mt-3 text-sm text-ink-muted">No hay tareas por hacer.</p>
-      )}
       <TaskForm posts={posts} mutate={mutate} />
+      {total === 0 && <p className="mt-4 text-sm text-ink-muted">No hay tareas por hacer.</p>}
+      {(
+        [
+          ["Atrasadas", groups.late],
+          ["Hoy", groups.today],
+          ["Próximas", groups.next],
+          ["Sin fecha", groups.undated],
+        ] as const
+      ).map(
+        ([label, items]) =>
+          items.length > 0 && (
+            <div key={label} className="mt-5">
+              <div className="flex min-h-8 items-center justify-between gap-3 border-b border-line-focus">
+                <h3 className="text-sm font-semibold text-ink">
+                  {label} <span className="font-normal text-ink-muted">{items.length}</span>
+                </h3>
+                {items === groups.late && (
+                  <button
+                    type="button"
+                    onClick={moveLate}
+                    className="tap text-sm text-ink-muted underline underline-offset-4 hover:text-ink"
+                  >
+                    {items.length === 1 ? "Pasar a hoy" : "Pasar todas a hoy"}
+                  </button>
+                )}
+              </div>
+              <TaskList tasks={items} posts={posts} mutate={mutate} onDone={() => setShowDone(true)} />
+            </div>
+          ),
+      )}
       {done.length > 0 && (
         <details className="mt-4" open={showDone} onToggle={(event) => setShowDone(event.currentTarget.open)}>
           <summary className="cursor-pointer py-2 text-sm text-ink-muted hover:text-ink">Hechas ({done.length})</summary>

@@ -120,6 +120,7 @@ export function PostSheet({
   const [busy, setBusy] = useState(false);
   const dirty = JSON.stringify(draft) !== JSON.stringify(initial);
   const set = (patch: Partial<Draft>) => setDraft((current) => ({ ...current, ...patch }));
+  const [more, setMore] = useState(false);
   const codes = posts.map((p) => p.code);
 
   useEffect(() => {
@@ -228,6 +229,8 @@ export function PostSheet({
 
         <form
           className="mt-6 grid grid-cols-2 gap-4"
+          // Un campo obligatorio plegado no se puede enfocar: se despliega.
+          onInvalidCapture={() => setMore(true)}
           onSubmit={async (event) => {
             event.preventDefault();
             setBusy(true);
@@ -269,31 +272,11 @@ export function PostSheet({
             </select>
           </label>
           <label className={LABEL}>
-            Código
-            <input
-              required
-              maxLength={12}
-              value={draft.code}
-              onChange={(event) => set({ code: event.target.value })}
-              className={FIELD}
-            />
-          </label>
-          <label className={LABEL}>
             Fecha
             <input
               type="date"
               value={draft.scheduledOn ?? ""}
               onChange={(event) => set({ scheduledOn: event.target.value || null })}
-              className={FIELD}
-            />
-          </label>
-          <label className={LABEL}>
-            Horario
-            <input
-              value={draft.scheduleNote}
-              maxLength={200}
-              placeholder="Instagram 10:00"
-              onChange={(event) => set({ scheduleNote: event.target.value })}
               className={FIELD}
             />
           </label>
@@ -316,51 +299,82 @@ export function PostSheet({
               ))}
             </div>
           </fieldset>
-          <label className={cn(LABEL, "col-span-2")}>
-            Pilar
-            <input
-              list="pilares"
-              maxLength={100}
-              value={draft.pillar}
-              onChange={(event) => set({ pillar: event.target.value })}
-              className={FIELD}
-            />
-            <datalist id="pilares">
-              {[...new Set(posts.flatMap((p) => p.pillar ?? []))].sort().map((pillar) => (
-                <option key={pillar} value={pillar} />
-              ))}
-            </datalist>
-          </label>
-          <label className={cn(LABEL, "col-span-2")}>
-            Dolor que ataca
-            <textarea
-              rows={2}
-              maxLength={1000}
-              value={draft.pain}
-              onChange={(event) => set({ pain: event.target.value })}
-              className={FIELD}
-            />
-          </label>
-          <label className={cn(LABEL, "col-span-2")}>
-            Contenido
-            <textarea
-              rows={4}
-              maxLength={5000}
-              value={draft.detail}
-              onChange={(event) => set({ detail: event.target.value })}
-              className={FIELD}
-            />
-          </label>
-          <label className={cn(LABEL, "col-span-2")}>
-            Llamado a la acción
-            <textarea
-              rows={2}
-              maxLength={1000}
-              value={draft.cta}
-              onChange={(event) => set({ cta: event.target.value })}
-              className={FIELD}
-            />
-          </label>
+          <details
+            open={post !== null || more}
+            onToggle={(event) => post === null && setMore(event.currentTarget.open)}
+            className="col-span-2"
+          >
+            <summary className={cn("cursor-pointer py-2 text-sm text-ink-muted hover:text-ink", post && "hidden")}>
+              Más detalles: horario, pilar, contenido y código
+            </summary>
+            <div className={cn("grid grid-cols-2 gap-4", !post && "pt-3")}>
+              <label className={LABEL}>
+                Horario
+                <input
+                  value={draft.scheduleNote}
+                  maxLength={200}
+                  placeholder="Instagram 10:00"
+                  onChange={(event) => set({ scheduleNote: event.target.value })}
+                  className={FIELD}
+                />
+              </label>
+              <label className={LABEL}>
+                Código
+                <input
+                  required
+                  maxLength={12}
+                  value={draft.code}
+                  onChange={(event) => set({ code: event.target.value })}
+                  className={FIELD}
+                />
+              </label>
+              <label className={cn(LABEL, "col-span-2")}>
+                Pilar
+                <input
+                  list="pilares"
+                  maxLength={100}
+                  value={draft.pillar}
+                  onChange={(event) => set({ pillar: event.target.value })}
+                  className={FIELD}
+                />
+                <datalist id="pilares">
+                  {[...new Set(posts.flatMap((p) => p.pillar ?? []))].sort().map((pillar) => (
+                    <option key={pillar} value={pillar} />
+                  ))}
+                </datalist>
+              </label>
+              <label className={cn(LABEL, "col-span-2")}>
+                Dolor que ataca
+                <textarea
+                  rows={2}
+                  maxLength={1000}
+                  value={draft.pain}
+                  onChange={(event) => set({ pain: event.target.value })}
+                  className={FIELD}
+                />
+              </label>
+              <label className={cn(LABEL, "col-span-2")}>
+                Contenido
+                <textarea
+                  rows={4}
+                  maxLength={5000}
+                  value={draft.detail}
+                  onChange={(event) => set({ detail: event.target.value })}
+                  className={FIELD}
+                />
+              </label>
+              <label className={cn(LABEL, "col-span-2")}>
+                Llamado a la acción
+                <textarea
+                  rows={2}
+                  maxLength={1000}
+                  value={draft.cta}
+                  onChange={(event) => set({ cta: event.target.value })}
+                  className={FIELD}
+                />
+              </label>
+            </div>
+          </details>
           {post?.projectFolder && (
             <p className="col-span-2 text-xs text-ink-muted [overflow-wrap:anywhere]">
               Carpeta del proyecto: {post.projectFolder}

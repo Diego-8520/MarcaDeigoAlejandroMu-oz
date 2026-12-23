@@ -258,3 +258,10 @@ export function specialDays(year: number): SpecialDay[] {
     (a, b) => a.date.localeCompare(b.date) || DAY_KINDS.indexOf(a.kind) - DAY_KINDS.indexOf(b.kind),
   );
 }
+
+/** Las fechas especiales de esos días, aunque crucen de año. */
+export function specialDaysIn(dates: string[]): SpecialDay[] {
+  const wanted = new Set(dates);
+  const years = [...new Set(dates.map((d) => Number(d.slice(0, 4))))];
+  return years.flatMap(specialDays).filter((d) => wanted.has(d.date));
+}
