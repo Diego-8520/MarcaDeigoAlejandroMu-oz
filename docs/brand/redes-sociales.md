@@ -71,7 +71,9 @@ YouTube, Facebook, WhatsApp Business, LinkedIn, GitHub, X y Threads:
 **[`perfiles-por-red.md`](perfiles-por-red.md)**. Los textos de perfil viven solo
 ahí, para no tener dos versiones.
 
-### Piezas de perfil (en `logo/redes/png`)
+### Piezas de perfil
+
+En `logo/redes/png`, salvo las que indican `docs/brand/piezas` (en este repo).
 
 | Archivo | Medida | Uso |
 |---|---|---|
@@ -80,11 +82,12 @@ ahí, para no tener dos versiones.
 | `../avatares/avatar-{lima,oscuro}-400.png` | 400×400 | Foto de perfil: X, GitHub |
 | `../avatares/prueba-recorte-circular.png` | 1100×560 | Control: recorte circular a 220/110/56/40/32 px |
 | `avatar-oscuro.png` / `avatar-lima.png` | 1080×1080 | Versión anterior (símbolo al 46 %); reemplazada por `../avatares` |
-| `banner-linkedin.png` | 1584×396 | Portada LinkedIn. Texto a la derecha: la foto tapa la esquina inferior izquierda |
-| `banner-x.png` | 1500×500 | Cabecera X |
-| `banner-facebook.png` | 1640×624 | Versión técnica; en Facebook se usa `docs/brand/piezas/portada-facebook-negocios.png` |
-| `banner-youtube.png` | 2560×1440 | Versión técnica; en YouTube se usa `docs/brand/piezas/portada-youtube-negocios.png` |
-| `docs/brand/piezas/portada-whatsapp-negocios.png` | 1920×1080 | Portada WhatsApp Business (en este repo) |
+| `banner-*.png` | — | Versión anterior ("Trabajo real y comprobable"); reemplazada por `docs/brand/piezas` |
+| `docs/brand/piezas/portada-linkedin.png` | 1584×396 | Portada LinkedIn. Texto a la derecha: la foto tapa la esquina inferior izquierda |
+| `docs/brand/piezas/portada-x.png` | 1500×500 | Cabecera X |
+| `docs/brand/piezas/portada-facebook-negocios.png` | 1640×624 | Portada Facebook |
+| `docs/brand/piezas/portada-youtube-negocios.png` | 2560×1440 | Arte del canal; texto dentro de la zona segura 1235×338 |
+| `docs/brand/piezas/portada-whatsapp-negocios.png` | 1920×1080 | Portada WhatsApp Business |
 | `github-social-preview.png` | 1280×640 | Settings → Social preview de cada repo destacado |
 | `destacada-01…05-*.png` | 1080×1920 | Portadas de historias destacadas de Instagram (Proyectos, Código, Proceso, Servicios, Sobre mí) |
 

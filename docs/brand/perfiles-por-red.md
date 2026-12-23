@@ -17,9 +17,9 @@ redactado para completar el kit; Diego debe revisarlo antes de publicarlo.
 | [YouTube](#youtube) | Dueños de negocio | Oscuro | `portada-youtube-negocios.png` | Aprobados (extras: propuesta) |
 | [Facebook](#facebook) | Dueños de negocio | Oscuro | `portada-facebook-negocios.png` | Aprobados |
 | [WhatsApp Business](#whatsapp-business) | Clientes que ya escriben | Lima | `portada-whatsapp-negocios.png` | Propuesta |
-| [LinkedIn](#linkedin) | Reclutadores y empresas | Oscuro | `banner-linkedin.png` | Aprobados |
+| [LinkedIn](#linkedin) | Reclutadores y empresas | Oscuro | `portada-linkedin.png` | Aprobados |
 | [GitHub](#github) | Quien evalúa código | Oscuro | Vista previa de repos | Aprobados (README: propuesta) |
-| [X](#x) | Comunidad dev | Oscuro | `banner-x.png` | Aprobados (fijado: propuesta) |
+| [X](#x) | Comunidad dev | Oscuro | `portada-x.png` | Aprobados (fijado: propuesta) |
 | [Threads](#threads) | Comunidad dev | La de Instagram | No tiene | Aprobado |
 
 ## Igual en todas
@@ -31,7 +31,9 @@ redactado para completar el kit; Diego debe revisarlo antes de publicarlo.
 - **Sin emojis** en los textos de perfil. Siempre el enlace con UTM de esa red.
 - **Dónde están las imágenes:** `logo/redes/` es la carpeta de marca de Diego,
   fuera del repo. `docs/brand/piezas/` está en este repo.
-- **Portadas:** las de negocios (Facebook, YouTube, WhatsApp) nombran servicios;
+- **Titular de las portadas:** SOFTWARE A LA MEDIDA *para tu negocio*. Reemplaza a
+  "Trabajo real y comprobable", que ya no se usa en portadas.
+- **Línea de abajo:** las de negocios (Facebook, YouTube, WhatsApp) nombran servicios;
   las técnicas (LinkedIn, X) nombran el stack.
 
 ---
@@ -279,7 +281,7 @@ técnico se mantiene: te leen reclutadores.
 | Nombre | Diego Alejandro Muñoz |
 | URL | `linkedin.com/in/dalejandromunoz` |
 | Foto | `logo/redes/avatares/avatar-oscuro-800.png`. Para buscar empleo conviene más un retrato en escala de grises sobre `#0B0B0A` |
-| Portada | `logo/redes/png/banner-linkedin.png`, 1584×396 |
+| Portada | `docs/brand/piezas/portada-linkedin.png`, 1584×396 |
 | Sitio web | `https://www.diegoalejandromunoz.com/?utm_source=linkedin&utm_medium=social&utm_campaign=bio` |
 | Ubicación | Cali, Valle del Cauca, Colombia |
 | Destacado | 1. Sitio web · 2. Un caso de estudio · 3. Hoja de vida (`/cv`), los tres con UTM de LinkedIn |
@@ -350,7 +352,7 @@ semana.
 | Nombre | Diego Alejandro Muñoz |
 | Usuario | `@dalejandromunoz` (15 caracteres, justo el máximo de X) |
 | Foto | `logo/redes/avatares/avatar-oscuro-400.png` |
-| Portada | `logo/redes/png/banner-x.png`, 1500×500 |
+| Portada | `docs/brand/piezas/portada-x.png`, 1500×500 |
 | Enlace | `https://www.diegoalejandromunoz.com/?utm_source=x&utm_medium=social&utm_campaign=bio` |
 | Ubicación | Cali, Colombia |
 | Formatos | Texto corto, captura real o fragmento de código |
@@ -399,7 +401,7 @@ Si Threads trae la bio de Instagram, se cambia por esta.
 - [ ] Diego revisa los textos marcados como *Propuesta*.
 - [ ] Definir el horario de WhatsApp Business.
 - [ ] Confirmar que `dalejandromunoz` está libre en cada red.
-- [ ] Copiar las tres portadas de `docs/brand/piezas/` a `logo/redes/png`.
+- [ ] Copiar las cinco portadas de `docs/brand/piezas/` a `logo/redes/png`.
 
 ## Sobre los límites
 
