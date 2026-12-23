@@ -57,43 +57,23 @@ DATOS MONO · STACK · FECHA      DIEGOALEJANDROMUNOZ.COM
   (las URLs de repos ya publicadas dependen de él).
 - **Avatar:** archivos de `logo/redes/avatares` (símbolo al 58 %, centrado
   óptico, dentro del círculo que recortan las redes; se lee hasta 32 px).
-  `avatar-lima-*` en TikTok e Instagram (su interfaz oscura se come el avatar
-  oscuro); `avatar-oscuro-*` en LinkedIn, X, YouTube, Facebook y GitHub, junto a
+  `avatar-lima-*` en TikTok, Instagram y WhatsApp Business (el oscuro se pierde
+  en su interfaz); `avatar-oscuro-*` en LinkedIn, X, YouTube, Facebook y GitHub, junto a
   los banners oscuros. Si se usa foto, en escala de grises sobre fondo
   `#0B0B0A`, como el retrato de `/sobre-mi`.
 - **Enlace:** siempre al sitio con UTM para leerlo en GA4:
   `https://www.diegoalejandromunoz.com/?utm_source=<red>&utm_medium=social&utm_campaign=bio`
 
-### Bios (voz del sitio, sin emojis)
+### Ficha de cada red
 
-Límites de caracteres: TikTok 80 (cada salto de línea cuenta) · Instagram 150 ·
-X 160 · Threads 150 · GitHub 160 · LinkedIn titular 220 · YouTube 1.000. En la columna Bio,
-` / ` es un salto de línea; la columna Red lleva las notas y no se copia.
+Nombre, foto, portada, bio, enlace, contacto y qué fijar en TikTok, Instagram,
+YouTube, Facebook, WhatsApp Business, LinkedIn, GitHub, X y Threads:
+**[`perfiles-por-red.md`](perfiles-por-red.md)**. Los textos de perfil viven solo
+ahí, para no tener dos versiones.
 
-| Red | Bio |
-|---|---|
-| LinkedIn (titular) | Desarrollador de software · Next.js, React, TypeScript y Supabase · Aplicaciones web, paneles administrativos e integraciones · Cali, Colombia |
-| LinkedIn (acerca de) | Estudiante de Ingeniería de Sistemas (UNIAJC). Desarrollo aplicaciones web funcionales, paneles administrativos y herramientas con Next.js, React, TypeScript y PostgreSQL. Cada proyecto tiene código y demo verificables en diegoalejandromunoz.com. ¿Tienes un proyecto o una vacante? Respondo en menos de 24 h laborables. |
-| Instagram (135 car.; habla al dueño del negocio, no al técnico) | Desarrollo software y sistemas a la medida para tu negocio. / Páginas web · WhatsApp · Automatización · SEO / Cali, CO · Proyectos reales ↓ |
-| X / Threads | Desarrollo software con Next.js, TypeScript y Supabase. Comparto casos reales, decisiones técnicas y código. Cali, CO. |
-| TikTok (73 car.; sin stack: el público es amplio y lo muestran los videos) | Construyo apps web en público / Proyectos reales, código y proceso / Cali, CO |
-| TikTok sin enlace (63 car.; mientras TikTok no habilite el campo de enlace) | Apps web reales, construidas en público / diegoalejandromunoz.com |
-| YouTube (381 car.) | Ver el bloque debajo de la tabla |
-| GitHub | Desarrollador de software · Next.js, React, TypeScript, Supabase · Cali, CO · diegoalejandromunoz.com |
+### Piezas de perfil
 
-**Descripción del canal de YouTube** (copiar tal cual, con sus saltos de línea):
-
-```
-Desarrollo software y sistemas a la medida para tu negocio: páginas web, WhatsApp, automatización y SEO.
-
-Soy Diego Alejandro Muñoz, desarrollador de software. En este canal muestro problemas que frenan a los negocios y cómo se resuelven con software.
-
-¿Tienes un proyecto en mente? Escríbeme: respondo en menos de 24 horas.
-contacto@diegoalejandromunoz.com
-diegoalejandromunoz.com
-```
-
-### Piezas de perfil (en `logo/redes/png`)
+En `logo/redes/png`, salvo las que indican `docs/brand/piezas` (en este repo).
 
 | Archivo | Medida | Uso |
 |---|---|---|
@@ -102,10 +82,12 @@ diegoalejandromunoz.com
 | `../avatares/avatar-{lima,oscuro}-400.png` | 400×400 | Foto de perfil: X, GitHub |
 | `../avatares/prueba-recorte-circular.png` | 1100×560 | Control: recorte circular a 220/110/56/40/32 px |
 | `avatar-oscuro.png` / `avatar-lima.png` | 1080×1080 | Versión anterior (símbolo al 46 %); reemplazada por `../avatares` |
-| `banner-linkedin.png` | 1584×396 | Portada LinkedIn. Texto a la derecha: la foto tapa la esquina inferior izquierda |
-| `banner-x.png` | 1500×500 | Cabecera X |
-| `banner-facebook.png` | 1640×624 | Portada Facebook |
-| `banner-youtube.png` | 2560×1440 | Arte del canal; texto dentro de la zona segura 1546×423 |
+| `banner-*.png` | — | Versión anterior ("Trabajo real y comprobable"); reemplazada por `docs/brand/piezas` |
+| `docs/brand/piezas/portada-linkedin.png` | 1584×396 | Portada LinkedIn. Texto a la derecha: la foto tapa la esquina inferior izquierda |
+| `docs/brand/piezas/portada-x.png` | 1500×500 | Cabecera X |
+| `docs/brand/piezas/portada-facebook-negocios.png` | 1640×624 | Portada Facebook |
+| `docs/brand/piezas/portada-youtube-negocios.png` | 2560×1440 | Arte del canal; texto dentro de la zona segura 1235×338 |
+| `docs/brand/piezas/portada-whatsapp-negocios.png` | 1920×1080 | Portada WhatsApp Business |
 | `github-social-preview.png` | 1280×640 | Settings → Social preview de cada repo destacado |
 | `destacada-01…05-*.png` | 1080×1920 | Portadas de historias destacadas de Instagram (Proyectos, Código, Proceso, Servicios, Sobre mí) |
 
@@ -115,6 +97,9 @@ diegoalejandromunoz.com
 |---|---|---|---|
 | LinkedIn | Reclutadores y empresas | Vacantes y clientes B2B | 3 posts/semana |
 | Instagram | Negocios locales y comunidad | Portafolio visual y clientes | 3 posts + historias diarias |
+| Facebook | Negocios locales | Clientes; mismo contenido de Instagram | Igual que Instagram |
+| WhatsApp Business | Clientes interesados | Pasar de la conversación a la propuesta | Estados con cada post |
+| YouTube | Negocios y público amplio | Explicar y aparecer en búsquedas | Shorts con cada video |
 | GitHub | Técnicos que evalúan | Evidencia: README de perfil, repos fijados | Con cada proyecto |
 | X / Threads | Comunidad dev | Construir en público | 3–5 posts cortos/semana |
 | TikTok / Shorts / Reels | Público amplio | Alcance con demos | 1–2 videos/semana |
