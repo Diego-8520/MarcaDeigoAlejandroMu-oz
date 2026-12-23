@@ -173,6 +173,10 @@ Migración: `0022_content_calendar.sql`, con RLS y sin políticas: solo entra el
 servidor. "Publicado" se deduce de las redes marcadas. El contenido vive en la
 base de datos, nunca en este repo.
 
+Los festivos de Colombia y las fechas especiales se calculan para cualquier año en
+`src/lib/content/special-days.ts`. Las que se anuncian cada año (Hot Sale, cambios
+del Día del Padre) se agregan a mano en `ANNOUNCED` y `FATHERS_DAY`.
+
 ```bash
 npm run calendario:ver                       # resumen; añade un código o --guia
 npm run calendario:actualizar -- 6 --etapa guion

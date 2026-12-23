@@ -1,15 +1,18 @@
 import { useState } from "react";
 import { Plus } from "lucide-react";
 import { longDate, monthGrid, shortDate } from "@/lib/content/rules";
+import type { SpecialDay } from "@/lib/content/special-days";
 import type { ContentPost } from "@/lib/content/types";
 import { cn } from "@/lib/utils";
 import { PostCard } from "./post-card";
+import { SpecialDayList } from "./special-day-list";
 
 const WEEKDAYS = ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"];
 
 export function MonthView({
   month,
   posts,
+  specials,
   today,
   onOpen,
   onCreate,
@@ -17,6 +20,7 @@ export function MonthView({
 }: {
   month: string;
   posts: ContentPost[];
+  specials: SpecialDay[];
   today: string;
   onOpen: (id: string) => void;
   onCreate: (date: string) => void;
@@ -25,7 +29,11 @@ export function MonthView({
   const [over, setOver] = useState<string | null>(null);
   const cells = monthGrid(month);
   const on = (date: string) => posts.filter((p) => p.scheduledOn === date);
-  const busy = cells.filter((date): date is string => date !== null && (on(date).length > 0 || date === today));
+  const specialOn = (date: string) => specials.filter((d) => d.date === date);
+  const busy = cells.filter(
+    (date): date is string =>
+      date !== null && (on(date).length > 0 || specialOn(date).length > 0 || date === today),
+  );
 
   return (
     <>
@@ -79,6 +87,7 @@ export function MonthView({
               >
                 {Number(date.slice(-2))}
               </span>
+              <SpecialDayList days={specialOn(date)} />
               {on(date).map((post) => (
                 <PostCard key={post.id} post={post} today={today} onOpen={onOpen} />
               ))}
@@ -94,10 +103,11 @@ export function MonthView({
               {date === today ? "Hoy" : shortDate(date)}
             </span>
             <div className="space-y-2">
+              <SpecialDayList days={specialOn(date)} />
               {on(date).map((post) => (
                 <PostCard key={post.id} post={post} today={today} onOpen={onOpen} />
               ))}
-              {on(date).length === 0 && <p className="text-sm text-ink-muted">Nada para hoy.</p>}
+              {on(date).length === 0 && specialOn(date).length === 0 && <p className="text-sm text-ink-muted">Nada para hoy.</p>}
             </div>
           </li>
         ))}
