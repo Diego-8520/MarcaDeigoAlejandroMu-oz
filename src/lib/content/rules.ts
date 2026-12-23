@@ -3,6 +3,7 @@ import {
   STATUS_LABELS,
   TYPE_LABELS,
   type ContentPost,
+  type ContentTask,
   type PostStatus,
   type PostType,
 } from "./types";
@@ -94,6 +95,12 @@ export function byDate(a: ContentPost, b: ContentPost): number {
     a.code.localeCompare(b.code, "es", { numeric: true })
   );
 }
+
+/** Las más próximas a vencer primero; sin fecha, al final en su orden. */
+export const byDue = (a: ContentTask, b: ContentTask) => (a.dueOn ?? "9999").localeCompare(b.dueOn ?? "9999");
+
+/** Las cumplidas más recientes primero; sin fecha, al final. */
+export const byDone = (a: ContentTask, b: ContentTask) => (b.doneOn ?? "").localeCompare(a.doneOn ?? "");
 
 export function isReady(post: ContentPost): boolean {
   return ["realizado", "programado", "publicado"].includes(effectiveStatus(post));

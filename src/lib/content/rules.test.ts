@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
+  byDone,
+  byDue,
   dueLabel,
   effectiveStatus,
   isLate,
@@ -11,7 +13,7 @@ import {
   summarize,
   todayInBogota,
 } from "./rules";
-import type { ContentPost } from "./types";
+import type { ContentPost, ContentTask } from "./types";
 
 const AT = "2030-01-01T15:00:00Z";
 const post = (over: Partial<ContentPost> = {}): ContentPost => ({
@@ -97,5 +99,19 @@ describe("códigos y resumen", () => {
     expect(s.current?.id).toBe("b");
     expect(s.next?.id).toBe("c");
     expect(s.progress[0]).toEqual({ label: "Videos creados", done: 1, total: 3 });
+  });
+});
+
+describe("orden de las tareas", () => {
+  const task = (id: string, over: Partial<ContentTask>): ContentTask => ({
+    id, postId: null, text: id, done: false, dueOn: null, doneOn: null, ...over,
+  });
+  it("por hacer: primero la que vence antes; sin fecha, al final", () => {
+    const list = [task("a", {}), task("b", { dueOn: "2030-02-01" }), task("c", { dueOn: "2030-01-01" }), task("d", {})];
+    expect(list.sort(byDue).map((t) => t.id)).toEqual(["c", "b", "a", "d"]);
+  });
+  it("hechas: primero la más reciente; sin fecha, al final", () => {
+    const list = [task("a", {}), task("b", { doneOn: "2030-01-01" }), task("c", { doneOn: "2030-02-01" })];
+    expect(list.sort(byDone).map((t) => t.id)).toEqual(["c", "b", "a"]);
   });
 });

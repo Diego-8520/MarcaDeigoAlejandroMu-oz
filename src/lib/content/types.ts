@@ -54,7 +54,16 @@ export type ContentPost = {
   networks: PostNetwork[];
 };
 
-export type ContentTask = { id: string; postId: string | null; text: string; done: boolean };
+export type ContentTask = {
+  id: string;
+  postId: string | null;
+  text: string;
+  done: boolean;
+  /** Día en que se debería cumplir, YYYY-MM-DD. */
+  dueOn: string | null;
+  /** Día en que se cumplió. Vacío en las hechas antes de que existiera la fecha. */
+  doneOn: string | null;
+};
 
 export type StoryWeek = {
   id: string;

@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { todayInBogota } from "@/lib/content/rules";
 import { NETWORKS, POST_STATUSES, POST_TYPES, STAGES } from "@/lib/content/types";
 
 const optionalText = (max: number) =>
@@ -37,7 +38,14 @@ export type PostInput = z.input<typeof postSchema>;
 export const taskSchema = z.object({
   text: z.string().trim().min(1, "Escribe la tarea.").max(300, "La tarea es muy larga."),
   postId: idSchema.nullable(),
+  dueOn: dateSchema.nullable(),
 });
+
+/** Una tarea se cumple hoy o antes, nunca en el futuro. */
+export const doneOnSchema = dateSchema.refine(
+  (date) => date <= todayInBogota(),
+  "La fecha en que se cumplió no puede ser futura.",
+);
 
 export const storyWeekSchema = z
   .object({

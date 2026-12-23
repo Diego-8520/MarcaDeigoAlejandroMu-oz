@@ -2,11 +2,12 @@
 
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
-import { ContentError, changeStatus, markNetwork, updatePost } from "@/lib/content/store";
+import { ContentError, changeStatus, markNetwork, updatePost, updateTask } from "@/lib/content/store";
 import { requireDashboardUser } from "@/lib/integrations/auth";
 import { createAdminClient } from "@/lib/supabase/admin";
 import {
   dateSchema,
+  doneOnSchema,
   guideSchema,
   idSchema,
   networkSchema,
@@ -129,26 +130,31 @@ export async function deletePost(id: string): Promise<ContentActionResult> {
   });
 }
 
-export async function createTask(text: string, postId: string | null): Promise<ContentActionResult> {
+export async function createTask(
+  text: string,
+  postId: string | null,
+  dueOn: string | null = null,
+): Promise<ContentActionResult> {
   return run(async () => {
-    const task = taskSchema.parse({ text, postId });
+    const task = taskSchema.parse({ text, postId, dueOn });
     const { error } = await createAdminClient()
       .from("content_tasks")
-      .insert({ text: task.text, post_id: task.postId, sort_order: 1000 });
+      .insert({ text: task.text, post_id: task.postId, due_on: task.dueOn, sort_order: 1000 });
     if (error) throw error;
   });
 }
 
-export async function setTaskDone(id: string, done: boolean): Promise<ContentActionResult> {
+/** `doneOn` es el día en que se cumplió; null la deja por hacer. */
+export async function setTaskDone(id: string, doneOn: string | null): Promise<ContentActionResult> {
   return run(async () => {
-    const { data, error } = await createAdminClient()
-      .from("content_tasks")
-      .update({ done: z.boolean().parse(done) })
-      .eq("id", idSchema.parse(id))
-      .select("id");
-    if (error) throw error;
-    if (!data?.length) throw new ContentError("Esa tarea ya no existe.");
+    const date = doneOnSchema.nullable().parse(doneOn);
+    await updateTask(idSchema.parse(id), { done: date !== null, done_on: date });
   });
+}
+
+/** Día en que se debería cumplir; null la deja sin fecha. */
+export async function setTaskDue(id: string, dueOn: string | null): Promise<ContentActionResult> {
+  return run(() => updateTask(idSchema.parse(id), { due_on: dateSchema.nullable().parse(dueOn) }));
 }
 
 export async function deleteTask(id: string): Promise<ContentActionResult> {
