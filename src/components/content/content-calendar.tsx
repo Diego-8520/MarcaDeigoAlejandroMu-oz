@@ -24,6 +24,7 @@ import {
   TYPE_LABELS,
   type ContentCalendar,
   type ContentPost,
+  type PostType,
 } from "@/lib/content/types";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -41,7 +42,7 @@ import { StoryWeeks } from "./story-weeks";
 import { TasksPanel } from "./tasks-panel";
 import { applyStatus, patchPost, patchTask, usePreference, type Change, type Mutate, type Notice } from "./ui";
 
-type Sheet = { kind: "post"; id: string } | { kind: "new"; date: string | null };
+type Sheet = { kind: "post"; id: string } | { kind: "new"; date: string | null; type: PostType };
 
 const VIEWS = [
   { id: "mes", label: "Mes" },
@@ -171,7 +172,7 @@ export function ContentCalendarView({ data: saved, today }: { data: ContentCalen
     setDay(next === today.slice(0, 7) ? today : `${next}-01`);
   };
   const open = (id: string) => setSheet({ kind: "post", id });
-  const create = (date: string | null) => setSheet({ kind: "new", date });
+  const create = (date: string | null, type: PostType = "video") => setSheet({ kind: "new", date, type });
   const sheetPost = sheet?.kind === "post" ? data.posts.find((p) => p.id === sheet.id) : undefined;
   const changeView = (next: string) => {
     setQuery("");
@@ -435,7 +436,14 @@ export function ContentCalendarView({ data: saved, today }: { data: ContentCalen
           <TasksPanel tasks={data.tasks} posts={data.posts} mutate={mutate} />
         </aside>
         <div className="min-w-0">
-          <StoryWeeks weeks={data.storyWeeks} month={month} mutate={mutate} />
+          <StoryWeeks
+            weeks={data.storyWeeks}
+            posts={data.posts}
+            month={month}
+            mutate={mutate}
+            onOpen={open}
+            onCreate={() => create(null, "historia")}
+          />
           <GuideEditor guide={data.guide} mutate={mutate} />
         </div>
       </div>
@@ -445,6 +453,7 @@ export function ContentCalendarView({ data: saved, today }: { data: ContentCalen
           key={sheet.kind === "post" ? sheet.id : "nueva"}
           post={sheetPost ?? null}
           date={sheet.kind === "new" ? sheet.date : null}
+          type={sheet.kind === "new" ? sheet.type : "video"}
           posts={data.posts}
           tasks={sheetPost ? data.tasks.filter((t) => t.postId === sheetPost.id) : []}
           today={today}

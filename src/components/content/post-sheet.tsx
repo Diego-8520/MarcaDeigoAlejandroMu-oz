@@ -36,10 +36,10 @@ const publishedLabel = (iso: string) =>
     new Date(iso),
   );
 
-function initialDraft(post: ContentPost | null, date: string | null, posts: ContentPost[]): Draft {
+function initialDraft(post: ContentPost | null, date: string | null, type: PostType, posts: ContentPost[]): Draft {
   return {
-    code: post?.code ?? nextCode("video", posts.map((p) => p.code)),
-    type: post?.type ?? "video",
+    code: post?.code ?? nextCode(type, posts.map((p) => p.code)),
+    type: post?.type ?? type,
     title: post?.title ?? "",
     scheduledOn: post ? post.scheduledOn : date,
     scheduleNote: post?.scheduleNote ?? "",
@@ -47,7 +47,7 @@ function initialDraft(post: ContentPost | null, date: string | null, posts: Cont
     pain: post?.pain ?? "",
     detail: post?.detail ?? "",
     cta: post?.cta ?? "",
-    networks: post?.networks.map((n) => n.network) ?? DEFAULT_NETWORKS.video,
+    networks: post?.networks.map((n) => n.network) ?? DEFAULT_NETWORKS[type],
   };
 }
 
@@ -95,6 +95,7 @@ function VideoPlayer({ post }: { post: ContentPost }) {
 export function PostSheet({
   post,
   date,
+  type: newType,
   posts,
   tasks,
   today,
@@ -106,6 +107,8 @@ export function PostSheet({
   /** null = publicación nueva */
   post: ContentPost | null;
   date: string | null;
+  /** Tipo con el que empieza una publicación nueva. */
+  type: PostType;
   posts: ContentPost[];
   tasks: ContentTask[];
   today: string;
@@ -115,12 +118,12 @@ export function PostSheet({
   onClose: () => void;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
-  const [initial] = useState(() => initialDraft(post, date, posts));
+  const [initial] = useState(() => initialDraft(post, date, newType, posts));
   const [draft, setDraft] = useState(initial);
   const [busy, setBusy] = useState(false);
   const dirty = JSON.stringify(draft) !== JSON.stringify(initial);
   const set = (patch: Partial<Draft>) => setDraft((current) => ({ ...current, ...patch }));
-  const [more, setMore] = useState(false);
+  const [more, setMore] = useState(newType === "historia");
   const codes = posts.map((p) => p.code);
 
   useEffect(() => {
@@ -260,6 +263,8 @@ export function PostSheet({
               value={draft.type}
               onChange={(event) => {
                 const type = event.target.value as PostType;
+                // El texto de una historia va en "Contenido": se deja a la vista.
+                if (type === "historia") setMore(true);
                 set(post ? { type } : { type, networks: DEFAULT_NETWORKS[type], code: nextCode(type, codes) });
               }}
               className={FIELD}

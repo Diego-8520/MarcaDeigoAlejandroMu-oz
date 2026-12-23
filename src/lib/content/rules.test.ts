@@ -12,8 +12,10 @@ import {
   monthGrid,
   nextCode,
   postName,
+  publishedDays,
   shiftMonth,
   statusLabel,
+  storiesOf,
   summarize,
   todayInBogota,
 } from "./rules";
@@ -89,10 +91,13 @@ describe("códigos y resumen", () => {
     expect(nextCode("carrusel", ["C1", "C2", "9"])).toBe("C3");
     expect(nextCode("video", ["1", "10", "E1", "C20"])).toBe("11");
     expect(nextCode("video", [])).toBe("1");
+    expect(nextCode("historia", ["1", "C4", "H2"])).toBe("H3");
   });
   it("nombra las piezas", () => {
     expect(postName({ type: "carrusel", code: "C3" })).toBe("Carrusel 3");
     expect(postName({ type: "video", code: "E1" })).toBe("Video E1");
+    expect(postName({ type: "historia", code: "H12" })).toBe("Historia 12");
+    expect(postName({ type: "historia", code: "HOLA" })).toBe("Historia HOLA");
   });
   it("encuentra lo actual y lo próximo", () => {
     const s = summarize([
@@ -102,7 +107,22 @@ describe("códigos y resumen", () => {
     ]);
     expect(s.current?.id).toBe("b");
     expect(s.next?.id).toBe("c");
-    expect(s.progress[0]).toEqual({ label: "Videos creados", done: 1, total: 3 });
+    expect(s.progress[0]).toEqual({ type: "video", made: 1, out: 0, total: 3 });
+    expect(s.progress.map((p) => p.type)).toEqual(["video", "carrusel", "historia"]);
+  });
+  it("junta las historias de la semana y cuenta días publicados, no piezas", () => {
+    const story = (id: string, scheduledOn: string | null, out: boolean) =>
+      post({ id, type: "historia", scheduledOn, networks: [{ network: "instagram", publishedAt: out ? AT : null }] });
+    const stories = storiesOf({ startsOn: "2030-01-07", endsOn: "2030-01-13" }, [
+      story("d", "2030-01-13", false),
+      story("a", "2030-01-07", true),
+      story("b", "2030-01-07", true),
+      story("fuera", "2030-01-14", true),
+      story("sin fecha", null, true),
+      post({ id: "video" }),
+    ]);
+    expect(stories.map((p) => p.id)).toEqual(["a", "b", "d"]);
+    expect(publishedDays(stories)).toBe(1);
   });
 });
 

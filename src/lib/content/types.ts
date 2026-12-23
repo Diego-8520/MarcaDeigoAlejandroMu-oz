@@ -1,8 +1,10 @@
 /** Tipos y etiquetas del calendario de contenido. Sin dependencias: lo usan servidor, cliente y scripts. */
 
-export const POST_TYPES = ["video", "carrusel"] as const;
+export const POST_TYPES = ["video", "carrusel", "historia"] as const;
 export type PostType = (typeof POST_TYPES)[number];
-export const TYPE_LABELS: Record<PostType, string> = { video: "Video", carrusel: "Carrusel" };
+export const TYPE_LABELS: Record<PostType, string> = { video: "Video", carrusel: "Carrusel", historia: "Historia" };
+/** Letra con la que empieza el código de cada tipo: 8, C3, H2. */
+export const CODE_PREFIX: Record<PostType, string> = { video: "", carrusel: "C", historia: "H" };
 
 export const NETWORKS = ["instagram", "tiktok", "youtube"] as const;
 export type Network = (typeof NETWORKS)[number];
@@ -14,6 +16,7 @@ export const NETWORK_LABELS: Record<Network, string> = {
 export const DEFAULT_NETWORKS: Record<PostType, Network[]> = {
   video: ["instagram", "tiktok", "youtube"],
   carrusel: ["instagram"],
+  historia: ["instagram"],
 };
 
 /** Estados que se guardan. "publicado" se deduce de las redes. */

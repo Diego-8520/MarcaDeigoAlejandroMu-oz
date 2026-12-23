@@ -1,6 +1,6 @@
-import { Clapperboard, Images } from "lucide-react";
+import { CircleDashed, Clapperboard, Images } from "lucide-react";
 import { effectiveStatus, isLate, postName, statusLabel } from "@/lib/content/rules";
-import { NETWORK_LABELS, type ContentPost } from "@/lib/content/types";
+import { NETWORK_LABELS, type ContentPost, type PostType } from "@/lib/content/types";
 import { cn } from "@/lib/utils";
 import { STATUS_DOT, STATUS_EDGE, startDrag } from "./ui";
 
@@ -17,9 +17,11 @@ export function LateMark({ post, today }: { post: ContentPost; today: string }) 
   return isLate(post, today) ? <span className="bg-ink px-1.5 text-xs font-semibold text-paper">Tarde</span> : null;
 }
 
-/** Tipo y código: el icono distingue video de carrusel de un vistazo. */
+const TYPE_ICONS: Record<PostType, typeof Images> = { video: Clapperboard, carrusel: Images, historia: CircleDashed };
+
+/** Tipo y código: el icono distingue cada tipo de un vistazo. */
 export function PostKind({ post }: { post: ContentPost }) {
-  const Icon = post.type === "carrusel" ? Images : Clapperboard;
+  const Icon = TYPE_ICONS[post.type];
   return (
     <span className="flex min-w-0 items-center gap-1.5">
       <Icon size={13} aria-hidden="true" className="flex-none" />
