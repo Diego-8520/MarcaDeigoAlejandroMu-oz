@@ -74,7 +74,7 @@ X 160 · Threads 150 · GitHub 160 · LinkedIn titular 220. En la columna Bio,
 |---|---|
 | LinkedIn (titular) | Desarrollador de software · Next.js, React, TypeScript y Supabase · Aplicaciones web, paneles administrativos e integraciones · Cali, Colombia |
 | LinkedIn (acerca de) | Estudiante de Ingeniería de Sistemas (UNIAJC). Desarrollo aplicaciones web funcionales, paneles administrativos y herramientas con Next.js, React, TypeScript y PostgreSQL. Cada proyecto tiene código y demo verificables en diegoalejandromunoz.com. ¿Tienes un proyecto o una vacante? Respondo en menos de 24 h laborables. |
-| Instagram | Desarrollador de software — Cali, CO / Aplicaciones web, paneles e integraciones / Trabajo real y comprobable ↓ |
+| Instagram (135 car.; habla al dueño del negocio, no al técnico) | Desarrollo software y sistemas a la medida para tu negocio. / Páginas web · WhatsApp · Automatización · SEO / Cali, CO · Proyectos reales ↓ |
 | X / Threads | Desarrollo software con Next.js, TypeScript y Supabase. Comparto casos reales, decisiones técnicas y código. Cali, CO. |
 | TikTok (73 car.; sin stack: el público es amplio y lo muestran los videos) | Construyo apps web en público / Proyectos reales, código y proceso / Cali, CO |
 | TikTok sin enlace (63 car.; mientras TikTok no habilite el campo de enlace) | Apps web reales, construidas en público / diegoalejandromunoz.com |
